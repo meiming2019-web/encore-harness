@@ -3,48 +3,9 @@
 [Overview](../README.md) · [How navigation learns](core-reading.md) · [Simplified Chinese](results.zh-CN.md)
 
 <a id="pro-v2"></a>
-## SWE-bench Pro V2 · frozen harness evaluation
+## SWE-bench Pro V2
 
-The primary evaluation covered **27 new Python tasks from 27 issue families**. The pass rate rose from **38.9% to 77.8%** and model fees fell **28.7%**. This was a local study of a [public SWE-bench Pro V2 subset](https://github.com/scaleapi/SWE-bench_Pro-os/tree/66f92766bba642462d4bbe5479e83f91f9211862/v2). The results apply to this configuration and sample. They do not give an official leaderboard score or measure every feature of the web workbench.
-
-### What we measured
-
-Each system attempted each task twice. We reversed the order within each pair in round two and counted both runs. The 27 new Python tasks therefore produced 54 attempts per system.
-
-| Panel | Tasks | Mini passes | Encore passes | Mini → Encore model fees | Fee change |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Held-out Python, primary | 27 | 21/54 | 42/54 | ¥2.9819 → ¥2.1258 | −28.7% |
-| Previously tested Python | 88 | 80/176 | 124/176 | ¥8.8809 → ¥6.2759 | −29.3% |
-| Held-out TypeScript, exploratory | 8 | 9/16 | 13/16 | ¥0.9356 → ¥0.5260 | −43.8% |
-
-The three panels contain **123 distinct tasks**. The main comparison used 492 attempts. The 40-task ablation used another 280 attempts on previously tested Python tasks, and a further 35 runs tested a handwritten configuration on the new tasks. The study totaled **807 attempts and 23,488 model requests**. Regrading a patch adds no new attempt.
-
-**Selection.** Of 46 new Python candidates checked locally, 27 passed both controls. Before the repair, every designated target had to fail and the designated regressions had to pass. The reference patch then had to pass all required tests. We locked the eligible tasks before solving them. They included 18 bug fixes, five refactors and four features across Ansible (14), Open Library (8) and qutebrowser (5). All three repositories had appeared in earlier experiments. The TypeScript tasks came from one project, Proton WebClients, and used selected Jest tests. These samples give limited evidence about new repositories or other languages.
-
-**Controls.** Mini used the upstream [mini-swe-agent 2.4.6 SWE-bench configuration](https://github.com/SWE-agent/mini-swe-agent/blob/v2.4.6/src/minisweagent/config/benchmarks/swebench.yaml) with its default agent loop and bash tools. Both systems used the same offline sandbox, preinstalled dependencies, working directory and patch exporter. Encore kept the Mini loop and added a learned workflow, structured commands, file ranking, recovery and cache-aware context management. The workflow and memory came from separate development tasks and stayed frozen across benchmark runs. The agent could adjust its next step during a run. It never received the hidden tests or scores to learn from between tasks.
-
-**Budget and scoring.** Both used DeepSeek Flash at temperature 0.2 with thinking disabled. Each attempt allowed up to 36 calls and 3,900 output tokens per call. Before the next call, execution stopped at 520 seconds or when cumulative input tokens plus four times output tokens reached 680,000. Model fees include failed attempts and actual cache discounts. They exclude earlier learning, local compute and labor.
-
-We sealed the outputs before grading. A pass required a nonempty production patch that passed every designated target and regression test in a clean environment, including patches exported at a limit. Across all panels and ablations, all 630 nonempty patches received the same verdict on recheck. The other 177 attempts had no exportable change and counted as failures.
-
-### How consistent was the Python result?
-
-| Held-out Python | Mini | Encore Harness |
-| --- | ---: | ---: |
-| Round 1 | 11/27 | 21/27 |
-| Round 2 | 10/27 | 21/27 |
-| Tasks passing both rounds | 6/27 | 18/27 |
-| Explicitly submitted and passed | 3/54 | 31/54 |
-| Runs that reached a resource limit | 50/54 | 20/54 |
-| Model requests | 1,817 | 1,602 |
-
-Of the 54 matched pairs, both passed 20 and both failed 11. Encore alone passed 22 and Mini alone passed one. Model fees fell 30.6% in round one and 26.8% in round two. Resampling issue families 20,000 times while keeping both rounds together gave 95% intervals of **+24.1 to +55.6 percentage points** for the pass-rate difference and **−35.2% to −21.8%** for the fee change. Results may differ with larger budgets, other models or less selective task sampling.
-
-### What did learning contribute?
-
-On a separate run of 40 previously tested Python tasks, we kept the runtime and replaced the learned workflow and settings with handwritten defaults, including different history retention, and removed memory votes. The handwritten configuration passed **30/40**. The learned configuration passed **26/40** and spent **7.0% less** in total, but **7.3% more per passing patch**. The full-system result cannot be attributed to learning alone.
-
-Only aggregate results are published here. The repository omits raw benchmark workspaces, model transcripts and billing records. The included demos exercise individual mechanisms and cannot reproduce these scores.
+[All four Pro V2 studies, model fees and ablations](swe-bench-pro-v2.md) · [Final comparison](swe-bench-pro-v2.md#pro-v2)
 
 ## Earlier experiments
 

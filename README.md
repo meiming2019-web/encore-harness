@@ -9,19 +9,41 @@ Give Encore Harness a Git repository and one request. Watch [mini-swe-agent](htt
 [MIT](LICENSE) · **0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
 
 <a id="benchmark"></a>
-## Benchmark results
+## SWE-bench Pro V2 results
 
-On **27 held-out Python tasks** from a locally graded SWE-bench Pro V2 subset, Encore Harness raised the patch pass rate by **38.9 percentage points** and reduced model fees by **28.7%**. Both systems used DeepSeek Flash with the same limits. Each ran every task twice.
+**128 distinct tasks · 1,546 attempts · 43,893 model requests**
 
-| Held-out Python tasks | mini-swe-agent 2.4.6 | Encore Harness |
-| --- | ---: | ---: |
-| Runs passing all required tests | 21/54 (38.9%) | **42/54 (77.8%)** |
-| Tasks passing both rounds | 6/27 | **18/27** |
-| Model fees including failed runs | ¥2.9819 | **¥2.1258** |
+Four local studies covered 117 Python and 11 TypeScript tasks. We count each task ID once across studies. Attempts include repeat runs and ablations.
 
-We graded the final patch even when the agent hit a limit. The tasks came from three previously tested repositories. The comparison covers the full frozen configuration. A separate 40-task test found no clear gain from the learned policy and memory alone.
+### Final comparison with mini-swe-agent 2.4.6
 
-[See results by group for all 123 tasks, scoring rules and ablations](docs/results.md#pro-v2)
+Both systems used DeepSeek Flash under the same limits. Each ran all **123 tasks** twice. We graded the final patch against the required tests, including patches left at the budget limit. Model fees include failed attempts.
+
+| Final panel | Mini passes | Encore passes | Fee change |
+| --- | ---: | ---: | ---: |
+| Python · 88 retested | 80/176 (45.5%) | **124/176 (70.5%)** | **29.3% lower** |
+| Python · 27 held out | 21/54 (38.9%) | **42/54 (77.8%)** | **28.7% lower** |
+| TypeScript · 8 exploratory | 9/16 (56.25%) | **13/16 (81.25%)** | **43.8% lower** |
+
+The pass rate rose **25.0 percentage points** on the 88 retested tasks and **38.9 points** on the 27 held-out Python tasks. The 27 came from three previously tested repositories. Mini passed 6/27 in both rounds and Encore passed 18/27.
+
+This compares the complete systems. In a separate ablation on 40 previously tested tasks, the learned configuration cost 7.0% less than handwritten defaults without memory but passed 26/40 versus 30/40.
+
+### Earlier SWE-bench Pro V2 comparisons
+
+| Earlier panel | Baseline | Baseline passes | Candidate passes | Fee change |
+| --- | --- | ---: | ---: | ---: |
+| Pilot · 2 | Mini | 1/2 (50.0%) | 2/2 (100.0%) | 55.8% lower |
+| Pilot · 2 | Frozen harness | 2/2 (100.0%) | 2/2 (100.0%) | 53.4% lower |
+| Python · 51 | Mini | 20/51 (39.2%) | 39/51 (76.5%) | 40.4% lower |
+| Python · 51 | Frozen harness | 32/51 (62.7%) | 39/51 (76.5%) | 29.2% lower |
+| Max reasoning · 8 of 51 | Mini | 5/8 (62.5%) | 6/8 (75.0%) | 0.5% higher |
+| Python · 88, two rounds | Frozen harness | 112/176 (63.6%) | 124/176 (70.5%) | 30.6% lower |
+| TypeScript · 3, two rounds | Frozen harness | 5/6 (83.3%) | 6/6 (100.0%) | 38.0% lower |
+
+The 51 initial tasks are part of the 88-task panel. The same 88 tasks were rerun against Mini in the final study. Each fee percentage compares the two configurations in its row. These are locally reproducible subsets with different baselines and budgets.
+
+[Counts and model fees](docs/swe-bench-pro-v2.md#pro-history) · [Final comparison](docs/swe-bench-pro-v2.md#pro-v2) · [Results by task type](docs/swe-bench-pro-v2.md#task-types) · [Ablations](docs/swe-bench-pro-v2.md#ablations)
 
 <a id="architecture"></a>
 ## System architecture
@@ -247,7 +269,7 @@ The [store repair replay](docs/manual.md#monitor) shows how two earlier repairs 
 [Back to architecture](#architecture) · [Decision rules and limits](docs/manual.md#learn) · [Project memory](docs/manual.md#memory) · [Code walkthrough](docs/core-reading.md) · [CLI flow diagram](docs/unified.svg) · [CLI guide](docs/manual.md#run)
 
 <details>
-<summary>File selection examples, experimental results and source index</summary>
+<summary>File selection examples and source index</summary>
 
 ### File selection replay
 
@@ -259,22 +281,6 @@ The `scripts.replay_navigation` command above starts with empty memory. It reads
 | Django sends a response body for a HEAD request | **`basehttp.py:67`** | `http.py:99` | `basehttp.py`. The generic term HTTP promoted an unrelated module. |
 
 The replay checks file selection. Proving a repair works requires tests.
-
-### Earlier experiments with navigation and memory
-
-**No rule qualified for global use** in a [replay of 253 historical tasks from 33 repositories](docs/results.md#transfer). Combining earlier votes gained ten first-file hits on the original set and lost one on the follow-up. The replay measured file selection only and left live memory untouched.
-
-Two generated procedures were tested on [52 separate Python changes](docs/results.md#paired). The first delivered fewer accepted patches and the second tied its baseline at 4/24. Both cost more per accepted patch, so the original procedure stayed in use.
-
-The earlier navigation comparisons below used the frozen build `0.3.0.dev9+local.1`. Neither study measures the full current web workflow.
-
-| Question | Baseline | With navigation | Interpretation |
-| --- | ---: | ---: | --- |
-| Was the first file correct? | 101/180 | 113/180 | Reordering the same candidates improved file hits by 6.67 percentage points. |
-| Did the worker submit a passing patch? | 12/30 | 12/30 | Three tasks improved and three regressed on a separate set. |
-| What was the estimated model fee for those 30 tasks? | CNY 1.1650 | CNY 1.0708 | Down 8.08% in this sample. The 95% interval spans a 19.21% decrease to a 5.88% increase. |
-
-All 30 tasks had appeared in earlier research. Each main arm ran once per task with learning disabled. The full comparison changed ranking, context and prompts together. It cannot isolate the effect of memory or establish reliable savings. [Review the controls, failures and five historical batches](docs/results.md).
 
 ### Explore the source
 
