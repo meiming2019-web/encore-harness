@@ -1,12 +1,27 @@
 # Encore Harness
 
-[English](README.md) · **简体中文** · [架构](#architecture) · [操作手册](#runbook) · [源码导读](#internals) · [详细指南](docs/manual.zh-CN.md) · [评测结果](docs/results.zh-CN.md) · [版本说明](CHANGELOG.md)
+[English](README.md) · **简体中文** · [基准测试](#benchmark) · [架构](#architecture) · [操作手册](#runbook) · [源码导读](#internals) · [详细指南](docs/manual.zh-CN.md) · [版本说明](CHANGELOG.md)
 
 **一个能从执行轨迹中学习、按预算调整策略的编程 Agent 控制层。**
 
 选一个 Git 仓库，写一条需求。[mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 会在临时副本里读代码、修改和跑测试。你可以在浏览器里实时查看执行过程，了解 Harness 何时调整上下文、反馈测试结果或复用经验，最后审查生成的补丁。
 
 [MIT](LICENSE) · **0.4.0 · 实验版 · mini-swe-agent 2.4.6**　下文适用于 GitHub 源码版。拿到带 `runtime/` 目录的 Apple Silicon 离线包时，请用[离线包启动说明](desktop/README.md)。
+
+<a id="benchmark"></a>
+## 基准测试结果
+
+在 SWE-bench Pro V2 本地评测的 **27 道 Python 新题**上，Encore Harness 的补丁通过率比 mini-swe-agent **高 38.9 个百分点**，模型费低 **28.7%**。两组都用 DeepSeek Flash，预算上限相同，每题各跑两轮。
+
+| Python 新题验收 | mini-swe-agent 2.4.6 | Encore Harness |
+| --- | ---: | ---: |
+| 通过全部指定测试的作答次数 | 21/54（38.9%） | **42/54（77.8%）** |
+| 两轮都通过的题数 | 6/27 | **18/27** |
+| 模型费合计（含失败尝试） | ¥2.9819 | **¥2.1258** |
+
+即使执行达到上限，也会验收最终导出的补丁。这些新题来自三个此前测过的仓库。上表比较整套冻结配置，另做的 40 题对照未能证明仅靠学习到的策略和记忆就能提高通过率。
+
+[查看全部 123 题的分组结果、评分方法和消融实验](docs/results.zh-CN.md#pro-v2)
 
 <a id="architecture"></a>
 ## 系统架构
@@ -15,13 +30,13 @@
 
 ```mermaid
 flowchart TB
-    input["Git 仓库 + 开发需求 + 预算"] --> setup["准备隔离副本<br/>选择执行策略"]
-    setup --> agent["Agent · mini-swe-agent<br/>读代码、做修改、跑测试"]
-    agent -->|命令与结果| harness["Harness 控制层<br/>检查进展和剩余预算<br/>调整上下文"]
+    input["Git 仓库<br/>需求与预算"] --> setup["准备隔离副本<br/>选择执行策略"]
+    setup --> agent["mini-swe-agent<br/>改代码、跑测试"]
+    agent -->|命令与结果| harness["Harness 控制层<br/>检查剩余预算<br/>调整上下文"]
     harness -->|调整下一轮输入| agent
-    agent -->|本次执行结束| result["保存补丁与执行轨迹<br/>按需追加检查"]
-    result --> review["用户审查<br/>代码改动、测试结果与费用"]
-    result -.->|有必要且预算允许| learn["提出候选策略<br/>在其他相似任务上验证"]
+    agent -->|本次执行结束| result["记录补丁和轨迹<br/>按需追加检查"]
+    result --> review["用户审查<br/>改动、测试与费用"]
+    result -.->|有必要且预算允许| learn["提出候选策略<br/>用相似任务验证"]
     learn -.->|验证通过后才复用| setup
 
     classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
@@ -245,7 +260,7 @@ REPO="/absolute/path/to/python-repo"
 
 回放只核对首选文件。代码有没有修好，还要靠测试判断。
 
-### 实验验证了什么
+### 早期的导航和记忆实验
 
 [回放 33 个仓库的 253 道历史任务](docs/results.zh-CN.md#transfer)后，**没有一条规则达到全局复用条件**。把旧经验合在一起排序，首选文件在首批多命中 10 题，复验少命中 1 题。回放只检查首选文件，不会写入现场记忆。
 

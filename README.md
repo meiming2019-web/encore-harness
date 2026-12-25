@@ -1,12 +1,27 @@
 # Encore Harness
 
-**English** · [简体中文](README.zh-CN.md) · [Architecture](#architecture) · [Runbook](#runbook) · [Source map](#internals) · [User guide](docs/manual.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [Benchmark](#benchmark) · [Architecture](#architecture) · [Runbook](#runbook) · [Source map](#internals) · [User guide](docs/manual.md) · [Release notes](CHANGELOG.md)
 
 **A budget-aware coding agent harness that learns from execution traces.**
 
 Give Encore Harness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
 
 [MIT](LICENSE) · **0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
+
+<a id="benchmark"></a>
+## Benchmark results
+
+On **27 held-out Python tasks** from a locally graded SWE-bench Pro V2 subset, Encore Harness raised the patch pass rate by **38.9 percentage points** and reduced model fees by **28.7%**. Both systems used DeepSeek Flash with the same limits. Each ran every task twice.
+
+| Held-out Python tasks | mini-swe-agent 2.4.6 | Encore Harness |
+| --- | ---: | ---: |
+| Runs passing all required tests | 21/54 (38.9%) | **42/54 (77.8%)** |
+| Tasks passing both rounds | 6/27 | **18/27** |
+| Model fees including failed runs | ¥2.9819 | **¥2.1258** |
+
+We graded the final patch even when the agent hit a limit. The tasks came from three previously tested repositories. The comparison covers the full frozen configuration. A separate 40-task test found no clear gain from the learned policy and memory alone.
+
+[See results by group for all 123 tasks, scoring rules and ablations](docs/results.md#pro-v2)
 
 <a id="architecture"></a>
 ## System architecture
@@ -15,13 +30,13 @@ In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) us
 
 ```mermaid
 flowchart TB
-    input["Git repo + task + budget"] --> setup["Prepare an isolated copy<br/>and select a strategy"]
-    setup --> agent["Agent · mini-swe-agent<br/>Read, edit and test code"]
-    agent -->|Actions and results| harness["Harness<br/>Track progress and budget<br/>Adjust context"]
+    input["Git repository<br/>Task + budget"] --> setup["Isolate the repo<br/>Select a policy"]
+    setup --> agent["mini-swe-agent<br/>Read, edit, test"]
+    agent -->|Actions and results| harness["Harness<br/>Check budget<br/>Adjust context"]
     harness -->|Next input| agent
-    agent -->|Run ends| result["Save the patch and trace<br/>Run extra checks if needed"]
-    result --> review["User review<br/>Changes, tests and cost"]
-    result -.->|If budget allows| learn["Test a candidate strategy<br/>on similar tasks"]
+    agent -->|Run ends| result["Save the patch<br/>and trace"]
+    result --> review["User review<br/>Patch and cost"]
+    result -.->|If budget allows| learn["Test a new policy<br/>on similar tasks"]
     learn -.->|Reuse if validated| setup
 
     classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
@@ -245,7 +260,7 @@ The `scripts.replay_navigation` command above starts with empty memory. It reads
 
 The replay checks file selection. Proving a repair works requires tests.
 
-### What the experiments showed
+### Earlier experiments with navigation and memory
 
 **No rule qualified for global use** in a [replay of 253 historical tasks from 33 repositories](docs/results.md#transfer). Combining earlier votes gained ten first-file hits on the original set and lost one on the follow-up. The replay measured file selection only and left live memory untouched.
 
