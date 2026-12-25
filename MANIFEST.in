@@ -1,4 +1,4 @@
-include .gitignore README.md README.zh-CN.md CHANGELOG.md
+include .gitignore LICENSE README.md README.zh-CN.md CHANGELOG.md
 include Open?EvoHarness.command
 include docs/*.md docs/*.svg
 include evostream/samples/cachetools/LICENSE evostream/samples/cachetools/manifest.json evostream/samples/cachetools/snapshot.tgz

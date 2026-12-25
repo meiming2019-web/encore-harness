@@ -4,7 +4,7 @@
 
 选一个 Git 仓库，写一条需求。[mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 会在临时副本里读代码、修改和跑测试。你可以在浏览器里实时查看执行过程，了解 Harness 何时调整上下文、反馈测试结果或复用经验，最后审查生成的补丁。
 
-**0.4.0 · 实验版 · mini-swe-agent 2.4.6**　下文适用于 GitHub 源码版。拿到带 `runtime/` 目录的 Apple Silicon 离线包时，请用[离线包启动说明](desktop/README.md)。
+[MIT](LICENSE) · **0.4.0 · 实验版 · mini-swe-agent 2.4.6**　下文适用于 GitHub 源码版。拿到带 `runtime/` 目录的 Apple Silicon 离线包时，请用[离线包启动说明](desktop/README.md)。
 
 <a id="architecture"></a>
 ## 系统架构
@@ -253,3 +253,7 @@ REPO="/absolute/path/to/python-repo"
 | [tests/](tests/) | 执行、学习决策和保护机制的离线测试 |
 
 </details>
+
+## 开源许可
+
+EvoHarness 采用 [MIT 许可证](LICENSE)，允许使用、修改、分发和商用。分发软件或其实质性部分时，请保留版权和许可声明。随附的 [cachetools](evostream/samples/cachetools/LICENSE) 和 [xmltodict](evostream/samples/xmltodict/LICENSE) 示例保留各自的原始许可证。第三方代码和任务节选仍适用各自的上游条款。

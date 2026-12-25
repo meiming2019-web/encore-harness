@@ -4,7 +4,7 @@
 
 Give EvoHarness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
 
-**0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
+[MIT](LICENSE) · **0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
 
 <a id="architecture"></a>
 ## System architecture
@@ -253,3 +253,7 @@ All 30 tasks had appeared in earlier research. Each main arm ran once per task w
 | [tests/](tests/) | Offline tests for execution, learning decisions and safeguards |
 
 </details>
+
+## License
+
+EvoHarness is available under the [MIT License](LICENSE). You may use, modify and distribute it, including commercially, as long as you retain the copyright and license notices. The bundled [cachetools](evostream/samples/cachetools/LICENSE) and [xmltodict](evostream/samples/xmltodict/LICENSE) examples retain their original licenses. Third-party code and task excerpts remain subject to their upstream terms.

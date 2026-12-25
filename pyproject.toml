@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "evoharness-lab"
 version = "0.4.0"
 description = "An experimental single-entry coding harness with evidence-gated learning."
 readme = "docs/package.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "mini-swe-agent==2.4.6",
