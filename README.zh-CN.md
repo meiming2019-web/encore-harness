@@ -11,14 +11,33 @@
 <a id="architecture"></a>
 ## 系统架构
 
-下图展示工作台的 **编程** 模式。蓝色的 **Agent** 执行命令，绿色的 **Harness** 根据命令结果调整下一轮输入。紫色虚线表示跨任务学习，只有证据和预算允许时才会尝试。**分析** 模式只读代码并回答问题。
+下图展示工作台的 **编程** 模式。蓝色的 **Agent** 执行命令，绿色的 **Harness** 根据命令结果调整下一轮输入。虚线表示新策略通过验证后，如何用于后续任务。**分析** 模式只读代码并回答问题。
 
-[![Encore Harness 编程流程。工作台准备仓库副本，Agent 把命令和结果交给 Harness，Harness 给下一轮提供反馈。主结果交给用户审查，可复用的改进要在后续任务中验证。](docs/architecture.zh-CN.svg)](docs/architecture.zh-CN.svg)
+```mermaid
+flowchart TB
+    input["Git 仓库 + 开发需求 + 预算"] --> setup["准备隔离副本<br/>选择执行策略"]
+    setup --> agent["Agent · mini-swe-agent<br/>读代码、做修改、跑测试"]
+    agent -->|命令与结果| harness["Harness 控制层<br/>检查进展和剩余预算<br/>调整上下文"]
+    harness -->|调整下一轮输入| agent
+    agent -->|本次执行结束| result["保存补丁与执行轨迹<br/>按需追加检查"]
+    result --> review["用户审查<br/>代码改动、测试结果与费用"]
+    result -.->|有必要且预算允许| learn["提出候选策略<br/>在其他相似任务上验证"]
+    learn -.->|验证通过后才复用| setup
+
+    classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
+    classDef execution fill:#eaf3ff,stroke:#4380c9,color:#13487c
+    classDef control fill:#e5f7f1,stroke:#19856a,color:#075745
+    classDef learning fill:#f3efff,stroke:#8965c6,color:#51318e
+    class input,setup,result,review step
+    class agent execution
+    class harness control
+    class learn learning
+```
 
 - **同一个任务里**，如果 Agent 反复读取同一段代码，Harness 可以在下一次请求中提示另一个相关位置。这条提示只影响当前任务。
 - **多个任务之间**，如果 Agent 经常分多轮读取互不依赖的文件，Harness 可以提出“把这些读取合并到一条命令里”的新策略，再用其他相似任务比较测试结果和费用。证据不足就保留原策略。模型参数始终不变。
 
-[放大架构图](docs/architecture.zh-CN.svg) · [按模块查看源码](#internals) · [直接开始免费回放](#replay)
+[查看详细架构图（SVG）](docs/architecture.zh-CN.svg) · [按模块查看源码](#internals) · [直接开始免费回放](#replay)
 
 <a id="runbook"></a>
 ## 操作手册 · 从这里开始

@@ -11,14 +11,33 @@ Give Encore Harness a Git repository and one request. Watch [mini-swe-agent](htt
 <a id="architecture"></a>
 ## System architecture
 
-In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) uses the results to adjust the next request. The dashed purple path shows cross-task learning when evidence and budget allow. **Analyze** only reads code and answers questions.
+In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) uses the results to adjust the next request. The dashed arrows show how a strategy can carry over to later tasks after validation. **Analyze** only reads code and answers questions.
 
-[![Encore Harness prepares a repository snapshot. The agent sends actions and results to the harness, which adjusts the next request. The user reviews the main result. Proposed improvements can be tested on later tasks.](docs/architecture.svg)](docs/architecture.svg)
+```mermaid
+flowchart TB
+    input["Git repo + task + budget"] --> setup["Prepare an isolated copy<br/>and select a strategy"]
+    setup --> agent["Agent · mini-swe-agent<br/>Read, edit and test code"]
+    agent -->|Actions and results| harness["Harness<br/>Track progress and budget<br/>Adjust context"]
+    harness -->|Next input| agent
+    agent -->|Run ends| result["Save the patch and trace<br/>Run extra checks if needed"]
+    result --> review["User review<br/>Changes, tests and cost"]
+    result -.->|If budget allows| learn["Test a candidate strategy<br/>on similar tasks"]
+    learn -.->|Reuse if validated| setup
+
+    classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
+    classDef execution fill:#eaf3ff,stroke:#4380c9,color:#13487c
+    classDef control fill:#e5f7f1,stroke:#19856a,color:#075745
+    classDef learning fill:#f3efff,stroke:#8965c6,color:#51318e
+    class input,setup,result,review step
+    class agent execution
+    class harness control
+    class learn learning
+```
 
 - **Within a task**, if the agent keeps reading the same lines, the harness can point it to another relevant location in the next request. That hint applies to this run only.
 - **Across tasks**, if the agent often spends several turns on independent file reads, the harness can propose batching them into one command. It compares test results and costs on other similar tasks and can keep the original policy if the evidence is weak. Model weights stay fixed.
 
-[View full size](docs/architecture.svg) · [Find each module in the code](#internals) · [Skip to free replay](#replay)
+[View the detailed diagram (SVG)](docs/architecture.svg) · [Find each module in the code](#internals) · [Skip to free replay](#replay)
 
 <a id="runbook"></a>
 ## Runbook · Start here
