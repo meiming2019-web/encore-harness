@@ -1,6 +1,8 @@
-# EvoHarness
+# Encore Harness
 
 [English](README.md) · **简体中文** · [架构](#architecture) · [操作手册](#runbook) · [源码导读](#internals) · [详细指南](docs/manual.zh-CN.md) · [评测结果](docs/results.zh-CN.md) · [版本说明](CHANGELOG.md)
+
+**一个能从执行轨迹中学习、按预算调整策略的编程 Agent 控制层。**
 
 选一个 Git 仓库，写一条需求。[mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 会在临时副本里读代码、修改和跑测试。你可以在浏览器里实时查看执行过程，了解 Harness 何时调整上下文、反馈测试结果或复用经验，最后审查生成的补丁。
 
@@ -11,7 +13,7 @@
 
 下图展示工作台的 **编程** 模式。蓝色的 **Agent** 执行命令，绿色的 **Harness** 根据命令结果调整下一轮输入。紫色虚线表示跨任务学习，只有证据和预算允许时才会尝试。**分析** 模式只读代码并回答问题。
 
-[![EvoHarness 编程流程。工作台准备仓库副本，Agent 把命令和结果交给 Harness，Harness 给下一轮提供反馈。主结果交给用户审查，可复用的改进要在后续任务中验证。](docs/architecture.zh-CN.svg)](docs/architecture.zh-CN.svg)
+[![Encore Harness 编程流程。工作台准备仓库副本，Agent 把命令和结果交给 Harness，Harness 给下一轮提供反馈。主结果交给用户审查，可复用的改进要在后续任务中验证。](docs/architecture.zh-CN.svg)](docs/architecture.zh-CN.svg)
 
 - **同一个任务里**，如果 Agent 反复读取同一段代码，Harness 可以在下一次请求中提示另一个相关位置。这条提示只影响当前任务。
 - **多个任务之间**，如果 Agent 经常分多轮读取互不依赖的文件，Harness 可以提出“把这些读取合并到一条命令里”的新策略，再用其他相似任务比较测试结果和费用。证据不足就保留原策略。模型参数始终不变。
@@ -28,27 +30,27 @@
 | 第一次让 Agent 动手 | [准备源码](#setup) → [检查环境](#check) → [配置密钥](#key) → [运行示例](#example) | 授权并提交后调用 |
 | 用自己的项目提问或改代码 | [启动工作台](#key) → [连接仓库](#project) → [验收结果](#review) | 两种模式都会收费 |
 
-**已经装好？** 启动 Docker，在 EvoHarness 源码目录运行 `sh "Open EvoHarness.command"`。如果已在带密钥的工作台中，直接点 **新建任务**。一次只跑一个任务。
+**已经装好？** 启动 Docker，在 Encore Harness 源码目录运行 `sh "Open Encore Harness.command"`。如果已在带密钥的工作台中，直接点 **新建任务**。一次只跑一个任务。
 
 <a id="setup"></a>
 ## 1. 首次准备源码
 
 1. 在 GitHub 点 **Code → Download ZIP**，完整解压到可写目录。已经克隆仓库的用户可以直接进入克隆目录。
 2. 在 macOS 或 Linux 上安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。暂不支持原生 Windows。
-3. 在能看到 `Open EvoHarness.command` 的目录打开终端。先确认以下两条命令能分别显示版本号和文件名。
+3. 在能看到 `Open Encore Harness.command` 的目录打开终端。先确认以下两条命令能分别显示版本号和文件名。
 
 ```sh
 uv --version
-ls "Open EvoHarness.command"
+ls "Open Encore Harness.command"
 ```
 
-首次启动会按需下载 Python 3.12，在当前目录创建 `.venv` 并安装依赖。无需单独安装 Mini 或启动前端服务。**下面的启动命令均在 EvoHarness 目录执行。** 要修改的项目稍后在网页里选择。
+首次启动会按需下载 Python 3.12，在当前目录创建 `.venv` 并安装依赖。无需单独安装 Mini 或启动前端服务。**下面的启动命令均在 Encore Harness 目录执行。** 要修改的项目稍后在网页里选择。
 
 <a id="replay"></a>
 ## 2. 想先免费体验？打开回放
 
 ```sh
-sh "Open EvoHarness.command" --replay
+sh "Open Encore Harness.command" --replay
 ```
 
 浏览器会打开 **新建仓库任务**。如果没有自动打开，请复制终端中以 `http://127.0.0.1` 开头的完整地址。默认显示中文，点顶部的 **English** 可切换语言。即使已经设置了密钥，此模式也会忽略它。页面提示缺少密钥是正常的。
@@ -65,7 +67,7 @@ sh "Open EvoHarness.command" --replay
 ```sh
 git --version
 docker info
-sh "Open EvoHarness.command" --check
+sh "Open Encore Harness.command" --check
 ```
 
 看到 `Sandbox ready` 和 `Ready: monitor, Mini, examples, Git and offline sandbox. No model calls.` 后，终端会回到命令行。**检查成功不会打开网页，也不会验证 API Key 或余额。**
@@ -80,7 +82,7 @@ sh "Open EvoHarness.command" --check
 **先在终端运行以下命令，等提示出现再粘贴密钥。** 这样密钥不会出现在命令历史里。
 
 ```sh
-sh "Open EvoHarness.command"
+sh "Open Encore Harness.command"
 ```
 
 - 看到 `DeepSeek key (hidden, Enter for free replay)` 时粘贴密钥，按回车。输入时屏幕不显示字符。留空回车会进入回放模式。
@@ -97,7 +99,7 @@ sh "Open EvoHarness.command"
 ```sh
 set +x
 export DEEPSEEK_API_KEY="$(.venv/bin/python -I -c 'from getpass import getpass; print(getpass("DeepSeek API key: ").strip())')"
-sh "Open EvoHarness.command"
+sh "Open Encore Harness.command"
 ```
 
 环境变量会被此终端随后启动的程序继承。结束服务后执行 `unset DEEPSEEK_API_KEY` 清除。
@@ -154,20 +156,20 @@ git apply --stat "$PATCH"
 git apply --check "$PATCH"
 ```
 
-以上命令不会修改文件。最后一条成功只说明补丁可以应用。审查差异后，在独立分支或副本中应用并运行项目测试。EvoHarness 不会自动修改你的工作区或推送 GitHub。
+以上命令不会修改文件。最后一条成功只说明补丁可以应用。审查差异后，在独立分支或副本中应用并运行项目测试。Encore Harness 不会自动修改你的工作区或推送 GitHub。
 
 ### 退出和下次运行
 
 关闭网页不会停止后台任务。重新打开同一地址即可继续查看。任务结束后，先保存补丁，按需点 **回放本次运行**。然后点 **新建任务** 继续，或在终端按 `Ctrl+C` 退出。
 
-服务只保留最近一次任务的回放，重启后消失。长期记录另存于 macOS 的 `~/Library/Application Support/EvoHarness/runs` 或 Linux 的 `~/.local/share/evoharness/runs`。请勿提交这些记录。
+服务只保留最近一次任务的回放，重启后消失。长期记录另存于 macOS 的 `~/Library/Application Support/Encore Harness/runs` 或 Linux 的 `~/.local/share/encore-harness/runs`。升级时，如果新数据目录不存在，启动器会沿用旧版历史。可用 `ENCORE_HARNESS_RUN_DIR` 指定独立的历史目录。请勿提交这些记录。
 
 <a id="help"></a>
 ## 遇到问题时
 
 | 现象 | 下一步 |
 | --- | --- |
-| 找不到启动文件或 `uv` | 回到解压后的 EvoHarness 根目录，重做[第 1 步](#setup)。安装 uv 后重新打开终端 |
+| 找不到启动文件或 `uv` | 回到解压后的 Encore Harness 根目录，重做[第 1 步](#setup)。安装 uv 后重新打开终端 |
 | `--check` 失败 | 确认 `docker info` 能看到服务端，检查镜像下载网络。沙箱运行时断网，缺少项目依赖时可[配置自定义镜像](docs/manual.zh-CN.md#live) |
 | 页面提示缺少密钥、运行按钮灰色 | 用[第 4 步](#key)重新启动，勿带 `--replay`。确认仓库已连接、需求已填写、上限有效，最后重新勾选授权 |
 | GitHub 连接失败 | 使用公开仓库根地址，检查网络，或改用本地 Git 仓库 |
@@ -177,11 +179,11 @@ git apply --check "$PATCH"
 <details>
 <summary>进阶 · 命令行预览、回放与测试</summary>
 
-完成首次启动后，在 EvoHarness 目录运行以下命令。把 `REPO` 改成已提交 Python 源码的本地仓库路径。预览不调用模型，输出应包含 `"status": "preview"` 和 `"paid_requests": 0`。
+完成首次启动后，在 Encore Harness 目录运行以下命令。把 `REPO` 改成已提交 Python 源码的本地仓库路径。预览不调用模型，输出应包含 `"status": "preview"` 和 `"paid_requests": 0`。
 
 ```sh
 REPO="/absolute/path/to/python-repo"
-.venv/bin/evo-repo --repo "$REPO" --task "Return an empty list for empty input." --cap 0.50
+.venv/bin/encore-harness --repo "$REPO" --task "Return an empty list for empty input." --cap 0.50
 ```
 
 命令行的 `--live` 会发起付费请求，需要另行[配置镜像和密钥](docs/manual.zh-CN.md#live)。命令行与网页分别记录历史。下方是免费回放和测试命令。
@@ -200,13 +202,13 @@ REPO="/absolute/path/to/python-repo"
 
 | 模块 | 实际做什么 | 源码 |
 | --- | --- | --- |
-| 工作台与调度 | 固定仓库版本。主执行、复核和学习共用一次任务的费用上限。 | [网页入口](evostream/web.py) · [任务调度](evostream/unified.py) |
-| 任务准备 | 查找适用的项目策略，给候选源码片段排序，决定先给模型看哪里。 | [策略选择](evostream/applicability.py) · [文件定位](evostream/navigation.py) |
-| Agent 执行循环 | mini-swe-agent 调用 DeepSeek Flash 生成命令，在断网的 Docker 副本里执行，返回命令输出。 | [运行控制](evostream/runner.py) · [Mini 接入](evoexp/agent.py) |
-| Harness 任务内反馈 | 尽量保留可复用的上下文前缀。遇到匹配信号时，可提供已获准的记忆、操作步骤或只读工具结果。Agent 写的失败断言在原始副本中复现后，可用来复查修改。 | [上下文](evostream/context.py) · [经验选择](evostream/routing.py) · [临时检查](evostream/task_checks.py) |
-| 结果复核 | 固定主任务补丁，按条件检查改动。未完成的草稿可以只读复核，超出独立 Python 验证范围的修改交给用户审查。后续对照不能替换主补丁。 | [轨迹复核](evostream/workspace.py) · [草稿复核](evostream/recover_cli.py) |
-| 跨任务学习 | 可只记录观察，也可提出或评估一类改进。提出候选的任务不能批准自己的候选。系统用其他任务的检查结果和费用决定试用、确认或撤回。 | [经验生成](evostream/craft.py) · [经验评估](evostream/choice.py) · [策略生成](evostream/policy.py) · [策略评估](evostream/control.py) |
-| 项目与全局记忆 | 经验证的修改可为文件定位提供证据。网页端只允许通过独立仓库验证的规则跨项目影响首个 Python 源文件的选择。项目经验优先。 | [项目证据](evostream/navigation_feedback.py) · [跨仓规则](evostream/global_memory.py) |
+| 工作台与调度 | 固定仓库版本。主执行、复核和学习共用一次任务的费用上限。 | [网页入口](encore_harness/web.py) · [任务调度](encore_harness/unified.py) |
+| 任务准备 | 查找适用的项目策略，给候选源码片段排序，决定先给模型看哪里。 | [策略选择](encore_harness/applicability.py) · [文件定位](encore_harness/navigation.py) |
+| Agent 执行循环 | mini-swe-agent 调用 DeepSeek Flash 生成命令，在断网的 Docker 副本里执行，返回命令输出。 | [运行控制](encore_harness/runner.py) · [Mini 接入](encore_harness/engine/agent.py) |
+| Harness 任务内反馈 | 尽量保留可复用的上下文前缀。遇到匹配信号时，可提供已获准的记忆、操作步骤或只读工具结果。Agent 写的失败断言在原始副本中复现后，可用来复查修改。 | [上下文](encore_harness/context.py) · [经验选择](encore_harness/routing.py) · [临时检查](encore_harness/task_checks.py) |
+| 结果复核 | 固定主任务补丁，按条件检查改动。未完成的草稿可以只读复核，超出独立 Python 验证范围的修改交给用户审查。后续对照不能替换主补丁。 | [轨迹复核](encore_harness/workspace.py) · [草稿复核](encore_harness/recover_cli.py) |
+| 跨任务学习 | 可只记录观察，也可提出或评估一类改进。提出候选的任务不能批准自己的候选。系统用其他任务的检查结果和费用决定试用、确认或撤回。 | [经验生成](encore_harness/craft.py) · [经验评估](encore_harness/choice.py) · [策略生成](encore_harness/policy.py) · [策略评估](encore_harness/control.py) |
+| 项目与全局记忆 | 经验证的修改可为文件定位提供证据。网页端只允许通过独立仓库验证的规则跨项目影响首个 Python 源文件的选择。项目经验优先。 | [项目证据](encore_harness/navigation_feedback.py) · [跨仓规则](encore_harness/global_memory.py) |
 
 [返回架构图](#architecture) · [决策规则和限制](docs/manual.zh-CN.md#learn) · [项目记忆](docs/manual.zh-CN.md#memory) · [代码导读](docs/core-reading.zh-CN.md) · [命令行流程图](docs/unified.svg) · [命令行手册](docs/manual.zh-CN.md#run)
 
@@ -244,11 +246,11 @@ REPO="/absolute/path/to/python-repo"
 
 | 目录 | 职责 |
 | --- | --- |
-| [evostream/web.py](evostream/web.py) | 连接公开 GitHub 项目或本地 Git 仓库、提供运行监控页 |
-| [evostream/unified.py](evostream/unified.py) | 统一接收任务、管理预算、决定后续动作 |
-| [evostream/evaluation.py](evostream/evaluation.py) | 离线比较独立验收的结果，计入失败尝试和策略生成费用 |
-| [evostream/](evostream/) | 运行时策略选择、上下文、导航、验证和反馈 |
-| [evoexp/](evoexp/) | Mini 接入、模型计费、Docker 沙箱和评测 |
+| [encore_harness/web.py](encore_harness/web.py) | 连接公开 GitHub 项目或本地 Git 仓库、提供运行监控页 |
+| [encore_harness/unified.py](encore_harness/unified.py) | 统一接收任务、管理预算、决定后续动作 |
+| [encore_harness/evaluation.py](encore_harness/evaluation.py) | 离线比较独立验收的结果，计入失败尝试和策略生成费用 |
+| [encore_harness/](encore_harness/) | 运行时策略选择、上下文、导航、验证和反馈 |
+| [encore_harness/engine/](encore_harness/engine/) | Mini 接入、模型计费、Docker 沙箱和评测 |
 | [scripts/](scripts/) 和 [examples/](examples/) | 七个离线演示、回放记录和环境准备脚本 |
 | [tests/](tests/) | 执行、学习决策和保护机制的离线测试 |
 
@@ -256,4 +258,4 @@ REPO="/absolute/path/to/python-repo"
 
 ## 开源许可
 
-EvoHarness 采用 [MIT 许可证](LICENSE)，允许使用、修改、分发和商用。分发软件或其实质性部分时，请保留版权和许可声明。随附的 [cachetools](evostream/samples/cachetools/LICENSE) 和 [xmltodict](evostream/samples/xmltodict/LICENSE) 示例保留各自的原始许可证。第三方代码和任务节选仍适用各自的上游条款。
+Encore Harness 采用 [MIT 许可证](LICENSE)，允许使用、修改、分发和商用。分发软件或其实质性部分时，请保留版权和许可声明。随附的 [cachetools](encore_harness/samples/cachetools/LICENSE) 和 [xmltodict](encore_harness/samples/xmltodict/LICENSE) 示例保留各自的原始许可证。第三方代码和任务节选仍适用各自的上游条款。

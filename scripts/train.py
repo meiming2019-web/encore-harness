@@ -4,13 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
-from evoexp.agent import NATIVE
-from evoexp.core import ROOT, Meter, encode, load, lockfile
-from evoexp.learning import compact_trace
-from evoexp.learning import propose as first
-from evoexp.tasks import DATA
-from evoexp.workflow import AUTHOR, BASE, verify
-from evoexp.workflow import propose as second
+from encore_harness.engine.agent import NATIVE
+from encore_harness.engine.core import ROOT, Meter, encode, load, lockfile
+from encore_harness.engine.learning import compact_trace
+from encore_harness.engine.learning import propose as first
+from encore_harness.engine.tasks import DATA
+from encore_harness.engine.workflow import AUTHOR, BASE, verify
+from encore_harness.engine.workflow import propose as second
 from scripts.selection import run, score, validate, validate_structured
 
 PILOT = dict(

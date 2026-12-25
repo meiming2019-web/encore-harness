@@ -6,10 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.cli import committed
-from evoexp.core import save
-from evoexp.sandbox import patch as diff
-from evostream import submission
+from encore_harness import submission
+from encore_harness.engine.cli import committed
+from encore_harness.engine.core import save
+from encore_harness.engine.sandbox import patch as diff
 
 TASK = "Fix the returned amount."
 CODE = "src/pkg/amount.py"

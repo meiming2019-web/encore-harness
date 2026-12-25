@@ -1,8 +1,10 @@
-# EvoHarness
+# Encore Harness
 
 **English** · [简体中文](README.zh-CN.md) · [Architecture](#architecture) · [Runbook](#runbook) · [Source map](#internals) · [User guide](docs/manual.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
 
-Give EvoHarness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
+**A budget-aware coding agent harness that learns from execution traces.**
+
+Give Encore Harness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
 
 [MIT](LICENSE) · **0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
 
@@ -11,7 +13,7 @@ Give EvoHarness a Git repository and one request. Watch [mini-swe-agent](https:/
 
 In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) uses the results to adjust the next request. The dashed purple path shows cross-task learning when evidence and budget allow. **Analyze** only reads code and answers questions.
 
-[![EvoHarness prepares a repository snapshot. The agent sends actions and results to the harness, which adjusts the next request. The user reviews the main result. Proposed improvements can be tested on later tasks.](docs/architecture.svg)](docs/architecture.svg)
+[![Encore Harness prepares a repository snapshot. The agent sends actions and results to the harness, which adjusts the next request. The user reviews the main result. Proposed improvements can be tested on later tasks.](docs/architecture.svg)](docs/architecture.svg)
 
 - **Within a task**, if the agent keeps reading the same lines, the harness can point it to another relevant location in the next request. That hint applies to this run only.
 - **Across tasks**, if the agent often spends several turns on independent file reads, the harness can propose batching them into one command. It compares test results and costs on other similar tasks and can keep the original policy if the evidence is weak. Model weights stay fixed.
@@ -28,27 +30,27 @@ In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) us
 | Run my first repair | [Set up](#setup) → [Check](#check) → [Set the key](#key) → [Try the example](#example) | Paid after consent and submission |
 | Ask about my project or change it | [Start the workbench](#key) → [Connect a repository](#project) → [Review](#review) | Both modes are paid |
 
-**Already set up?** Start Docker and run `sh "Open EvoHarness.command"` from the EvoHarness folder. If the workbench is already running with a key, choose **New task**. Run one task at a time.
+**Already set up?** Start Docker and run `sh "Open Encore Harness.command"` from the Encore Harness folder. If the workbench is already running with a key, choose **New task**. Run one task at a time.
 
 <a id="setup"></a>
 ## 1. Set up the source folder once
 
 1. On GitHub, select **Code → Download ZIP** and extract the entire archive into a writable folder. If you cloned the repo, use the clone.
 2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS or Linux. Native Windows is unsupported.
-3. Open a terminal in the folder containing `Open EvoHarness.command`. These commands should print a version and the launcher filename.
+3. Open a terminal in the folder containing `Open Encore Harness.command`. These commands should print a version and the launcher filename.
 
 ```sh
 uv --version
-ls "Open EvoHarness.command"
+ls "Open Encore Harness.command"
 ```
 
-The first launch needs internet access to obtain Python 3.12 and install dependencies in `.venv`. The launcher starts both the UI and the backend. **Run the launch commands from the EvoHarness folder.** Choose the project you want to change later in the browser.
+The first launch needs internet access to obtain Python 3.12 and install dependencies in `.venv`. The launcher starts both the UI and the backend. **Run the launch commands from the Encore Harness folder.** Choose the project you want to change later in the browser.
 
 <a id="replay"></a>
 ## 2. Take a free tour
 
 ```sh
-sh "Open EvoHarness.command" --replay
+sh "Open Encore Harness.command" --replay
 ```
 
 The browser opens **New repository task**. If it does not open automatically, copy the full address starting with `http://127.0.0.1` from your terminal. The interface defaults to Simplified Chinese. Select **English** in the top bar. Replay mode ignores any configured key, so a missing-key notice is expected.
@@ -65,7 +67,7 @@ Install [Git](https://git-scm.com/downloads) and [Docker](https://docs.docker.co
 ```sh
 git --version
 docker info
-sh "Open EvoHarness.command" --check
+sh "Open Encore Harness.command" --check
 ```
 
 Look for `Sandbox ready` followed by `Ready: monitor, Mini, examples, Git and offline sandbox. No model calls.` The command returns to your shell. **It does not open a browser, validate your API key or check your balance.**
@@ -80,7 +82,7 @@ The workbench uses DeepSeek Flash. Sign in to the [DeepSeek API Keys page](https
 **Run the command first. Wait for the hidden terminal prompt before pasting the key.** This keeps it out of your shell history.
 
 ```sh
-sh "Open EvoHarness.command"
+sh "Open Encore Harness.command"
 ```
 
 - At `DeepSeek key (hidden, Enter for free replay)`, paste the key and press Enter. The terminal displays no characters as you type. Pressing Enter with an empty prompt starts replay mode.
@@ -97,7 +99,7 @@ After step 3, Bash and Zsh users can set an environment variable via a hidden pr
 ```sh
 set +x
 export DEEPSEEK_API_KEY="$(.venv/bin/python -I -c 'from getpass import getpass; print(getpass("DeepSeek API key: ").strip())')"
-sh "Open EvoHarness.command"
+sh "Open Encore Harness.command"
 ```
 
 Other programs launched from this terminal inherit the variable. After stopping the server, run `unset DEEPSEEK_API_KEY` to clear it.
@@ -154,20 +156,20 @@ git apply --stat "$PATCH"
 git apply --check "$PATCH"
 ```
 
-These commands leave your files untouched. A successful check means Git can apply the patch. Review the diff, apply it in a separate branch or copy and run the project's tests before merging. EvoHarness never applies the patch to your checkout or pushes it to GitHub.
+These commands leave your files untouched. A successful check means Git can apply the patch. Review the diff, apply it in a separate branch or copy and run the project's tests before merging. Encore Harness never applies the patch to your checkout or pushes it to GitHub.
 
 ### Stop or start another run
 
 Closing the tab leaves the worker running. Reopen the same URL to reconnect. Once the task finishes, save the patch and select **Replay this run** if needed. Choose **New task** to continue or press `Ctrl+C` in the terminal to stop the server.
 
-Only the latest replay is held in server memory. It disappears on restart. Private history persists under `~/Library/Application Support/EvoHarness/runs` on macOS or `~/.local/share/evoharness/runs` on Linux. Keep those files out of Git.
+Only the latest replay is held in server memory. It disappears on restart. Private history persists under `~/Library/Application Support/Encore Harness/runs` on macOS or `~/.local/share/encore-harness/runs` on Linux. If the new folder does not exist, upgrades reuse the previous installation’s history. Set `ENCORE_HARNESS_RUN_DIR` to choose a separate history. Keep those files out of Git.
 
 <a id="help"></a>
 ## Troubleshooting
 
 | Symptom | What to do |
 | --- | --- |
-| Launcher file or `uv` missing | Return to the extracted EvoHarness folder and repeat [step 1](#setup). Reopen your terminal after installing uv |
+| Launcher file or `uv` missing | Return to the extracted Encore Harness folder and repeat [step 1](#setup). Reopen your terminal after installing uv |
 | `--check` fails | Confirm that `docker info` shows a server. Check access to the container registry. The running sandbox has no network. Supply a [custom image](docs/manual.md#live) for extra dependencies |
 | Missing key or disabled run button | Restart using [step 4](#key) without `--replay`. Check the repository connection, request and cap, then tick the consent box last |
 | GitHub cannot connect | Use the public repository root, check the network or connect a local Git checkout |
@@ -177,11 +179,11 @@ Only the latest replay is held in server memory. It disappears on restart. Priva
 <details>
 <summary>Advanced · CLI preview, offline replay and tests</summary>
 
-After the first launch, run these commands in the EvoHarness source folder. Point `REPO` at a local Git checkout with committed Python source. Preview makes no model calls. Expect `"status": "preview"` and `"paid_requests": 0`.
+After the first launch, run these commands in the Encore Harness source folder. Point `REPO` at a local Git checkout with committed Python source. Preview makes no model calls. Expect `"status": "preview"` and `"paid_requests": 0`.
 
 ```sh
 REPO="/absolute/path/to/python-repo"
-.venv/bin/evo-repo --repo "$REPO" --task "Return an empty list for empty input." --cap 0.50
+.venv/bin/encore-harness --repo "$REPO" --task "Return an empty list for empty input." --cap 0.50
 ```
 
 The CLI's `--live` flag incurs charges and needs [separate image and key setup](docs/manual.md#live). CLI and web history are separate. These replay and test commands are free.
@@ -200,13 +202,13 @@ The [store repair replay](docs/manual.md#monitor) shows how two earlier repairs 
 
 | Component | What it does | Source |
 | --- | --- | --- |
-| Workbench and controller | Pin the repository revision and share one spending cap across the main run, review and learning. | [Web entry](evostream/web.py) · [Controller](evostream/unified.py) |
-| Task setup | Select an applicable project policy and rank source excerpts for the first request. | [Policy selection](evostream/applicability.py) · [Navigation](evostream/navigation.py) |
-| Agent loop | mini-swe-agent asks DeepSeek Flash for commands, runs them in a disposable Docker workspace without network access and returns the output. | [Runner](evostream/runner.py) · [Mini integration](evoexp/agent.py) |
-| In-task feedback | Preserve reusable prompt prefixes where possible. Matching signals can trigger an approved memory, procedure or read-only tool result. A failing assertion written by the agent can become a temporary check after it reproduces on the original code. | [Context](evostream/context.py) · [Routing](evostream/routing.py) · [Task checks](evostream/task_checks.py) |
-| Result review | Keep the main patch and check it when possible. An unfinished draft may get a read-only review. Changes outside the independent Python checks need human review. A comparison cannot replace the main patch. | [Trace review](evostream/workspace.py) · [Draft review](evostream/recover_cli.py) |
-| Cross-task learning | Record observations or work on one kind of improvement per task. The task that produced a candidate cannot approve it. Checks and costs on other tasks guide trials, adoption and rollback. | [Authoring](evostream/craft.py) · [Experience evaluation](evostream/choice.py) · [Policy proposals](evostream/policy.py) · [Policy evaluation](evostream/control.py) |
-| Project and global memory | Verified edits can inform file ranking. Only rules validated on independent repositories can influence the first Python file selected across web projects. Project evidence takes priority. | [Project evidence](evostream/navigation_feedback.py) · [Cross-project rules](evostream/global_memory.py) |
+| Workbench and controller | Pin the repository revision and share one spending cap across the main run, review and learning. | [Web entry](encore_harness/web.py) · [Controller](encore_harness/unified.py) |
+| Task setup | Select an applicable project policy and rank source excerpts for the first request. | [Policy selection](encore_harness/applicability.py) · [Navigation](encore_harness/navigation.py) |
+| Agent loop | mini-swe-agent asks DeepSeek Flash for commands, runs them in a disposable Docker workspace without network access and returns the output. | [Runner](encore_harness/runner.py) · [Mini integration](encore_harness/engine/agent.py) |
+| In-task feedback | Preserve reusable prompt prefixes where possible. Matching signals can trigger an approved memory, procedure or read-only tool result. A failing assertion written by the agent can become a temporary check after it reproduces on the original code. | [Context](encore_harness/context.py) · [Routing](encore_harness/routing.py) · [Task checks](encore_harness/task_checks.py) |
+| Result review | Keep the main patch and check it when possible. An unfinished draft may get a read-only review. Changes outside the independent Python checks need human review. A comparison cannot replace the main patch. | [Trace review](encore_harness/workspace.py) · [Draft review](encore_harness/recover_cli.py) |
+| Cross-task learning | Record observations or work on one kind of improvement per task. The task that produced a candidate cannot approve it. Checks and costs on other tasks guide trials, adoption and rollback. | [Authoring](encore_harness/craft.py) · [Experience evaluation](encore_harness/choice.py) · [Policy proposals](encore_harness/policy.py) · [Policy evaluation](encore_harness/control.py) |
+| Project and global memory | Verified edits can inform file ranking. Only rules validated on independent repositories can influence the first Python file selected across web projects. Project evidence takes priority. | [Project evidence](encore_harness/navigation_feedback.py) · [Cross-project rules](encore_harness/global_memory.py) |
 
 [Back to architecture](#architecture) · [Decision rules and limits](docs/manual.md#learn) · [Project memory](docs/manual.md#memory) · [Code walkthrough](docs/core-reading.md) · [CLI flow diagram](docs/unified.svg) · [CLI guide](docs/manual.md#run)
 
@@ -244,11 +246,11 @@ All 30 tasks had appeared in earlier research. Each main arm ran once per task w
 
 | Path | Purpose |
 | --- | --- |
-| [evostream/web.py](evostream/web.py) | Connect public GitHub or local Git projects and serve the run monitor |
-| [evostream/unified.py](evostream/unified.py) | One task, one budget and automatic follow-up decisions |
-| [evostream/evaluation.py](evostream/evaluation.py) | Offline comparisons of independently graded attempts, including failed attempts and generation costs |
-| [evostream/](evostream/) | Runtime policy selection, context management, navigation, evidence and feedback |
-| [evoexp/](evoexp/) | Mini integration, model metering, Docker sandbox and evaluation |
+| [encore_harness/web.py](encore_harness/web.py) | Connect public GitHub or local Git projects and serve the run monitor |
+| [encore_harness/unified.py](encore_harness/unified.py) | One task, one budget and automatic follow-up decisions |
+| [encore_harness/evaluation.py](encore_harness/evaluation.py) | Offline comparisons of independently graded attempts, including failed attempts and generation costs |
+| [encore_harness/](encore_harness/) | Runtime policy selection, context management, navigation, evidence and feedback |
+| [encore_harness/engine/](encore_harness/engine/) | Mini integration, model metering, Docker sandbox and evaluation |
 | [scripts/](scripts/) and [examples/](examples/) | Seven offline demos, recorded examples and setup utilities |
 | [tests/](tests/) | Offline tests for execution, learning decisions and safeguards |
 
@@ -256,4 +258,4 @@ All 30 tasks had appeared in earlier research. Each main arm ran once per task w
 
 ## License
 
-EvoHarness is available under the [MIT License](LICENSE). You may use, modify and distribute it, including commercially, as long as you retain the copyright and license notices. The bundled [cachetools](evostream/samples/cachetools/LICENSE) and [xmltodict](evostream/samples/xmltodict/LICENSE) examples retain their original licenses. Third-party code and task excerpts remain subject to their upstream terms.
+Encore Harness is available under the [MIT License](LICENSE). You may use, modify and distribute it, including commercially, as long as you retain the copyright and license notices. The bundled [cachetools](encore_harness/samples/cachetools/LICENSE) and [xmltodict](encore_harness/samples/xmltodict/LICENSE) examples retain their original licenses. Third-party code and task excerpts remain subject to their upstream terms.

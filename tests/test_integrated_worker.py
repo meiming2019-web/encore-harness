@@ -7,10 +7,10 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import Mock
 
-from evoexp.core import digest, load
-from evoexp.sandbox import pack
-from evostream import dispatch, loops, navigation, recall, routing, runner
-from evostream.policy import mutate, seed
+from encore_harness import dispatch, loops, navigation, recall, routing, runner
+from encore_harness.engine.core import digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import mutate, seed
 
 META = {"task": "Fix parse_unit() in tests/test_lib.py", "base": "v1"}
 FILES = {

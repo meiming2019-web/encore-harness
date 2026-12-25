@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -12,6 +13,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributionTests(unittest.TestCase):
+    def test_workbench_and_installed_entry_point(self):
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        self.assertEqual(project["name"], "encore-harness")
+        self.assertEqual(project["scripts"], {"encore-harness": "encore_harness.unified:main"})
+        self.assertTrue((ROOT / "Open Encore Harness.command").is_file())
+        self.assertTrue((ROOT / "encore_harness/engine/release.json").is_file())
+        for name in ("README.md", "README.zh-CN.md"):
+            guide = (ROOT / name).read_text(encoding="utf8")
+            self.assertIn('sh "Open Encore Harness.command" --replay', guide)
+            self.assertIn(".venv/bin/encore-harness ", guide)
+
+    def test_run_directory_override_takes_priority(self):
+        with tempfile.TemporaryDirectory() as folder:
+            env = {
+                "HOME": folder,
+                "PATH": os.defpath,
+                "EVO_RUN_DIR": str(Path(folder) / "prior"),
+            }
+            for name in ("prior", "active"):
+                if name == "active":
+                    env["ENCORE_HARNESS_RUN_DIR"] = str(Path(folder) / name)
+                output = subprocess.check_output(
+                    [
+                        sys.executable,
+                        "-B",
+                        "-S",
+                        "-c",
+                        "from encore_harness.engine.core import ROOT; print(ROOT)",
+                    ],
+                    env=env,
+                    cwd=ROOT,
+                    text=True,
+                    timeout=10,
+                )
+                self.assertEqual(output.strip(), str(Path(folder) / name))
+
     def test_public_replays_use_the_standard_library_and_leave_no_history(self):
         demos = [
             ("scripts.replay_navigation",),
@@ -40,7 +77,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_english_source_and_example_data(self):
         # Check decoded JSON as well as the file itself. Allow punctuation in task titles.
-        for folder in ("evoexp", "evostream", "scripts", "tests", "examples"):
+        for folder in ("encore_harness", "scripts", "tests", "examples"):
             for path in (ROOT / folder).rglob("*"):
                 if path.suffix not in {".py", ".json"} and path.name != "Dockerfile":
                     continue

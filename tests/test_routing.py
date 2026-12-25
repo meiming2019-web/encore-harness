@@ -9,11 +9,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import Meter, digest
-from evoexp.sandbox import pack
-from evostream import adaptive, choice, craft, dispatch, route_guard
-from evostream.control import identify
-from evostream.routing import Routed, bind
+from encore_harness import adaptive, choice, craft, dispatch, route_guard
+from encore_harness.control import identify
+from encore_harness.engine.core import Meter, digest
+from encore_harness.engine.sandbox import pack
+from encore_harness.routing import Routed, bind
 
 
 def trace(label="new", fee=1000000):

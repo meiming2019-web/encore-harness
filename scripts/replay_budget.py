@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from evoexp.core import load, sha
-from evostream import joint
+from encore_harness import joint
+from encore_harness.engine.core import load, sha
 
 DATA = Path(__file__).resolve().parents[1] / "examples/budget.json"
 CHECKSUM = "16b55d3c47e1577931e9d69a588e776bde81373874b3830063082e32fbd82abf"

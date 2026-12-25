@@ -15,7 +15,10 @@ from importlib.metadata import version
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SUPPORT = Path.home() / "Library/Application Support/EvoHarness"
+PARENT = Path.home() / "Library/Application Support"
+SUPPORT = PARENT / "Encore Harness"
+if not SUPPORT.exists() and (PARENT / "EvoHarness" / "runs").is_dir():
+    SUPPORT = PARENT / "EvoHarness"
 
 
 def checksum(path):
@@ -121,7 +124,7 @@ def sandbox(info):
     )
     if result.returncode:
         raise RuntimeError("Docker could not run the offline sandbox. Check Linux ARM64 support.")
-    os.environ["EVO_IMAGE"] = image
+    os.environ["ENCORE_HARNESS_IMAGE"] = image
 
 
 def main():
@@ -154,13 +157,18 @@ def main():
         python = str(target / "bin/python")
         os.execv(python, [python, "-IB", str(Path(__file__).resolve()), *sys.argv[1:]])
 
-    if version("evoharness-lab") != info["version"] or version("mini-swe-agent") != info["mini"]:
+    if version("encore-harness") != info["version"] or version("mini-swe-agent") != info["mini"]:
         sys.exit("Unexpected runtime. See the repair instructions in README.md.")
-    print(f"EvoHarness {info['version']} / mini-swe-agent {info['mini']}", flush=True)
+    print(f"Encore Harness {info['version']} / mini-swe-agent {info['mini']}", flush=True)
     os.environ["MSWEA_GLOBAL_CONFIG_DIR"] = str(SUPPORT / "mini-config")
     os.environ["MSWEA_SILENT_STARTUP"] = "1"
     os.environ["PYTHON_DOTENV_DISABLED"] = "1"
-    os.environ.setdefault("EVO_RUN_DIR", str(SUPPORT / "runs"))
+    run_dir = (
+        os.getenv("ENCORE_HARNESS_RUN_DIR") or os.getenv("EVO_RUN_DIR") or str(SUPPORT / "runs")
+    )
+    os.environ["ENCORE_HARNESS_RUN_DIR"] = run_dir
+    os.environ["EVO_RUN_DIR"] = run_dir  # Keep older local integrations on the same history.
+    os.environ.pop("ENCORE_HARNESS_IMAGE", None)
     os.environ.pop("EVO_IMAGE", None)
     key = os.environ.pop("DEEPSEEK_API_KEY", "").strip()
     if not args.replay:
@@ -176,7 +184,7 @@ def main():
             args.replay = True
 
     # These modules capture the sandbox image and storage directory at import time.
-    from evostream.web import Handler, Monitor, ThreadingHTTPServer
+    from encore_harness.web import Handler, Monitor, ThreadingHTTPServer
 
     if args.check:
         assert set(Monitor().status()["sample_repos"]) == {"cachetools", "xmltodict"}

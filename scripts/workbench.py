@@ -1,4 +1,4 @@
-"""Start a private local workbench from a source archive or checkout."""
+"""Start the local Encore Harness workbench from source."""
 
 import argparse
 import getpass
@@ -48,14 +48,15 @@ def sandbox():
         sys.exit("Use a local Linux Docker engine on amd64 or arm64.")
     files = [ROOT / "scripts" / name for name in ("Dockerfile", "prepare_deps.py")]
     revision = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
-    image = os.environ.get("EVO_IMAGE") or f"evoharness-lab:source-{arch}-{revision}"
+    configured = os.environ.get("ENCORE_HARNESS_IMAGE") or os.environ.get("EVO_IMAGE")
+    image = configured or f"encore-harness:source-{arch}-{revision}"
     if not docker("image", "ls", "-q", image).stdout.strip():
-        if os.environ.get("EVO_IMAGE"):
+        if configured:
             # Image IDs are valid with inspect even if they have no local tag.
             docker("image", "inspect", image)
         else:
             print(f"Preparing the local {arch} Python sandbox for the first time.", flush=True)
-            with tempfile.TemporaryDirectory(prefix="evo-build-") as context:
+            with tempfile.TemporaryDirectory(prefix="encore-harness-build-") as context:
                 subprocess.run(
                     [sys.executable, "-IB", str(files[1]), "--arch", arch, "--output", context],
                     check=True,
@@ -84,7 +85,7 @@ def sandbox():
         "-c",
         'python -c "import pytest, yaml, markupsafe"',
     )
-    os.environ["EVO_IMAGE"] = image
+    os.environ["ENCORE_HARNESS_IMAGE"] = image
     print(f"Sandbox ready: {image}", flush=True)
 
 
@@ -107,16 +108,23 @@ def main():
             sandbox()
         except (OSError, subprocess.SubprocessError) as error:
             sys.exit(f"Check Git, uv and local Docker. {error}\nUse --replay for free playback.")
-    support = (
-        Path.home() / "Library/Application Support/EvoHarness"
-        if sys.platform == "darwin"
-        else Path.home() / ".local/share/evoharness"
+    if sys.platform == "darwin":
+        parent = Path.home() / "Library/Application Support"
+        support, previous = parent / "Encore Harness", parent / "EvoHarness"
+    else:
+        parent = Path.home() / ".local/share"
+        support, previous = parent / "encore-harness", parent / "evoharness"
+    if not support.exists() and (previous / "runs").is_dir():
+        support = previous
+    run_dir = (
+        os.getenv("ENCORE_HARNESS_RUN_DIR") or os.getenv("EVO_RUN_DIR") or str(support / "runs")
     )
-    os.environ.setdefault("EVO_RUN_DIR", str(support / "runs"))
+    os.environ["ENCORE_HARNESS_RUN_DIR"] = run_dir
+    os.environ["EVO_RUN_DIR"] = run_dir  # Keep older local integrations on the same history.
     os.environ["MSWEA_GLOBAL_CONFIG_DIR"] = str(support / "mini-config")
     os.environ["PYTHON_DOTENV_DISABLED"] = "1"
     os.environ["MSWEA_SILENT_STARTUP"] = "1"
-    from evostream.web import Handler, Monitor, ThreadingHTTPServer
+    from encore_harness.web import Handler, Monitor, ThreadingHTTPServer
 
     if args.check:
         if set(Monitor().status()["sample_repos"]) != {"cachetools", "xmltodict"}:
@@ -131,7 +139,10 @@ def main():
         server.monitor = Monitor()
         query = "example=1" if args.example else "new=1"
         url = f"http://127.0.0.1:{server.server_port}/?{query}"
-        print(f"Open {url}\nKeep this window open. Press Ctrl+C after the run to stop.", flush=True)
+        print(
+            f"Encore Harness\nOpen {url}\nKeep this window open. Press Ctrl+C after the run to stop.",
+            flush=True,
+        )
         if not args.no_browser:
             webbrowser.open(url)
         try:

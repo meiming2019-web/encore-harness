@@ -7,9 +7,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from evoexp.core import digest, save
-from evostream import activity, task_checks
-from evostream.submission import contains_secret
+from encore_harness import activity, task_checks
+from encore_harness.engine.core import digest, save
+from encore_harness.submission import contains_secret
 
 CMD = """PYTHONPATH=src:. python - <<'PY'
 from calc import double

@@ -2,7 +2,7 @@
 
 import unittest
 
-from evostream.locator import locate
+from encore_harness.locator import locate
 
 
 class TestLocator(unittest.TestCase):

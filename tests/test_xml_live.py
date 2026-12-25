@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import load
-from evostream import memory_replay, navigation_feedback, unified, web, xml_example
+from encore_harness import memory_replay, navigation_feedback, unified, web, xml_example
+from encore_harness.engine.core import load
 
 
 class LiveXml(unittest.TestCase):

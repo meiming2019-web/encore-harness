@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from evoexp.sandbox import pack
-from evostream import applicability, control, policy, runner
-from evostream.telemetry import execution_stats
+from encore_harness import applicability, control, policy, runner
+from encore_harness.engine.sandbox import pack
+from encore_harness.telemetry import execution_stats
 
 CHECK = "python -m pytest secret_tests.py -q"
 

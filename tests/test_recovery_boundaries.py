@@ -2,8 +2,8 @@
 
 import unittest
 
-from evostream import joint
-from evostream.repro import Reproduction
+from encore_harness import joint
+from encore_harness.repro import Reproduction
 
 FILES = {
     "foo.py": b"x=1\n",
@@ -83,8 +83,8 @@ class Scheduling(unittest.TestCase):
         from io import StringIO
         from unittest.mock import patch
 
-        from evostream import cli, control, value
-        from evostream.policy import identity
+        from encore_harness import cli, control, value
+        from encore_harness.policy import identity
 
         state = control.initial()
         scope = "repository/" + identity(state["current"])

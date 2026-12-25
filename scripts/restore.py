@@ -9,9 +9,9 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from evoexp.core import ROOT, load, save
-from evoexp.grading import check, qualify, success
-from evoexp.tasks import DATA, materialize_git
+from encore_harness.engine.core import ROOT, load, save
+from encore_harness.engine.grading import check, qualify, success
+from encore_harness.engine.tasks import DATA, materialize_git
 
 
 def qualify_control(d):

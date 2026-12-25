@@ -5,9 +5,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import digest
-from evostream import global_memory as gm
-from evostream import memory_index, navigation, repository
+from encore_harness import global_memory as gm
+from encore_harness import memory_index, navigation, repository
+from encore_harness.engine.core import digest
 
 
 def choices(memory=None):

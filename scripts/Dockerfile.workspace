@@ -3,7 +3,7 @@ FROM node:22-alpine AS node
 RUN mkdir -p /runtime/lib && \
     cp -L /lib/ld-musl-*.so.1 /usr/lib/libstdc++.so.6 /usr/lib/libgcc_s.so.1 /runtime/lib/
 
-FROM evoharness-lab:py311
+FROM encore-harness:py311
 USER root
 COPY --from=node /runtime/lib/ /lib/
 COPY --from=node /usr/local/bin/node /usr/local/bin/node

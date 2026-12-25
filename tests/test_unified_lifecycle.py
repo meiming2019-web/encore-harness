@@ -8,10 +8,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from evoexp import grading
-from evoexp.core import Meter, digest, save
-from evoexp.sandbox import unpack
-from evostream import choice, control, craft, dispatch, evidence, routing, toolbox, unified
+from encore_harness import choice, control, craft, dispatch, evidence, routing, toolbox, unified
+from encore_harness.engine import grading
+from encore_harness.engine.core import Meter, digest, save
+from encore_harness.engine.sandbox import unpack
 
 ASSET = dict(
     name="inspect_alias",

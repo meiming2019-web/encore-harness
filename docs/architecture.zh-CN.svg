@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
-<title id="title">EvoHarness 编程架构与两条反馈路径</title>
+<title id="title">Encore Harness 编程架构与两条反馈路径</title>
 <desc id="desc">提交仓库、需求和预算后，系统根据已有经验安排任务。蓝色执行循环在隔离副本里改代码，绿色控制层按执行结果调整下一轮输入。主结果固定后，系统可在后续任务中验证候选经验，再决定是否复用。</desc>
 <rect width="1080" height="860" rx="24" fill="#f7f9fc"/>
 <g font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">

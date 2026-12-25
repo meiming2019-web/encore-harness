@@ -4,11 +4,11 @@ import copy
 import unittest
 from unittest.mock import Mock
 
-from evoexp.core import digest
-from evostream.checked import Controls, Monitor
-from evostream.checked_cli import disposition, learned
-from evostream.stopping import EMPTY, decide, event, event_kind, fit, options, replay
-from evostream.witness import TEST, Witness, outcome, regression, request, valid_probe
+from encore_harness.checked import Controls, Monitor
+from encore_harness.checked_cli import disposition, learned
+from encore_harness.engine.core import digest
+from encore_harness.stopping import EMPTY, decide, event, event_kind, fit, options, replay
+from encore_harness.witness import TEST, Witness, outcome, regression, request, valid_probe
 
 FILES = {
     "src/demo.py": b"def size(n):\n    return n\n",

@@ -24,7 +24,7 @@ The gain did not repeat on the follow-up. These counts cannot establish higher p
 
 ### Individual rules shown in Awaiting validation
 
-The [live decision logic](../evostream/global_memory.py) evaluates seven predefined clues. A clue needs net support in at least two projects and a positive total. All contributing projects, including dissenters, are then frozen as sources and excluded from validation. The replay tested each frozen rule without local votes. Only proposals that change the first file count. The first scored comparison per rule and validation repository uses up that repository's vote, even on a tie.
+The [live decision logic](../encore_harness/global_memory.py) evaluates seven predefined clues. A clue needs net support in at least two projects and a positive total. All contributing projects, including dissenters, are then frozen as sources and excluded from validation. The replay tested each frozen rule without local votes. Only proposals that change the first file count. The first scored comparison per rule and validation repository uses up that repository's vote, even on a tie.
 
 | Preference | Source repositories | Validation repositories | Gains / losses / ties | Evidence / required |
 | --- | ---: | ---: | ---: | ---: |
@@ -36,7 +36,7 @@ Order matters. Counting every changed choice, including repeats within a project
 
 **Evidence requirement.** Let `W` be gains, `L` losses and `n = W + L`. Ties add no weight. For `W > L`, the score is `2^n / ((n + 1) × binom(n, W))`, otherwise zero. Approval requires `W − 1 > L` and a score of at least `7 / 0.05 = 140`. This sequential check shares a 5% false-positive budget across seven clues under the assumption that, given prior results, each informative project is equally likely to yield a win or a loss under the null. The score is not a success probability. Distinct repository names alone cannot guarantee independence.
 
-**Live evidence differs.** A background comparison requires recorded first-choice delivery information and a production edit that reproduced and fixed the failure. The agent's own verified edit is a weaker reference than a maintainer's patch. A delivered intervention cannot confirm itself. Losing a file hit or leaving the check failing suspends the rule. The [bundled results](../evostream/ui/transfer-eval.json) never authorize live use.
+**Live evidence differs.** A background comparison requires recorded first-choice delivery information and a production edit that reproduced and fixed the failure. The agent's own verified edit is a weaker reference than a maintainer's patch. A delivered intervention cannot confirm itself. Losing a file hit or leaving the check failing suspends the rule. The [bundled results](../encore_harness/ui/transfer-eval.json) never authorize live use.
 
 <a id="paired"></a>
 ## Two later attempts to lower the model fee per accepted patch
@@ -55,7 +55,7 @@ The first proposal used 22 development traces. It gained one pass and lost eight
 
 **Costs.** For each arm, divide model fees across all attempts, including failures, plus its one-time generation fee by accepted submissions. The candidate fees included CNY 0.00659988 for the first procedure and CNY 0.00206000 for the second. The 188 worker runs used 3,790 requests. Four generation requests bring the total to 3,794 and the estimated fee to CNY 3.52601884. The control adds 28 runs and reuses the first 28 baseline runs. Count those baseline runs only once. Per-task rows and token counters cover the workers. Estimates exclude earlier development, local compute and labor.
 
-The [offline evaluator](manual.md#evaluation) reads the packaged results or compares independently graded CSVs. The [packaged data](../evostream/ui/evaluation.json) omit raw commands, source snapshots, provider receipts and private histories. The following navigation studies used different versions and denominators. Their savings cannot be combined with these results.
+The [offline evaluator](manual.md#evaluation) reads the packaged results or compares independently graded CSVs. The [packaged data](../encore_harness/ui/evaluation.json) omit raw commands, source snapshots, provider receipts and private histories. The following navigation studies used different versions and denominators. Their savings cannot be combined with these results.
 
 ## Three questions and three comparisons
 

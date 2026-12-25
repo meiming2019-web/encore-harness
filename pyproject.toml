@@ -3,9 +3,9 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "evoharness-lab"
+name = "encore-harness"
 version = "0.4.0"
-description = "An experimental single-entry coding harness with evidence-gated learning."
+description = "A budget-aware coding agent harness that learns from execution traces."
 readme = "docs/package.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -22,14 +22,14 @@ classifiers = [
 ]
 
 [project.scripts]
-evo-repo = "evostream.unified:main"
+encore-harness = "encore_harness.unified:main"
 
 [tool.setuptools]
-packages = ["evoexp", "evostream"]
+packages = ["encore_harness", "encore_harness.engine"]
 
 [tool.setuptools.package-data]
-evoexp = ["release.json"]
-evostream = [
+"encore_harness.engine" = ["release.json"]
+encore_harness = [
     "samples/cachetools/*",
     "samples/xmltodict/*",
     "ui/*.html",

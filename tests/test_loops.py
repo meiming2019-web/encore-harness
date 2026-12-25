@@ -8,10 +8,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import load
-from evoexp.sandbox import pack
-from evostream import cli, loops, runner
-from evostream.policy import seed
+from encore_harness import cli, loops, runner
+from encore_harness.engine.core import load
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
 
 
 def job(n, status, *, observe=False):

@@ -9,7 +9,7 @@ from importlib.resources import files
 class MonitorLocaleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ui = files("evostream").joinpath("ui")
+        cls.ui = files("encore_harness").joinpath("ui")
         cls.page = cls.ui.joinpath("index.html").read_text(encoding="utf-8")
         block = cls.page.split('<script id="locale-zh-CN" type="application/json">', 1)[1]
         cls.catalog = json.loads(block.split("</script>", 1)[0])

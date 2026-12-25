@@ -12,8 +12,8 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from evoexp.core import digest, sha
-from evostream import activity, web
+from encore_harness import activity, web
+from encore_harness.engine.core import digest, sha
 
 HOST = "127.0.0.1:8765"
 REQUEST = {"task": "Fix a parsing bug", "cap": 0.5, "live": True}
@@ -57,7 +57,7 @@ class WebTests(unittest.TestCase):
             base.update(
                 {
                     "Origin": "http://" + HOST,
-                    "X-Evo-UI": "1",
+                    "X-Encore-UI": "1",
                     "Content-Type": "application/json",
                     "Content-Length": str(len(raw)),
                 }
@@ -102,8 +102,8 @@ class WebTests(unittest.TestCase):
             {"Host": "example.invalid"},
             {"Origin": None},
             {"Origin": "http://localhost:8765"},
-            {"X-Evo-UI": None},
-            {"X-Evo-UI": "0"},
+            {"X-Encore-UI": None},
+            {"X-Encore-UI": "0"},
             {"Sec-Fetch-Site": "cross-site"},
         ):
             self.assertEqual(self.request("/api/run", REQUEST, **headers)[0], 403)
@@ -606,7 +606,7 @@ class WebTests(unittest.TestCase):
 
 class PackagedMonitor(unittest.TestCase):
     def test_web_assets_and_recordings_are_present_and_do_not_contain_private_events(self):
-        folder = web.files("evostream").joinpath("ui")
+        folder = web.files("encore_harness").joinpath("ui")
         for name, _ in web.ASSETS.values():
             self.assertTrue(folder.joinpath(name).is_file(), name)
         samples = json.loads(folder.joinpath("replay.json").read_text())
@@ -631,7 +631,7 @@ class PackagedMonitor(unittest.TestCase):
         self.assertFalse(any(e["kind"] == "recall" for e in samples["jobs"][-1]["events"]))
 
     def test_replay_step_outputs_are_complete_and_respect_event_order(self):
-        folder = web.files("evostream").joinpath("ui")
+        folder = web.files("encore_harness").joinpath("ui")
         samples = json.loads(folder.joinpath("replay.json").read_text())
         permitted = {
             "command",
@@ -688,7 +688,7 @@ class PackagedMonitor(unittest.TestCase):
             )
 
     def test_replay_lesson_decisions_and_worker_patches_match_the_fixture(self):
-        folder = web.files("evostream").joinpath("ui")
+        folder = web.files("encore_harness").joinpath("ui")
         samples = json.loads(folder.joinpath("replay.json").read_text())
         jobs = samples["jobs"]
         lesson = jobs[1]["outputs"]["17"]

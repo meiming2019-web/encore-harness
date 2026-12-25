@@ -5,8 +5,8 @@ import unittest
 from importlib.resources import files
 from unittest.mock import patch
 
-from evostream import context_replay
-from evostream.context import Context
+from encore_harness import context_replay
+from encore_harness.context import Context
 
 
 class ContextReplayTests(unittest.TestCase):
@@ -42,7 +42,7 @@ class ContextReplayTests(unittest.TestCase):
         self.assertEqual(encoded_savings, 892)
 
     def test_numeric_fixture_and_drift_detection(self):
-        path = files("evostream").joinpath("ui", "xml-context.json")
+        path = files("encore_harness").joinpath("ui", "xml-context.json")
         raw = json.loads(path.read_bytes())
         self.assertTrue(all(type(v) is int and v >= 0 for rec in raw for v in rec.values()))
         raw[-1]["cached"] += 1

@@ -9,9 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from evoexp.core import Meter, PaymentRequired, digest, encode, load, save
-from evoexp.sandbox import pack
-from evostream import (
+from encore_harness import (
     activity,
     cli,
     control,
@@ -22,8 +20,10 @@ from evostream import (
     run_insights,
     runner,
 )
-from evostream.applicability import fingerprint
-from evostream.policy import seed
+from encore_harness.applicability import fingerprint
+from encore_harness.engine.core import Meter, PaymentRequired, digest, encode, load, save
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
 
 TASK = "Fix parse_unit() in tests/test_lib.py"
 FILES = {

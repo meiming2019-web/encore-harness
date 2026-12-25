@@ -8,14 +8,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import save
-from evostream import repository, workspace
-from evostream import xml_example as xml
+from encore_harness import repository, workspace
+from encore_harness import xml_example as xml
+from encore_harness.engine.core import save
 
 
 class XmlExample(unittest.TestCase):
     def setUp(self):
-        raw = files("evostream").joinpath("samples", "xmltodict", "snapshot.tgz").read_bytes()
+        raw = files("encore_harness").joinpath("samples", "xmltodict", "snapshot.tgz").read_bytes()
         self.source = repository.source_archive(raw, strip=1)
         self.path = Path(self.enterContext(TemporaryDirectory())).resolve() / "result.diff"
         self.grade = self.enterContext(patch.object(xml.grading, "exercise"))

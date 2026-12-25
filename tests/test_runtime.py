@@ -9,13 +9,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp import agent
-from evoexp.cli import release
-from evoexp.core import Meter, balance, digest, load
-from evoexp.sandbox import pack
-from evostream import adaptive, checked, library, recall, repro_runner, routing, runner
-from evostream.policy import seed
-from evostream.stop_release import FULL
+from encore_harness import adaptive, checked, library, recall, repro_runner, routing, runner
+from encore_harness.engine import agent
+from encore_harness.engine.cli import release
+from encore_harness.engine.core import Meter, balance, digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
+from encore_harness.stop_release import FULL
 from scripts import train
 from scripts.selection import choose
 

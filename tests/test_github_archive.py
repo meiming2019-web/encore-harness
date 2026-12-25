@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
-from evostream import github_archive as source
+from encore_harness import github_archive as source
 
 URL = "https://github.com/Example/Calculator"
 SHA = "0123456789abcdef" * 2 + "feedbeef"

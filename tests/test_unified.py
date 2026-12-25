@@ -10,9 +10,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evoexp.core import Meter, PaymentRequired, balance, digest, load
-from evostream import applicability, control, loops, navigation_feedback, policy, unified
-from evostream.evidence import Evidence
+from encore_harness import applicability, control, loops, navigation_feedback, policy, unified
+from encore_harness.engine.core import Meter, PaymentRequired, balance, digest, load
+from encore_harness.evidence import Evidence
 
 FILES = {"lib.py": b"x = 0\n", "tests/test_lib.py": b"original"}
 TASK = "Repair ValueError in lib.py. Check tests/test_lib.py."
@@ -61,7 +61,7 @@ class Unified(unittest.TestCase):
         manifest = Path(__file__).resolve().parents[1] / "pyproject.toml"
         self.assertEqual(
             tomllib.loads(manifest.read_text())["project"]["scripts"],
-            {"evo-repo": "evostream.unified:main"},
+            {"encore-harness": "encore_harness.unified:main"},
         )
         with (
             patch.object(unified, "ROOT", self.root),

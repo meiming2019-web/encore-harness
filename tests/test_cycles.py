@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from evoexp.sandbox import pack
-from evostream import joint, loops, runner
-from evostream.policy import seed
+from encore_harness import joint, loops, runner
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
 
 A = ("cat a.py", 0, "a")
 B = ("head b.py", 0, "b")

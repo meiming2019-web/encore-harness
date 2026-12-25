@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from evoexp.core import load, sha
+from encore_harness.engine.core import load, sha
 
 TRACES = Path(__file__).resolve().parents[1] / "examples/traces.json"
 CHECKSUM = "4f37ea6fcae4a57fe6a7ac5aea7080732125189086e4069639fec1b6bdd83ad8"

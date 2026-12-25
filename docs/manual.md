@@ -1,8 +1,8 @@
-# EvoHarness user guide
+# Encore Harness user guide
 
 [Overview](../README.md) · [Simplified Chinese](manual.zh-CN.md) · [Code walkthrough](core-reading.md) · [Evaluation](results.md)
 
-Connect a public GitHub project or a local Git checkout in the [monitor](#monitor). Choose **Analyze** for a read-only answer or **Code** to request an edit. The experimental `0.4.0` build also installs the `evo-repo` command for local coding tasks.
+Connect a public GitHub project or a local Git checkout in the [monitor](#monitor). Choose **Analyze** for a read-only answer or **Code** to request an edit. The experimental `0.4.0` build also installs the `encore-harness` command for local coding tasks.
 
 [Replay](#demo) · [Install and preview](#run) · [Live execution](#live) · [Review](#review) · [Navigation](#navigation) · [Automatic decisions](#learn) · [Troubleshooting](#help)
 
@@ -32,7 +32,7 @@ Use Bash or Zsh on a POSIX system with Git and [uv](https://docs.astral.sh/uv/).
 uv venv --python 3.12
 source .venv/bin/activate
 uv pip install -e .
-evo-repo --help
+encore-harness --help
 ```
 
 Point `REPO` at an existing Git repository with committed Python source. Replace the example task and test path with ones that match your repository. Use English for the most reliable policy matching.
@@ -40,21 +40,21 @@ Point `REPO` at an existing Git repository with committed Python source. Replace
 ```bash
 REPO="/absolute/path/to/python-repo"
 TASK='Return an empty list for empty input. Preserve nonempty behavior. Check tests/test_parser.py.'
-export EVO_RUN_DIR="$PWD/.runs/parser"
-evo-repo --repo "$REPO" --task "$TASK" --cap 0.50
+export ENCORE_HARNESS_RUN_DIR="$PWD/.runs/parser"
+encore-harness --repo "$REPO" --task "$TASK" --cap 0.50
 ```
 
 The preview should return `"status": "preview"` and `"paid_requests": 0`. No key or Docker daemon is needed. A preview may create local lock directories.
 
-The worker sees a filtered `git archive` of `HEAD`. Uncommitted changes, hidden paths, symlinks, some generated directories and files larger than 2 MB are omitted. The filtered snapshot must fit within 100 MB. See the [snapshot and export rules](../evoexp/sandbox.py). Filters cannot detect every secret.
+The worker sees a filtered `git archive` of `HEAD`. Uncommitted changes, hidden paths, symlinks, some generated directories and files larger than 2 MB are omitted. The filtered snapshot must fit within 100 MB. See the [snapshot and export rules](../encore_harness/engine/sandbox.py). Filters cannot detect every secret.
 
 <a id="monitor"></a>
 ## Connect a repository and choose a mode
 
-On macOS, double-click `Open EvoHarness.command` in the repository root after installation. On any supported POSIX host, you can also run the following command and open the printed address.
+On macOS, double-click `Open Encore Harness.command` in the repository root after installation. On any supported POSIX host, you can also run the following command and open the printed address.
 
 ```bash
-python -m evostream.web
+python -m encore_harness.web
 ```
 
 ### Read the monitor
@@ -101,8 +101,8 @@ Open **Execution signals for learning** on a completed coding task to inspect pr
 ### Use the offline evaluator
 
 ```bash
-python -m evostream.evaluation
-python -m evostream.evaluation --csv paired.csv --setup-cny 0.00206 --output review.json
+python -m encore_harness.evaluation
+python -m encore_harness.evaluation --csv paired.csv --setup-cny 0.00206 --output review.json
 ```
 
 The first command prints the bundled comparisons. The second reads your own independently graded rows. Replace the example cost with all model fees for generating and revising the candidate, or 0 for a fixed control. The optional output file must be new.
@@ -124,9 +124,9 @@ Start the monitor without `--repo`. Under **Fill example**, choose **Empty cache
 ### Select the source
 
 - **GitHub** accepts the HTTPS root of a public GitHub repository, such as `https://github.com/lepture/mistune` or the same URL ending in `.git`. Access is anonymous. Never add credentials. Private repositories, branch links, file pages, issues and other subpages are unsupported. **Connect** fetches the default branch snapshot and pins its commit. Use **Refresh** to fetch the default branch again. Neither action calls the model.
-- **Local Git** accepts a path to a trusted repository with committed text files. On macOS, **Choose local folder** opens the system folder picker. To restrict the monitor to one local checkout, start it with `python -m evostream.web --repo /absolute/path/to/python-repo`. Local work uses a filtered snapshot of Git `HEAD` and leaves uncommitted changes untouched.
+- **Local Git** accepts a path to a trusted repository with committed text files. On macOS, **Choose local folder** opens the system folder picker. To restrict the monitor to one local checkout, start it with `python -m encore_harness.web --repo /absolute/path/to/python-repo`. Local work uses a filtered snapshot of Git `HEAD` and leaves uncommitted changes untouched.
 
-GitHub imports start with a temporary shallow clone. If Git stalls or cannot reach the repository, EvoHarness tries GitHub's official source archive at a specific default-branch commit. The page shows the current method and elapsed time. You can type your task or press **Cancel** while waiting. Cancellation may wait for the current network operation to finish. Neither method calls the model.
+GitHub imports start with a temporary shallow clone. If Git stalls or cannot reach the repository, Encore Harness tries GitHub's official source archive at a specific default-branch commit. The page shows the current method and elapsed time. You can type your task or press **Cancel** while waiting. Cancellation may wait for the current network operation to finish. Neither method calls the model.
 
 Connecting to the same selected URL reuses its pinned snapshot. Use **Refresh** for the latest revision. A failed or cancelled refresh preserves the previous snapshot. Both methods limit imports to 50,000 entries and 100 MB of uncompressed content before filtering. For a larger project, try a local checkout subject to the filtered snapshot limit.
 
@@ -151,7 +151,7 @@ For coding tasks, the browser event feed defaults to metadata such as filenames,
 
 **Coding history.** Within a run directory, GitHub projects use the canonical repository URL as their history key. Adding or removing the `.git` suffix keeps the same history. A local checkout of that project has separate history. The web workspace has its own history, separate from the production-only Python CLI and earlier web versions. Local web runs use the resolved checkout path.
 
-**Sources.** Analyze needs no Docker image. Each question uses up to seven excerpts and one model request. Include a function or file name if you know it. For GitHub projects, select a source below the answer to open the cited lines at the pinned commit. EvoHarness verifies that the references point to excerpts the model received. Check the explanation against those lines yourself.
+**Sources.** Analyze needs no Docker image. Each question uses up to seven excerpts and one model request. Include a function or file name if you know it. For GitHub projects, select a source below the answer to open the cited lines at the pinned commit. Encore Harness verifies that the references point to excerpts the model received. Check the explanation against those lines yourself.
 
 <a id="memory"></a>
 ### Inspect cross-task memory
@@ -240,23 +240,23 @@ The service listens on 127.0.0.1 for one user on a trusted machine. Do not expos
 
 ### Prepare Docker
 
-For the source workbench, `sh "Open EvoHarness.command" --check` selects Linux ARM64 or AMD64 from the local Docker engine, builds from a temporary directory and tests the sandbox. The manual CLI commands below use ARM64 by default. For AMD64 use `python scripts/prepare_deps.py --arch amd64` and replace `linux/arm64` with `linux/amd64` in both builds. Use a clean `.runs/image` when switching architectures. The first build may download the base image.
+For the source workbench, `sh "Open Encore Harness.command" --check` selects Linux ARM64 or AMD64 from the local Docker engine, builds from a temporary directory and tests the sandbox. The manual CLI commands below use ARM64 by default. For AMD64 use `python scripts/prepare_deps.py --arch amd64` and replace `linux/arm64` with `linux/amd64` in both builds. Use a clean `.runs/image` when switching architectures. The first build may download the base image.
 
 ```bash
 docker info
 python scripts/prepare_deps.py
-docker build --platform linux/arm64 --network=none -t evoharness-lab:py311 .runs/image
+docker build --platform linux/arm64 --network=none -t encore-harness:py311 .runs/image
 ```
 
-The optional web image adds Node.js 22 and offline npm. With both `node:22-alpine` and `evoharness-lab:py311` already present locally, run the following from the source root. Set `EVO_IMAGE` explicitly to use the Node image from the source launcher. Repositories that require extra dependencies or other languages need a compatible image. A patch alone cannot establish that tests passed.
+The optional web image adds Node.js 22 and offline npm. With both `node:22-alpine` and `encore-harness:py311` already present locally, run the following from the source root. Set `ENCORE_HARNESS_IMAGE` explicitly to use the Node image from the source launcher. Repositories that require extra dependencies or other languages need a compatible image. A patch alone cannot establish that tests passed.
 
 ```bash
-docker build --platform linux/arm64 --network=none --pull=false -t evoharness-lab:workspace12 - < scripts/Dockerfile.workspace
-export EVO_IMAGE=evoharness-lab:workspace12
-sh "Open EvoHarness.command"
+docker build --platform linux/arm64 --network=none --pull=false -t encore-harness:workspace12 - < scripts/Dockerfile.workspace
+export ENCORE_HARNESS_IMAGE=encore-harness:workspace12
+sh "Open Encore Harness.command"
 ```
 
-The worker runs as an unprivileged user with no network, host bind mounts or provider key. Its filesystem is read-only except for temporary storage. Docker must already have the image locally. Set `EVO_IMAGE` to select a compatible local image if your repository needs other [dependencies](../scripts/prepare_deps.py). Review the image and target code before execution.
+The worker runs as an unprivileged user with no network, host bind mounts or provider key. Its filesystem is read-only except for temporary storage. Docker must already have the image locally. Set `ENCORE_HARNESS_IMAGE` to select a compatible local image if your repository needs other [dependencies](../scripts/prepare_deps.py). Review the image and target code before execution.
 
 ### Set the key and a spending limit
 
@@ -269,10 +269,10 @@ export DEEPSEEK_API_KEY="$(python -c 'from getpass import getpass; print(getpass
 **The following command makes paid requests.** Omit `--live` to preview. Keep the same repository path and run directory for later tasks that should share experience. The harness chooses its own follow-up actions.
 
 ```bash
-evo-repo --repo "$REPO" --task "$TASK" --cap 0.50 --live
+encore-harness --repo "$REPO" --task "$TASK" --cap 0.50 --live
 ```
 
-The adapter targets `deepseek-flash`. Each invocation has its own `--cap` in CNY, default 0.50, greater than zero and at most 100. The [local meter](../evoexp/core.py) reserves funds before sending and estimates charges using 1.00 per million uncached input tokens, 0.02 per million cached input tokens and 4.00 per million output tokens. It doubles those rates on weekdays from 09:00 to noon and 14:00 to 18:00 UTC+8. The primary run, review, proposals, probes and any comparison all draw from the same cap. Check current provider pricing and the actual bill. A local cap cannot enforce a provider-side account limit.
+The adapter targets `deepseek-flash`. Each invocation has its own `--cap` in CNY, default 0.50, greater than zero and at most 100. The [local meter](../encore_harness/engine/core.py) reserves funds before sending and estimates charges using 1.00 per million uncached input tokens, 0.02 per million cached input tokens and 4.00 per million output tokens. It doubles those rates on weekdays from 09:00 to noon and 14:00 to 18:00 UTC+8. The primary run, review, proposals, probes and any comparison all draw from the same cap. Check current provider pricing and the actual bill. A local cap cannot enforce a provider-side account limit.
 
 <a id="review"></a>
 ## 4. Review the result
@@ -295,7 +295,7 @@ git -C "$REPO" apply --check "$PATCH"
 
 The Python CLI export covers modified production Python files and new production Python files in subdirectories. Tests, configuration, non-Python changes, whole-file deletions and new root-level files are excluded. The CLI never merges or pushes.
 
-By default, runs are under `.runs` relative to the launch directory. With `EVO_RUN_DIR` set as above, look under that directory instead.
+By default, runs are under `.runs` relative to the launch directory. With `ENCORE_HARNESS_RUN_DIR` set as above, look under that directory instead.
 
 The local history is under `unified/streams/<key>/`. A new run directory starts a fresh history and leaves older evidence intact. Use the returned paths for each job. Keep the `private/` directory containing model receipts and the reservation ledger out of version control.
 
@@ -303,10 +303,10 @@ The local history is under `unified/streams/<key>/`. A new run directory starts 
 ## 5. Check what changed between tasks
 
 ```bash
-evo-repo --repo "$REPO" --inspect
+encore-harness --repo "$REPO" --inspect
 ```
 
-Inspection reads the current history without a model request. This CLI command uses the resolved local checkout path. Public projects connected through GitHub have separate histories keyed by canonical URL. EvoHarness never imports demo votes or old research histories.
+Inspection reads the current history without a model request. This CLI command uses the resolved local checkout path. Public projects connected through GitHub have separate histories keyed by canonical URL. Encore Harness never imports demo votes or old research histories.
 
 1. **Before the first request**, the locator ranks source windows. Explicit traceback locations keep priority. The model sees the first available window.
 2. **During execution**, an identical successful read before editing can reveal another location, up to two more. After an edit, a repeat may prompt verification. The harness can replace duplicate visible lines with checked references.
@@ -318,21 +318,21 @@ See `navigation_feedback` after a live run. A verified edit that cannot distingu
 <a id="learn"></a>
 ## 6. How follow-up decisions work
 
-The [controller](../evostream/unified.py) uses one main execution and its trace. It can spend on at most one category of follow-up work per task. A category may require multiple model requests. Spending can also stop after the main run.
+The [controller](../encore_harness/unified.py) uses one main execution and its trace. It can spend on at most one category of follow-up work per task. A category may require multiple model requests. Spending can also stop after the main run.
 
 | Decision | What the harness uses |
 | --- | --- |
-| Offer prior experience | A matching task or command result can trigger a [usage decision](../evostream/routing.py). Only approved actions can supply a memory, procedure, read-only tool result or a combination to the main agent. The harness skips a suggestion if its estimated cost is at least as high as the potential benefit of avoiding another request. |
-| Review an unfinished change | The [shipped recovery rule](../evostream/recover_cli.py) can request a review of an existing draft or stop. The review cannot create new edits. |
-| Create a reusable procedure | The [author](../evostream/craft.py) needs evidence from at least two distinct tasks and enough observed waste to justify the estimated cost. It can still defer. The new experience starts as a candidate. |
-| Propose a policy change | The [policy proposer](../evostream/policy.py) compares estimated waste from repeated calls and lost cache hits with the forecast cost of a proposal. Changes are limited to allowed settings and workflow steps. |
-| Evaluate an improvement | The [experience controller](../evostream/choice.py) and [policy controller](../evostream/applicability.py) use later comparisons to judge usefulness. A result from the task that generated a candidate cannot approve it. A comparison never replaces the main patch. |
+| Offer prior experience | A matching task or command result can trigger a [usage decision](../encore_harness/routing.py). Only approved actions can supply a memory, procedure, read-only tool result or a combination to the main agent. The harness skips a suggestion if its estimated cost is at least as high as the potential benefit of avoiding another request. |
+| Review an unfinished change | The [shipped recovery rule](../encore_harness/recover_cli.py) can request a review of an existing draft or stop. The review cannot create new edits. |
+| Create a reusable procedure | The [author](../encore_harness/craft.py) needs evidence from at least two distinct tasks and enough observed waste to justify the estimated cost. It can still defer. The new experience starts as a candidate. |
+| Propose a policy change | The [policy proposer](../encore_harness/policy.py) compares estimated waste from repeated calls and lost cache hits with the forecast cost of a proposal. Changes are limited to allowed settings and workflow steps. |
+| Evaluate an improvement | The [experience controller](../encore_harness/choice.py) and [policy controller](../encore_harness/applicability.py) use later comparisons to judge usefulness. A result from the task that generated a candidate cannot approve it. A comparison never replaces the main patch. |
 
 The top-level choice between these activities follows rules in the controller. Individual policies and experience can change with evidence. Historical navigation results do not measure the combined system.
 
 ### Reproducing older experiments
 
-The original research modules remain available separately. To inspect the earlier policy, library or recovery experiment, use `python -m evostream.cli --help`, `python -m evostream.adaptive --help` or `python -m evostream.recover_cli --help`. These modules have separate histories and settings. Regular tasks need only `evo-repo`.
+The original research modules remain available separately. To inspect the earlier policy, library or recovery experiment, use `python -m encore_harness.cli --help`, `python -m encore_harness.adaptive --help` or `python -m encore_harness.recover_cli --help`. These modules have separate histories and settings. Regular tasks need only `encore-harness`.
 
 <a id="help"></a>
 ## 7. Troubleshoot and verify

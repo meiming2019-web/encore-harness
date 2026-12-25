@@ -10,8 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import digest, load, save
-from evostream import joint, memory_index, memory_replay, unified, xml_example
+from encore_harness import joint, memory_index, memory_replay, unified, xml_example
+from encore_harness.engine.core import digest, load, save
 
 TEST = "tests/test_rewards.py"
 

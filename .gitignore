@@ -51,8 +51,8 @@ venv/
 *.patch
 *.tar
 *.tgz
-!evostream/samples/cachetools/snapshot.tgz
-!evostream/samples/xmltodict/snapshot.tgz
+!encore_harness/samples/cachetools/snapshot.tgz
+!encore_harness/samples/xmltodict/snapshot.tgz
 **/credentials*.json
 **/service-account*.json
 **/receipts/

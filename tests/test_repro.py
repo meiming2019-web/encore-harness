@@ -9,11 +9,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import Meter, digest, load
-from evostream import recover_cli
-from evostream.checked_cli import reproduction_result
-from evostream.repro import Reproduction, repaired, resolve
-from evostream.stop_release import FULL, SUITE, audit, package, released
+from encore_harness import recover_cli
+from encore_harness.checked_cli import reproduction_result
+from encore_harness.engine.core import Meter, digest, load
+from encore_harness.repro import Reproduction, repaired, resolve
+from encore_harness.stop_release import FULL, SUITE, audit, package, released
 
 RED = dict(rc=1, cases={"a": "failed", "b": "pass"}, errors=[], details=[])
 GREEN = dict(rc=0, cases={"a": "pass", "b": "pass"}, errors=[], details=[])

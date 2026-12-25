@@ -9,8 +9,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import digest, load, save
-from evostream import memory_index, memory_replay, series, unified, xml_example
+from encore_harness import memory_index, memory_replay, series, unified, xml_example
+from encore_harness.engine.core import digest, load, save
 
 XML_URL = "https://github.com/martinblech/xmltodict"
 

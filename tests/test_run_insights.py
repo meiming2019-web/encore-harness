@@ -7,8 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import Meter, digest
-from evostream import control, run_insights, unified, web
+from encore_harness import control, run_insights, unified, web
+from encore_harness.engine.core import Meter, digest
 
 
 def bill(key):

@@ -4,7 +4,7 @@
 
 ## Watch the evidence
 
-Open **Replays → In-task check** in the local monitor to see [the sanitized recording](../evostream/ui/check-example.json). The 37 events are from a DeepSeek Flash repair of [cachetools at eadb91cc](https://github.com/tkem/cachetools/tree/eadb91cc9d54a57d6738386bc5c575ff3c7d22ec). Unrelated commands and file dumps are omitted.
+Open **Replays → In-task check** in the local monitor to see [the sanitized recording](../encore_harness/ui/check-example.json). The 37 events are from a DeepSeek Flash repair of [cachetools at eadb91cc](https://github.com/tkem/cachetools/tree/eadb91cc9d54a57d6738386bc5c575ff3c7d22ec). Unrelated commands and file dumps are omitted.
 
 An empty random-replacement cache should raise `KeyError` without calling a custom selector. Calling `min` on the empty set of keys raised `ValueError`. The agent wrote an assertion that checked both the exception and whether the selector ran.
 
@@ -21,11 +21,11 @@ For a new live run, use **Code** on a connected repository. Select **Show code a
 
 ## How the implementation works
 
-1. The [Mini integration](../evostream/runner.py) suggests an optional pre-edit reproducer. The model chooses its contents. The regular tool result supplies the failure evidence.
-2. [TaskChecks](../evostream/task_checks.py) extracts a bounded Python or Node assertion, discarding shell prefixes. It checks the failure on a fresh network-disabled Docker snapshot. In this build the exception, message and location in the assertion program must match. A different failure is inconclusive.
+1. The [Mini integration](../encore_harness/runner.py) suggests an optional pre-edit reproducer. The model chooses its contents. The regular tool result supplies the failure evidence.
+2. [TaskChecks](../encore_harness/task_checks.py) extracts a bounded Python or Node assertion, discarding shell prefixes. It checks the failure on a fresh network-disabled Docker snapshot. In this build the exception, message and location in the assertion program must match. A different failure is inconclusive.
 3. Following an edit, the harness runs the program against a fresh copy of the changed tree. It checks for exported changes, successful completion and an end marker. It limits local executions to four including registration, checks elapsed replay time before launching another run and applies a per-command timeout. Missing dependencies, incomplete execution and resource limits can prevent a verdict.
 4. A short observation joins the ordinary model input. **Feedback sent** requires a matching recorded response and the exact observation at the end of the next request. This confirms delivery. It cannot establish what caused the next decision. There is no separate model call for replay. Guidance and feedback consume tokens, and local execution takes time.
-5. The agent's own example cannot grade the fix or promote a future policy. A separate [Python API compatibility guard](../evostream/signature_guard.py) can flag changes to existing callers. These warnings are distinct from agent-created checks.
+5. The agent's own example cannot grade the fix or promote a future policy. A separate [Python API compatibility guard](../encore_harness/signature_guard.py) can flag changes to existing callers. These warnings are distinct from agent-created checks.
 
 The design draws on [Voyager](https://github.com/MineDojo/Voyager) for executable behaviors and environment feedback, and [Reflexion](https://github.com/noahshinn/reflexion) for using prior outcomes on later attempts. This implementation confines the generated program to one task. It does not implement Voyager's persistent skill library, train a model, or establish transfer to new projects.
 

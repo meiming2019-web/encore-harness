@@ -1,0 +1,178 @@
+/* Supplemental views share the monitor shell without interrupting the running task. */
+.nav { gap:14px }
+.nav .navtabs { gap:16px; margin-left:0 }
+.nav #newtask { padding-inline:12px }
+.nav .navtabs #monitor { display:inline-flex }
+.nav .navtabs .nav-item { gap:6px; font-weight:550 }
+.nav .navtabs .nav-item.current { color:#0a6255 }
+.nav .navtabs .nav-item.current::after { background:#16856f; height:3px; border-radius:3px 3px 0 0 }
+.navtabs .nav-item .icon { width:16px; height:16px }
+#evidence-page { padding:34px 0 60px; max-width:1056px; font-variant-numeric:tabular-nums }
+#evidence-page h1 { font-size:27px }
+#evidence-page h2 { font-size:19px; line-height:1.45 }
+#evidence-page h3 { font-size:15px; line-height:1.5 }
+#evidence-page p { font-size:14px; line-height:1.68; color:#516478; overflow-wrap:anywhere }
+#evidence-page button { font-size:14px }
+.ev-title,.ev-caption,.ev-links,.ev-topline,.ev-switch,.ev-picks,.ev-summary,.ev-filters,.ev-pagination,.ev-line { display:flex; align-items:center; gap:12px }
+.ev-title,.ev-links,.ev-line { justify-content:space-between }
+.ev-title,.ev-caption,.ev-links,.ev-topline,.ev-picks,.ev-filters { flex-wrap:wrap }
+.ev-title { margin-bottom:24px }
+.ev-switch { padding:4px; border-radius:10px; background:#e8edf1; gap:2px }
+.ev-switch button,.ev-picks button,.ev-filters button { min-height:34px; border-radius:7px; padding:5px 15px; color:#516478 }
+.ev-switch button[aria-pressed=true] { background:white; color:#1b3446; box-shadow:0 1px 4px #142e4317 }
+.ev-switch button:hover,.ev-filters button:hover,.ev-picks button:hover { color:var(--mint); background:#f5fbf9 }
+.ev-topline { margin-bottom:18px; gap:9px }
+.ev-caption { margin-bottom:20px; gap:10px }
+.ev-caption strong { overflow-wrap:anywhere; font-weight:600 }
+.ev-stamp { font-size:12px; font-weight:600; border-radius:6px; display:inline-flex; align-items:center; gap:6px; color:#365a7a; background:#ecf1f8; padding:4px 9px }
+.ev-stamp.warn { color:#8b4d0f; background:#fff2dc }
+.ev-stamp.archive { color:#495d78; background:#e6ecf3 }
+.ev-stamp.live { color:#08725d; background:#ddf6ef }
+.ev-scope { margin-left:auto; color:#5b7083; font-size:13px }
+.ev-summary { border-block:1px solid #dce5eb; padding:18px 0; margin:14px 0 24px; align-items:stretch }
+.ev-summary>div { flex:1; display:flex; flex-direction:column; padding-left:24px; border-left:1px solid #dce5eb; min-width:0 }
+.ev-summary>div:first-child { border:0; padding:0 }
+.ev-summary b { font-size:23px; font-weight:630; letter-spacing:-.7px }
+.ev-summary span,.ev-fact>span,.ev-line>span,.ev-pagination small { color:#56697d; font-size:13px }
+.ev-picks { gap:5px; margin:0 0 14px }
+.ev-picks button { padding:6px 13px; border:1px solid transparent }
+.ev-picks button[aria-pressed=true],.ev-filters button[aria-pressed=true] { color:#075d4f; background:#e2f4ee; border-color:#b7e1d4 }
+.ev-panel,.ev-empty { padding:25px 28px; margin-bottom:20px; border-radius:15px }
+.ev-empty { padding-block:36px }
+.ev-empty .ev-links { margin-top:26px; justify-content:flex-start; gap:26px }
+.ev-flow { margin:10px 0 24px; display:grid; gap:0 }
+.ev-stage { display:flex; gap:14px; position:relative; padding-bottom:22px; align-items:start }
+.ev-stage:last-child { padding-bottom:0 }
+.ev-stage:not(:last-child)::before { content:""; position:absolute; top:21px; bottom:0; left:14px; width:1px; background:#c7e4dc }
+.ev-stage>span { background:#e2f5ef; color:#087361; min-width:29px; height:29px; align-items:center; justify-content:center; display:flex; border-radius:50%; z-index:1; font:600 13px var(--mono) }
+.ev-stage>div { padding-top:2px }
+.ev-stage p { margin-top:3px }
+.ev-stats,.ev-cols,.ev-more { display:grid; gap:20px }
+.ev-stats { grid-template-columns:1fr 1.45fr 1fr; border:1px solid #e0e8ee; border-radius:12px; padding:17px 21px; margin:18px 0; background:#f7f9fb }
+.ev-fact { display:grid; gap:6px; min-width:0 }
+.ev-fact b { font-size:clamp(16px,1.7vw,20px); font-weight:620; color:#173247; overflow-wrap:anywhere }
+.ev-fact.increase b { color:#a34a20 }
+.ev-links { margin-top:18px; gap:12px }
+.ev-links p { flex:1; min-width:min(240px,100%) }
+.ev-link { color:#076e5c; font-weight:620; min-height:33px; gap:4px }
+.ev-link:hover { text-decoration:underline; text-underline-offset:3px }
+.ev-link .icon { height:16px; width:16px }
+.ev-cols,.ev-more { grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px }
+.ev-cols h3 { margin:8px 0 }
+.ev-line { gap:18px; padding:11px 0; border-bottom:1px solid #e5eaee }
+.ev-line strong { font-size:14px; font-weight:570; text-align:right; overflow-wrap:anywhere }
+.ev-line i { color:#8e9daf; font-style:normal; margin-inline:4px }
+.ev-detail { border-bottom:1px solid var(--line); padding:0 0 16px }
+.ev-detail summary { color:#365775; cursor:pointer; font-size:14px; font-weight:570; padding-block:4px }
+.ev-detail p { margin-top:8px }
+.ev-signals {margin-top:20px}
+.ev-signals .ev-line {border-bottom:0;padding:6px 0}
+.ev-line strong {min-width:0}
+.ev-line code {white-space:pre-wrap}
+.ev-metrics { width:100%; border-collapse:collapse; margin:15px 0; font-size:14px }
+.ev-metrics th,.ev-metrics td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:right }
+.ev-metrics th:first-child { text-align:left; font-weight:500 }
+.ev-metrics thead { background:#f4f7fa }
+.ev-pairs select { background:white; border:1px solid #d2dce4; border-radius:8px; padding:7px 11px; max-width:100%; margin-left:auto; font-size:14px }
+.ev-filters { gap:5px; margin-bottom:18px }
+.ev-filters button { padding:5px 11px; border:1px solid transparent }
+.ev-filters button b { font-size:12px; font-weight:570; opacity:.86 }
+.ev-row { display:grid; grid-template-columns:minmax(0,1fr) 155px 155px 19px; gap:12px; align-items:center; width:100%; padding:15px 8px; text-align:left; white-space:normal; line-height:1.45; font-weight:500 }
+.ev-row:hover,.ev-row[aria-expanded=true] { background:#f5f9fa }
+.ev-row[aria-expanded=true] svg { transform:rotate(180deg) }
+.ev-row.ev-head { padding-block:9px; color:#506277; background:#f3f6f9; border-radius:7px; font-size:12px }
+.ev-name { display:grid; gap:4px; color:#263c4c; overflow-wrap:anywhere }
+.ev-name b { font-weight:550 }
+.ev-name small { color:#63768a; font-weight:450; font-size:12px }
+.ev-pass,.ev-miss { font-size:13px; font-weight:550 }
+.ev-pass { color:#08735e }
+.ev-miss { color:#9a4a2a }
+.ev-record { border-bottom:1px solid #e6ebef }
+.ev-more { padding:12px 20px 18px; background:#f5f9fa }
+.ev-more .ev-fact { display:flex; justify-content:space-between; gap:8px; margin-top:5px; align-items:center }
+.ev-more .ev-fact b { font-size:14px }
+.ev-pagination { justify-content:flex-end; padding-top:14px; gap:8px }
+.ev-pagination button { border:1px solid var(--line); border-radius:8px; width:34px; height:34px }
+.ev-pagination small { margin-right:7px }
+.ev-no-matches { padding:24px 0; text-align:center }
+@media (max-width:1110px) {
+  .nav .navtabs { gap:16px; margin-left:3px }
+  .nav .navtabs .icon,.nav #guide span { display:none }
+  .nav { gap:13px }
+}
+@media (max-width:950px) {
+  .nav { flex-wrap:wrap; gap:0 12px; height:auto; padding:10px 0 0 }
+  .nav .navtabs { order:5; width:100%; flex-basis:100%; gap:25px; height:43px; margin:3px 0 0 }
+  .nav .languages { order:1 }
+  .nav #guide { display:flex; order:2; height:34px }
+  .nav #newtask { order:3; padding-inline:10px; height:31px; font-size:13px }
+  .nav .spacer { flex:1 }
+  .nav .brand { font-size:18px; gap:7px }
+  .ev-panel,.ev-empty { padding:21px }
+  .ev-summary>div { padding-left:14px }
+  .ev-row { grid-template-columns:minmax(0,1fr) 130px 130px 17px; gap:8px }
+}
+@media (max-width:720px) {
+  #evidence-page { padding:24px 0 45px }
+  #evidence-page h1 { font-size:24px }
+  #evidence-page h2 { font-size:17px }
+  .ev-title { margin-bottom:18px }
+  .ev-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+  .ev-summary>div { padding:0; border:none }
+  .ev-summary b { font-size:18px }
+  .ev-stats { grid-template-columns:1fr; gap:10px; padding:14px }
+  .ev-stats .ev-fact { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px }
+  .ev-cols { grid-template-columns:1fr; gap:17px }
+  .ev-more { gap:18px; padding:10px }
+  .ev-more .ev-fact { display:grid; gap:1px }
+  .ev-scope { width:100%; margin:0 }
+  .ev-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px; padding-inline:0 }
+  .ev-row .ev-miss,.ev-row .ev-pass { overflow-wrap:anywhere }
+  .ev-row .ev-name { grid-column:1/3 }
+  .ev-row .icon { grid-column:3; grid-row:1 }
+  .ev-row.ev-head { padding-inline:3px }
+  .ev-row.ev-head>span:first-child {display:none}
+  .ev-pairs select { margin-left:0 }
+  .ev-panel,.ev-empty { padding:18px }
+  .ev-metrics { font-size:12px }
+  .ev-metrics th,.ev-metrics td { padding:8px 3px; overflow-wrap:anywhere }
+  .ev-switch button,.ev-picks button,.ev-filters button { padding:5px 8px }
+  #evidence-page button { font-size:13px }
+}
+@media (max-width:520px) {
+  .nav { gap:0 8px }
+  .nav .navtabs { justify-content:space-between; gap:4px }
+  .nav .brand { font-size:16px; gap:5px }
+  .nav .brand svg { width:24px; height:24px }
+  .nav .nav-item { font-size:12px }
+  .nav #newtask .icon {display:none}
+  .nav #newtask {padding-inline:7px;font-size:12px}
+  .nav #guide {width:22px;height:30px}
+  .nav .languages button { padding-inline:5px; min-width:32px }
+  .languages button { padding-inline:6px; min-width:36px }
+  .ev-topline { align-items:start; gap:5px }
+  .ev-topline p { flex:1; min-width:170px }
+  .ev-picks { display:flex; gap:3px }
+  #evidence-page .ev-picks button { font-size:12px; white-space:normal; padding-inline:6px }
+  .ev-picks button { flex:1 }
+  .ev-fact b { font-size:15px }
+  .ev-flow { margin-bottom:15px }
+  .ev-stage { gap:10px; padding-bottom:17px }
+  .ev-caption { margin-bottom:12px }
+  .ev-pass,.ev-miss {font-size:12px}
+}
+@media(max-width:420px) {
+  .nav .brand { font-size:14px }
+  .nav .languages button {font-size:11px; padding-inline:3px; min-width:30px}
+  .nav #newtask {font-size:11px}
+  .nav .brand svg {width:19px;height:19px}
+  .nav .spacer {display:none}
+  .nav .languages {margin-left:auto}
+  .nav .nav-item {font-size:11px}
+  .nav #newtask {padding-inline:5px}
+  .nav {gap:0 5px}
+  .nav .navtabs {gap:2px}
+}
+@media(max-width:370px) {
+  .ev-panel,.ev-empty { padding:14px }
+}

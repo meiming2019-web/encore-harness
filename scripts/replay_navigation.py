@@ -3,8 +3,8 @@
 from collections import Counter
 from pathlib import Path
 
-from evoexp.core import digest, load, sha
-from evostream.navigation import order, weights
+from encore_harness.engine.core import digest, load, sha
+from encore_harness.navigation import order, weights
 
 DATA = Path(__file__).resolve().parents[1] / "examples/navigation.json"
 CHECKSUM = "3f532d53fe544641acab525a0bd05bc2b85161f4e3aa280eb412b21a719df560"

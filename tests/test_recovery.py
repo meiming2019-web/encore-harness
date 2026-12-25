@@ -9,12 +9,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import Meter, digest, load
-from evoexp.sandbox import pack
-from evostream import recover_cli as cli
-from evostream.admission import compare, select
-from evostream.continuation import facts, inspect_draft, review_messages
-from evostream.recovery import choose, fit, route
+from encore_harness import recover_cli as cli
+from encore_harness.admission import compare, select
+from encore_harness.continuation import facts, inspect_draft, review_messages
+from encore_harness.engine.core import Meter, digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.recovery import choose, fit, route
 
 RECOVERY = Path(__file__).with_name("fixtures") / "recovery.json"
 

@@ -9,7 +9,7 @@ from contextlib import redirect_stderr
 from decimal import Decimal
 from pathlib import Path
 
-from evostream.evaluation import evaluate, historical, main
+from encore_harness.evaluation import evaluate, historical, main
 
 
 def attempt(key, arm, passed, cny, **extra):

@@ -1,8 +1,8 @@
-# EvoHarness 使用手册
+# Encore Harness 使用手册
 
 [项目首页](../README.zh-CN.md) · [English](manual.md) · [核心代码导读](core-reading.zh-CN.md) · [评测结果](results.zh-CN.md)
 
-在[本地监控页](#monitor)连接公开的 GitHub 项目或本地 Git 仓库。选 **只读分析** 提问，选 **编程** 请求改动。实验版 `0.4.0` 还提供 `evo-repo` 命令，用于本地仓库的编程任务。
+在[本地监控页](#monitor)连接公开的 GitHub 项目或本地 Git 仓库。选 **只读分析** 提问，选 **编程** 请求改动。实验版 `0.4.0` 还提供 `encore-harness` 命令，用于本地仓库的编程任务。
 
 [离线回放](#demo) · [安装与预览](#run) · [付费执行](#live) · [审查补丁](#review) · [定位学习](#navigation) · [自动决策](#learn) · [排错](#help)
 
@@ -32,7 +32,7 @@ python3 -B -S -m scripts.example miss
 uv venv --python 3.12
 source .venv/bin/activate
 uv pip install -e .
-evo-repo --help
+encore-harness --help
 ```
 
 将 `REPO` 换成已有 Python 源码提交的 Git 仓库路径，按项目实际情况替换任务描述和测试路径。策略匹配使用英文关键词，建议用英文写任务。
@@ -40,21 +40,21 @@ evo-repo --help
 ```bash
 REPO="/absolute/path/to/python-repo"
 TASK='Return an empty list for empty input. Preserve nonempty behavior. Check tests/test_parser.py.'
-export EVO_RUN_DIR="$PWD/.runs/parser"
-evo-repo --repo "$REPO" --task "$TASK" --cap 0.50
+export ENCORE_HARNESS_RUN_DIR="$PWD/.runs/parser"
+encore-harness --repo "$REPO" --task "$TASK" --cap 0.50
 ```
 
 预览应包含 `"status": "preview"` 和 `"paid_requests": 0`。预览可能会创建本地锁目录，无需密钥或 Docker 服务。
 
-执行器读取经过筛选的 `HEAD` 归档。未提交的修改、隐藏路径、符号链接、部分生成目录和超过 2 MB 的文件都会略过。筛选后总代码快照不能超过 100 MB。详见[快照与导出规则](../evoexp/sandbox.py)。筛选无法识别所有敏感信息。
+执行器读取经过筛选的 `HEAD` 归档。未提交的修改、隐藏路径、符号链接、部分生成目录和超过 2 MB 的文件都会略过。筛选后总代码快照不能超过 100 MB。详见[快照与导出规则](../encore_harness/engine/sandbox.py)。筛选无法识别所有敏感信息。
 
 <a id="monitor"></a>
 ## 连接仓库并选择模式
 
-安装后，macOS 用户可双击仓库根目录的 `Open EvoHarness.command`。在支持的 POSIX 系统上，也可以运行以下命令，打开终端打印的本地地址。
+安装后，macOS 用户可双击仓库根目录的 `Open Encore Harness.command`。在支持的 POSIX 系统上，也可以运行以下命令，打开终端打印的本地地址。
 
 ```bash
-python -m evostream.web
+python -m encore_harness.web
 ```
 
 ### 看懂运行监控
@@ -104,8 +104,8 @@ python -m evostream.web
 ### 离线比较已验收的任务
 
 ```bash
-python -m evostream.evaluation
-python -m evostream.evaluation --csv paired.csv --setup-cny 0.00206 --output review.json
+python -m encore_harness.evaluation
+python -m encore_harness.evaluation --csv paired.csv --setup-cny 0.00206 --output review.json
 ```
 
 第一条命令打印随包提供的历史对照。第二条读取你自己准备的独立验收记录。把示例费用换成生成和修订候选策略的全部模型费用，单位为元。固定对照可填 0。输出文件可省略，指定时必须是新文件。
@@ -127,7 +127,7 @@ key,repo,title,draw,arm,status,result,replicated,worker_cny,calls,input,cached,o
 ### 选择代码来源
 
 - **GitHub** 支持公开仓库的 HTTPS 根地址，例如 `https://github.com/lepture/mistune`，也可以带 `.git` 后缀。系统匿名访问，请勿在地址中加入凭据。不支持私有仓库、分支链接、文件页面、Issue 或其他子页面。点 **连接** 获取默认分支快照并固定提交号。需要获取默认分支的新版本时，点 **刷新**。这两个操作都不会调用模型。
-- **Local Git** 支持已有文本文件提交的可信仓库路径。macOS 用户可点 **选择本地文件夹** 打开系统文件夹选择框。如需将监控页限定在一个本地仓库，用 `python -m evostream.web --repo /absolute/path/to/python-repo` 启动。本地任务使用经过筛选的 Git `HEAD` 副本，未提交的改动保持原样。
+- **Local Git** 支持已有文本文件提交的可信仓库路径。macOS 用户可点 **选择本地文件夹** 打开系统文件夹选择框。如需将监控页限定在一个本地仓库，用 `python -m encore_harness.web --repo /absolute/path/to/python-repo` 启动。本地任务使用经过筛选的 Git `HEAD` 副本，未提交的改动保持原样。
 
 导入会先尝试 Git 浅克隆。若下载停滞或 Git 无法连接，系统会改用 GitHub 官方源码包，锁定默认分支的一次提交。页面会显示下载方式和已用时间。等待时可以填写任务或点 **取消** 取消。取消可能需要等当前网络请求结束。两种连接方式都不调用模型。
 
@@ -243,23 +243,23 @@ key,repo,title,draw,arm,status,result,replicated,worker_cny,calls,input,cached,o
 
 ### 准备 Docker
 
-源码工作台使用 `sh "Open EvoHarness.command" --check` 自动识别本地 Docker 的 Linux ARM64 或 AMD64 架构，在临时目录构建并验证沙箱。以下手动安装步骤默认使用 ARM64。使用 AMD64 时，改为运行 `python scripts/prepare_deps.py --arch amd64`，并把两条构建命令中的 `linux/arm64` 改成 `linux/amd64`。切换架构时使用干净的 `.runs/image` 目录。初次构建可能需要下载基础镜像。
+源码工作台使用 `sh "Open Encore Harness.command" --check` 自动识别本地 Docker 的 Linux ARM64 或 AMD64 架构，在临时目录构建并验证沙箱。以下手动安装步骤默认使用 ARM64。使用 AMD64 时，改为运行 `python scripts/prepare_deps.py --arch amd64`，并把两条构建命令中的 `linux/arm64` 改成 `linux/amd64`。切换架构时使用干净的 `.runs/image` 目录。初次构建可能需要下载基础镜像。
 
 ```bash
 docker info
 python scripts/prepare_deps.py
-docker build --platform linux/arm64 --network=none -t evoharness-lab:py311 .runs/image
+docker build --platform linux/arm64 --network=none -t encore-harness:py311 .runs/image
 ```
 
-网页版可选用带 Node.js 22 和离线 npm 的镜像。本机已有 `node:22-alpine` 和 `evoharness-lab:py311` 时，在源码根目录执行以下命令。源码启动器需要显式设置 `EVO_IMAGE` 才使用这个 Node 镜像。其他语言和项目依赖需要相应的镜像支持。导出补丁不代表通过测试。
+网页版可选用带 Node.js 22 和离线 npm 的镜像。本机已有 `node:22-alpine` 和 `encore-harness:py311` 时，在源码根目录执行以下命令。源码启动器需要显式设置 `ENCORE_HARNESS_IMAGE` 才使用这个 Node 镜像。其他语言和项目依赖需要相应的镜像支持。导出补丁不代表通过测试。
 
 ```bash
-docker build --platform linux/arm64 --network=none --pull=false -t evoharness-lab:workspace12 - < scripts/Dockerfile.workspace
-export EVO_IMAGE=evoharness-lab:workspace12
-sh "Open EvoHarness.command"
+docker build --platform linux/arm64 --network=none --pull=false -t encore-harness:workspace12 - < scripts/Dockerfile.workspace
+export ENCORE_HARNESS_IMAGE=encore-harness:workspace12
+sh "Open Encore Harness.command"
 ```
 
-容器使用非特权用户，关闭网络，不挂载宿主目录，也不传入模型密钥。除临时存储外，文件系统只读。运行前镜像必须已存在于本机。如果仓库还需要其他[依赖](../scripts/prepare_deps.py)，可用 `EVO_IMAGE` 指定兼容的本地镜像。执行前请检查镜像和目标代码。
+容器使用非特权用户，关闭网络，不挂载宿主目录，也不传入模型密钥。除临时存储外，文件系统只读。运行前镜像必须已存在于本机。如果仓库还需要其他[依赖](../scripts/prepare_deps.py)，可用 `ENCORE_HARNESS_IMAGE` 指定兼容的本地镜像。执行前请检查镜像和目标代码。
 
 ### 设置密钥和费用上限
 
@@ -272,10 +272,10 @@ export DEEPSEEK_API_KEY="$(python -c 'from getpass import getpass; print(getpass
 **以下命令会产生模型费用。** 预览时去掉 `--live`。后续任务若要复用经验，请沿用同一仓库路径和运行目录。是否继续学习由系统判断。
 
 ```bash
-evo-repo --repo "$REPO" --task "$TASK" --cap 0.50 --live
+encore-harness --repo "$REPO" --task "$TASK" --cap 0.50 --live
 ```
 
-模型适配器使用 `deepseek-flash`。每次执行单独计算 `--cap`，以人民币计，默认 0.50 元，必须大于 0 且不超过 100 元。[本地计费器](../evoexp/core.py)在发送请求前预留金额。每百万 token 的未缓存输入、已缓存输入和输出分别按 1.00、0.02 和 4.00 元估算。按东八区时间，周一至周五 09:00 至 12:00、14:00 至 18:00 费率翻倍。主执行、复核、生成候选、生成测试和对照试验共用同一上限。请核对服务商现行价格和账单，本地上限无法约束服务商账户总支出。
+模型适配器使用 `deepseek-flash`。每次执行单独计算 `--cap`，以人民币计，默认 0.50 元，必须大于 0 且不超过 100 元。[本地计费器](../encore_harness/engine/core.py)在发送请求前预留金额。每百万 token 的未缓存输入、已缓存输入和输出分别按 1.00、0.02 和 4.00 元估算。按东八区时间，周一至周五 09:00 至 12:00、14:00 至 18:00 费率翻倍。主执行、复核、生成候选、生成测试和对照试验共用同一上限。请核对服务商现行价格和账单，本地上限无法约束服务商账户总支出。
 
 <a id="review"></a>
 ## 4. 审查补丁
@@ -298,13 +298,13 @@ git -C "$REPO" apply --check "$PATCH"
 
 Python 命令行版可导出已有业务 Python 文件的修改，以及子目录内新增的业务 Python 文件。测试、配置、非 Python 变更、整文件删除和根目录新增文件均不导出。命令行工具不会自动合并或推送。
 
-运行目录默认为启动位置下的 `.runs`，也可以用 `EVO_RUN_DIR` 指定。本地历史位于该目录的 `unified/streams/<key>/` 下。换一个运行目录即可从空历史开始，并保留旧记录。各次任务的文件请以命令返回的路径为准。请勿把含模型回执和资金预留账本的 `private/` 加入版本控制。
+运行目录默认为启动位置下的 `.runs`，也可以用 `ENCORE_HARNESS_RUN_DIR` 指定。本地历史位于该目录的 `unified/streams/<key>/` 下。换一个运行目录即可从空历史开始，并保留旧记录。各次任务的文件请以命令返回的路径为准。请勿把含模型回执和资金预留账本的 `private/` 加入版本控制。
 
 <a id="navigation"></a>
 ## 5. 查看两次任务之间发生了什么
 
 ```bash
-evo-repo --repo "$REPO" --inspect
+encore-harness --repo "$REPO" --inspect
 ```
 
 此命令按本地仓库的真实路径查看历史，不请求模型。通过 GitHub 接入的公开项目按规范化后的网址单独记录历史。系统不会导入演示票数或旧实验记录。
@@ -319,21 +319,21 @@ evo-repo --repo "$REPO" --inspect
 <a id="learn"></a>
 ## 6. 系统如何决定下一步
 
-[调度器](../evostream/unified.py)只运行一次主任务，后续判断共用这份轨迹。每个任务最多选择一类付费后续操作。单类操作可能包含多次模型请求。系统也可以在主任务后停止付费。
+[调度器](../encore_harness/unified.py)只运行一次主任务，后续判断共用这份轨迹。每个任务最多选择一类付费后续操作。单类操作可能包含多次模型请求。系统也可以在主任务后停止付费。
 
 | 需要判断的事 | 判断依据 |
 | --- | --- |
-| 是否复用旧经验 | 任务描述或命令结果匹配时，[使用策略](../evostream/routing.py)可以跳过，也可以向主 Agent 提供已获准使用的记忆、操作流程、只读工具分析结果或组合。如果给模型增加这些信息的预计费用不低于少发一次请求可能节省的钱，就跳过。 |
-| 是否复核未完成的改动 | [随包提供的恢复规则](../evostream/recover_cli.py)可选择复核已有草稿或停止。复核本身不会继续修改代码。 |
-| 是否生成经验 | [生成器](../evostream/craft.py)至少需要两项不同任务的记录，还会把观察到的浪费和预计生成费用作比较。条件具备时仍可暂缓。新生成的经验先作为候选保存。 |
-| 是否提出新策略 | [策略生成器](../evostream/policy.py)将重复调用、缓存失效等造成的估算浪费与提出新方案的预计费用作比较。只能调整允许的参数和操作步骤。 |
-| 是否采纳改进 | [经验控制器](../evostream/choice.py)和[策略控制器](../evostream/applicability.py)根据后续任务的对照结果判断。产生候选的任务不能给自己的候选投票。对照结果不会替换主任务的补丁。 |
+| 是否复用旧经验 | 任务描述或命令结果匹配时，[使用策略](../encore_harness/routing.py)可以跳过，也可以向主 Agent 提供已获准使用的记忆、操作流程、只读工具分析结果或组合。如果给模型增加这些信息的预计费用不低于少发一次请求可能节省的钱，就跳过。 |
+| 是否复核未完成的改动 | [随包提供的恢复规则](../encore_harness/recover_cli.py)可选择复核已有草稿或停止。复核本身不会继续修改代码。 |
+| 是否生成经验 | [生成器](../encore_harness/craft.py)至少需要两项不同任务的记录，还会把观察到的浪费和预计生成费用作比较。条件具备时仍可暂缓。新生成的经验先作为候选保存。 |
+| 是否提出新策略 | [策略生成器](../encore_harness/policy.py)将重复调用、缓存失效等造成的估算浪费与提出新方案的预计费用作比较。只能调整允许的参数和操作步骤。 |
+| 是否采纳改进 | [经验控制器](../encore_harness/choice.py)和[策略控制器](../encore_harness/applicability.py)根据后续任务的对照结果判断。产生候选的任务不能给自己的候选投票。对照结果不会替换主任务的补丁。 |
 
 这些操作之间的选择由调度代码里的规则控制。具体策略和经验可以根据新证据更新。早期的导航评测没有衡量这套组合流程的表现。
 
 ### 复现早期研究
 
-如需查看早期的策略、经验库和恢复实验，可分别运行 `python -m evostream.cli --help`、`python -m evostream.adaptive --help` 或 `python -m evostream.recover_cli --help`。这些研究模块保留了独立的历史和参数。日常使用只需 `evo-repo`。
+如需查看早期的策略、经验库和恢复实验，可分别运行 `python -m encore_harness.cli --help`、`python -m encore_harness.adaptive --help` 或 `python -m encore_harness.recover_cli --help`。这些研究模块保留了独立的历史和参数。日常使用只需 `encore-harness`。
 
 <a id="help"></a>
 ## 7. 排错与验证

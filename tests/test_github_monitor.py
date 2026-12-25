@@ -9,9 +9,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.core import Meter
-from evoexp.sandbox import unpack
-from evostream import demo, repository, unified, web
+from encore_harness import demo, repository, unified, web
+from encore_harness.engine.core import Meter
+from encore_harness.engine.sandbox import unpack
 
 URL = "https://github.com/Example/Arithmetic"
 TASK = "What does increment do in arithmetic.py?"

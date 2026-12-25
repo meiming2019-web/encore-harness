@@ -6,8 +6,8 @@ from importlib.resources import files
 from pathlib import Path
 from unittest.mock import patch
 
-from evoexp.core import digest
-from evostream import memory_replay, navigation
+from encore_harness import memory_replay, navigation
+from encore_harness.engine.core import digest
 
 
 class MemoryReplay(unittest.TestCase):
@@ -15,7 +15,7 @@ class MemoryReplay(unittest.TestCase):
         original = json.loads(
             (Path(__file__).resolve().parents[1] / "examples/navigation.json").read_bytes()
         )
-        data = json.loads(files("evostream").joinpath("ui", "xml-memory.json").read_bytes())
+        data = json.loads(files("encore_harness").joinpath("ui", "xml-memory.json").read_bytes())
         self.assertEqual(set(data), {"development", "candidates"})
         self.assertEqual(set(data["candidates"]), {"xml", "click", "django"})
         self.assertEqual(len({r["key"] for r in original["development"]}), 22)

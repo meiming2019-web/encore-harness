@@ -2,11 +2,11 @@
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from evoexp.agent import MANUAL, solve
-from evoexp.core import ROOT, digest, load, lockfile
-from evoexp.grading import grade_run
-from evoexp.tasks import DATA
-from evoexp.workflow import BASE
+from encore_harness.engine.agent import MANUAL, solve
+from encore_harness.engine.core import ROOT, digest, load, lockfile
+from encore_harness.engine.grading import grade_run
+from encore_harness.engine.tasks import DATA
+from encore_harness.engine.workflow import BASE
 
 
 def choose(baseline, reports):

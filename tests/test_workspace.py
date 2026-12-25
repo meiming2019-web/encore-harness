@@ -8,8 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evoexp.sandbox import production
-from evostream import activity, control, demo_output, unified, workspace
+from encore_harness import activity, control, demo_output, unified, workspace
+from encore_harness.engine.sandbox import production
 
 
 class Workspace(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 import unittest
 
-from evostream.overlap import PREFIX, compact_overlap, expand
+from encore_harness.overlap import PREFIX, compact_overlap, expand
 
 A = "".join(f"component_{i} = compute({i})\n" for i in range(12))
 B = "".join(f"    return caf\N{LATIN SMALL LETTER E WITH ACUTE}_{i}\r\n" for i in range(13))

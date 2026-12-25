@@ -1,9 +1,9 @@
 include .gitignore LICENSE README.md README.zh-CN.md CHANGELOG.md
-include Open?EvoHarness.command
+include Open?Encore?Harness.command
 include docs/*.md docs/*.svg
-include evostream/samples/cachetools/LICENSE evostream/samples/cachetools/manifest.json evostream/samples/cachetools/snapshot.tgz
-include evostream/samples/xmltodict/LICENSE evostream/samples/xmltodict/manifest.json evostream/samples/xmltodict/snapshot.tgz
-include evostream/ui/*.html evostream/ui/*.js evostream/ui/*.css evostream/ui/*.json
+include encore_harness/samples/cachetools/LICENSE encore_harness/samples/cachetools/manifest.json encore_harness/samples/cachetools/snapshot.tgz
+include encore_harness/samples/xmltodict/LICENSE encore_harness/samples/xmltodict/manifest.json encore_harness/samples/xmltodict/snapshot.tgz
+include encore_harness/ui/*.html encore_harness/ui/*.js encore_harness/ui/*.css encore_harness/ui/*.json
 include examples/*.json
 include scripts/*.py scripts/Dockerfile scripts/Dockerfile.workspace scripts/development.json
 include tests/test_*.py tests/fixtures/*.json

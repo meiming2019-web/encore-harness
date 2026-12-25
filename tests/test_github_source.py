@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
-from evostream import github_source as source
+from encore_harness import github_source as source
 
 URL = "https://github.com/Example-Org/sample_python.3"
 

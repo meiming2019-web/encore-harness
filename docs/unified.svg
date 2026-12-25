@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="710" viewBox="0 0 1160 710" role="img" aria-labelledby="title description">
-  <title id="title">One request through EvoHarness</title>
-  <desc id="description">A repository, task and budget enter through evo-repo. The harness selects a policy and runs one primary mini-swe-agent. It stops on duplicate requests or billing interruptions, can review an unfinished draft, or can check a submission and evaluate an improvement. Evidence retained locally may inform later tasks. A comparison never replaces the main patch.</desc>
+  <title id="title">One request through Encore Harness</title>
+  <desc id="description">A repository, task and budget enter through encore-harness. The harness selects a policy and runs one primary mini-swe-agent. It stops on duplicate requests or billing interruptions, can review an unfinished draft, or can check a submission and evaluate an improvement. Evidence retained locally may inform later tasks. A comparison never replaces the main patch.</desc>
   <defs>
     <style>
       text { font-family: Arial, "Liberation Sans", sans-serif; fill: #142f46 }
@@ -22,14 +22,14 @@
   </defs>
 
   <rect x="1" y="1" width="1158" height="708" rx="18" fill="#f5f8fb" stroke="#cbd9e4"/>
-  <text x="34" y="46" class="label">EVOHARNESS  /  ONE SHARED BUDGET</text>
+  <text x="34" y="46" class="label">ENCORE HARNESS  /  ONE SHARED BUDGET</text>
   <path class="feedback" d="M1090 483H1126V49H562V78"/>
   <text x="844" y="34" text-anchor="middle" class="body mint">Local evidence can guide the next task</text>
 
   <g>
     <rect x="34" y="85" width="320" height="163" rx="12" fill="#e6eff9" stroke="#b5cce3" stroke-width="1.5"/>
     <text x="56" y="116" class="label">01  /  ONE REQUEST</text>
-    <text x="56" y="152" class="head">evo-repo</text>
+    <text x="56" y="152" class="head">encore-harness</text>
     <text x="56" y="189" class="body">Python repository, task</text>
     <text x="56" y="216" class="body">and spending limit</text>
     <path class="line" d="M360 167H394"/>

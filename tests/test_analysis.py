@@ -4,8 +4,8 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from evoexp.core import encode
-from evostream import activity, analysis
+from encore_harness import activity, analysis
+from encore_harness.engine.core import encode
 
 
 def _meter(answer="The caller lowercases the value.", sources=(1,)):

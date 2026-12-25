@@ -8,8 +8,8 @@ from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
-from evoexp.core import digest, load, save
-from evostream import activity, series, unified, web
+from encore_harness import activity, series, unified, web
+from encore_harness.engine.core import digest, load, save
 
 REQUEST = dict(example="series", cap=0.18, live=True)
 

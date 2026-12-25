@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evostream.github_network import local_proxy
+from encore_harness.github_network import local_proxy
 
 URL = "https://github.com/example/project.git"
 

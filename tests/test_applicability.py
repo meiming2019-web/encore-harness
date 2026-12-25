@@ -9,12 +9,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import digest, load
-from evoexp.sandbox import pack
-from evostream import applicability as app
-from evostream import cli, control
-from evostream.evidence import Evidence
-from evostream.policy import identity, seed
+from encore_harness import applicability as app
+from encore_harness import cli, control
+from encore_harness.engine.core import digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.evidence import Evidence
+from encore_harness.policy import identity, seed
 
 FILES = {"lib.py": b"old", "test_lib.py": b"original"}
 TEST = " test_lib.py"
@@ -226,7 +226,7 @@ class Contextual(unittest.TestCase):
             self.assertEqual(call("--task", "implement export")["version"], identity(seed()))
             preview = call("--task", task)
             with patch(
-                "evostream.runner.execute",
+                "encore_harness.runner.execute",
                 return_value=dict(
                     status="Submitted",
                     changes={"lib.py": "fixed"},
@@ -269,7 +269,7 @@ class Contextual(unittest.TestCase):
         self.assertIsNone(app.plan(state, "6 " + ISSUE, frozen=True).test)
 
     def test_mini_loop_receives_the_selected_recipe_and_returns_its_patch(self):
-        from evostream import runner
+        from encore_harness import runner
 
         state = learned({"recipe": ["contrast", "edit", "verify", "submit"]})
         chosen = app.plan(state, "fresh " + ISSUE, frozen=True)
@@ -348,7 +348,7 @@ class Contextual(unittest.TestCase):
 
             with (
                 patch.object(cli, "Evidence", side_effect=proof),
-                patch("evostream.runner.execute", side_effect=worker) as execute,
+                patch("encore_harness.runner.execute", side_effect=worker) as execute,
             ):
                 for i in range(2, 5):
                     task = str(i) + ISSUE

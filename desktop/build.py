@@ -36,12 +36,12 @@ def build(payload, destination):
         for item in project["dependencies"]
         if item.startswith("mini-swe-agent==")
     ]
-    name = f"EvoHarness-{version}-macOS-arm64"
+    name = f"encore-harness-{version}-macOS-arm64"
     destination.mkdir(parents=True, exist_ok=True)
     archive = destination / (name + ".zip")
     inputs = {"launch.py": HERE / "launch.py", "sandbox.tar": payload / "sandbox.tar"}
     inputs.update({"wheels/" + p.name: p for p in sorted((payload / "wheels").glob("*.whl"))})
-    for prefix, required in (("evoharness_lab", version), ("mini_swe_agent", mini)):
+    for prefix, required in (("encore_harness", version), ("mini_swe_agent", mini)):
         matching = [p for p in inputs if p.startswith("wheels/" + prefix + "-")]
         if len(matching) != 1 or matching[0].split("-")[1] != required:
             raise ValueError(f"Expected exactly one {prefix} wheel at {required}")
@@ -58,8 +58,9 @@ def build(payload, destination):
             entry.external_attr = (0o100000 | mode) << 16
             z.writestr(entry, data)
 
-        add("Open EvoHarness.command", (HERE / "launcher.zsh").read_bytes(), 0o755)
+        add("Open Encore Harness.command", (HERE / "launcher.zsh").read_bytes(), 0o755)
         add("README.md", (HERE / "README.md").read_bytes())
+        add("LICENSE", (HERE.parent / "LICENSE").read_bytes())
         add("runtime/release.json", json.dumps(manifest, sort_keys=True, indent=2) + "\n")
         with zipfile.ZipFile(next((payload / "wheels").glob("huggingface_hub-*.whl"))) as source:
             (license_file,) = [

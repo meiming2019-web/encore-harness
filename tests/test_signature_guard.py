@@ -2,7 +2,7 @@
 
 import unittest
 
-from evostream.signature_guard import warnings
+from encore_harness.signature_guard import warnings
 
 
 def compare(before, after, path="src/package/__init__.py"):

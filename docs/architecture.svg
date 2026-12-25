@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860" role="img" aria-labelledby="title desc" xml:lang="en">
-<title id="title">EvoHarness architecture and the two feedback paths in Code mode</title>
+<title id="title">Encore Harness architecture and the two feedback paths in Code mode</title>
 <desc id="desc">A repository, a request and one budget enter the workbench. Mini runs commands in an isolated copy. The harness observes results and adjusts the next request. Once the main result is fixed, candidates can be tested on later tasks before reuse.</desc>
 <rect width="1080" height="860" rx="24" fill="#f7f9fc"/>
 <g font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">

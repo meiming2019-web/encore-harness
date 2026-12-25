@@ -11,10 +11,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from evoexp.core import Meter, digest, save
-from evoexp.sandbox import pack
-from evostream import activity, navigation, runner, unified
-from evostream.policy import seed
+from encore_harness import activity, navigation, runner, unified
+from encore_harness.engine.core import Meter, digest, save
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
 
 FILES = {"src/unit.py": b"target = 1\n", "tests/test_unit.py": b"assert target == 2\n"}
 META = dict(base="head", task="PRIVATE_ISSUE Fix target in src/unit.py")
@@ -423,7 +423,7 @@ class Activity(unittest.TestCase):
         def capture(row):
             rows.append((row["kind"], bool(list(self.tmp.rglob("state.json")))))
 
-        from evostream import control
+        from encore_harness import control
 
         state = control.initial()
         event = dict(

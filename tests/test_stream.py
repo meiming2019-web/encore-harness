@@ -9,11 +9,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import digest, load
-from evoexp.sandbox import pack
-from evostream import cli
-from evostream.context import Context
-from evostream.control import (
+from encore_harness import cli
+from encore_harness.context import Context
+from encore_harness.control import (
     checked,
     commit,
     discover,
@@ -24,9 +22,11 @@ from evostream.control import (
     verdict,
     visible_result,
 )
-from evostream.evidence import TEST, Evidence, parse
-from evostream.policy import identity, mutate, propose, request, seed
-from evostream.runner import StreamProvider
+from encore_harness.engine.core import digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.evidence import TEST, Evidence, parse
+from encore_harness.policy import identity, mutate, propose, request, seed
+from encore_harness.runner import StreamProvider
 
 
 def messages():
@@ -279,7 +279,7 @@ class Trust(unittest.TestCase):
 
     def test_cli_live_contract_updates_only_in_evolving_mode(self):
         # Record a local, deterministic billing event to exercise the CLI boundary.
-        from evoexp.core import save
+        from encore_harness.engine.core import save
 
         def run(meta, packed, policy, meter, scope, path, *, watch=None):
             meter.account(scope, 1000)
@@ -300,7 +300,7 @@ class Trust(unittest.TestCase):
             patch.object(cli, "ROOT", Path(d)),
             patch.object(cli.legacy, "committed", return_value=("base", {"mod.py": b"pass"})),
             patch.dict(cli.os.environ, {"DEEPSEEK_API_KEY": "offline-test"}),
-            patch("evostream.runner.execute", side_effect=run),
+            patch("encore_harness.runner.execute", side_effect=run),
         ):
 
             def call(mode):

@@ -23,7 +23,7 @@
   </defs>
   <rect x="1" y="1" width="1118" height="428" rx="18" fill="#f5f8fb" stroke="#cbd9e4"/>
   <text x="32" y="39" class="eyebrow">CURRENT TASK</text>
-  <text x="1088" y="39" text-anchor="end" class="fixed">evo-repo --policy evolving --navigate</text>
+  <text x="1088" y="39" text-anchor="end" class="fixed">encore-harness --policy evolving --navigate</text>
   <rect x="32" y="61" width="316" height="128" rx="12" class="box"/>
   <rect x="402" y="61" width="316" height="128" rx="12" class="box"/>
   <rect x="772" y="61" width="316" height="128" rx="12" class="box"/>

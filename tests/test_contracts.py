@@ -8,15 +8,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evoexp.agent import Provider
-from evoexp.cli import main, memory, release
-from evoexp.core import MODEL, Meter, digest, lockfile, usage
-from evoexp.grading import success
-from evoexp.learning import prefetch, project_context
-from evoexp.online import decide, public_tests, visible
-from evoexp.sandbox import pack, production, safe, unpack
-from evoexp.stats import aggregate, clustered, compare
-from evoexp.workflow import convert, verify
+from encore_harness.engine.agent import Provider
+from encore_harness.engine.cli import main, memory, release
+from encore_harness.engine.core import MODEL, Meter, digest, lockfile, usage
+from encore_harness.engine.grading import success
+from encore_harness.engine.learning import prefetch, project_context
+from encore_harness.engine.online import decide, public_tests, visible
+from encore_harness.engine.sandbox import pack, production, safe, unpack
+from encore_harness.engine.stats import aggregate, clustered, compare
+from encore_harness.engine.workflow import convert, verify
 
 
 class Contracts(unittest.TestCase):
@@ -173,7 +173,8 @@ class Contracts(unittest.TestCase):
             receipts=[dict(units=1)],
         )
         with patch(
-            "evoexp.grading.exercise", return_value=dict(rc=0, errors=[], cases={"a": "pass"})
+            "encore_harness.engine.grading.exercise",
+            return_value=dict(rc=0, errors=[], cases={"a": "pass"}),
         ) as run:
             self.assertTrue(visible(trace, pack(fs))["signal"])
             run.assert_called_once_with(
@@ -233,7 +234,9 @@ class Contracts(unittest.TestCase):
                 self.assertEqual(m, [{"arm": "C"}])
             out = io.StringIO()
             with (
-                patch("evoexp.cli.committed", return_value=("head", {"test.py": b"hi"})),
+                patch(
+                    "encore_harness.engine.cli.committed", return_value=("head", {"test.py": b"hi"})
+                ),
                 contextlib.redirect_stdout(out),
             ):
                 main(["--repo", d, "--task", "do work"])

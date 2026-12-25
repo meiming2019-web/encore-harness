@@ -8,10 +8,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import Meter, digest, load
-from evoexp.sandbox import pack
-from evostream import cli, control, joint, runner
-from evostream.policy import seed
+from encore_harness import cli, control, joint, runner
+from encore_harness.engine.core import Meter, digest, load
+from encore_harness.engine.sandbox import pack
+from encore_harness.policy import seed
 
 FILES = {"lib.py": b"x=1\n", "tests/test_lib.py": b"public test"}
 PATCH = {"lib.py": "x=2\n"}
@@ -239,7 +239,7 @@ class TestCheckpoints(unittest.TestCase):
                 m.account("proposal", paid=23)
                 return dict(event="invalid")
 
-            with patch("evostream.policy.propose", side_effect=propose):
+            with patch("encore_harness.policy.propose", side_effect=propose):
                 state, ev, _ = control.step(
                     control.initial(),
                     dict(task=TASK),
@@ -305,7 +305,7 @@ class TestContinuation(unittest.TestCase):
         )
 
     def test_phase_learning_audits_and_counterexample(self):
-        from evostream import loops, value
+        from encore_harness import loops, value
 
         def gate():
             return joint.RepositoryCheck(
@@ -401,14 +401,14 @@ class TestContinuation(unittest.TestCase):
             )
 
     def test_402_retains_trace_with_no_new_evidence_or_retry(self):
-        from evoexp.core import PaymentRequired, balance
+        from encore_harness.engine.core import PaymentRequired, balance
 
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
             m = Meter(0.50, True, root=folder)
             with (
                 patch.dict(cli.os.environ, {"DEEPSEEK_API_KEY": "dummy"}),
-                patch("evoexp.core.http.client.HTTPSConnection") as connect,
+                patch("encore_harness.engine.core.http.client.HTTPSConnection") as connect,
             ):
                 connect.return_value.getresponse.return_value.status = 402
                 for name in ("first", "different"):
@@ -445,7 +445,7 @@ class TestContinuation(unittest.TestCase):
             self.assertFalse(joint.learn({}, "interrupted", trace)["enabled"])
 
     def test_support_grows_only_on_complete_continuations(self):
-        from evostream import value
+        from encore_harness import value
 
         memory = {}
         for i in range(10):
@@ -464,7 +464,7 @@ class TestContinuation(unittest.TestCase):
 
 class RecordedDecisionTest(unittest.TestCase):
     def test_development_sequence_withdraws_the_first_rule_and_freezes_for_examples(self):
-        from evostream import value
+        from encore_harness import value
         from scripts import replay_decision as demo
 
         data = load(demo.DATA)

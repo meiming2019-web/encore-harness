@@ -2,6 +2,8 @@
 
 ## 0.4.0 · Single-task workbench
 
+- Use `Open Encore Harness.command` for the workbench and `encore-harness` for the CLI. The Python package is `encore_harness` and the executor is `encore_harness.engine`.
+- Reinstall editable checkouts after upgrading. Existing history is reused when the new data directory is absent. The new `ENCORE_HARNESS_RUN_DIR` and `ENCORE_HARNESS_IMAGE` settings take precedence over previous environment variables.
 - Run a repository and a task from one local workbench. Follow key events live, return to the summary and replay the recorded steps.
 - Show file selection, context changes, checks and learning decisions from the same run. Separate prepared guidance from confirmed delivery.
 - Package the monitor, unchanged controller, mini-swe-agent 2.4.6, offline Python wheels and an untagged ARM64 sandbox together. User keys, private project history and research workspaces stay outside the ZIP.
@@ -35,8 +37,8 @@
 - Review the latest task in **Evolution** and **Evaluation**. Keep local usage and learning decisions separate from historical comparisons.
 - Give the policy proposer measured edit timing, progress and command sizes, and repeated successful pytest checks. These signals cannot authorize a submission or promote a strategy.
 - Inspect 52 historical tasks across 14 Python projects. Both generated procedures cost more per accepted patch. The original procedure stayed in use.
-- Compare independently graded CSV rows offline with `python -m evostream.evaluation`. Count failed attempts and charge generation once per candidate.
-- Start the local monitor from the repository root with `Open EvoHarness.command` on macOS.
+- Compare independently graded CSV rows offline with `python -m encore_harness.evaluation`. Count failed attempts and charge generation once per candidate.
+- Start the local monitor from the repository root with `Open Encore Harness.command` on macOS.
 
 ## 0.4.0.dev17 · Editable task examples
 
@@ -93,7 +95,7 @@
 
 - Connect a public GitHub repository over HTTPS or choose local Git. GitHub snapshots pin a default-branch commit until refreshed. Connecting or refreshing makes no model requests. The `--repo` flag locks the monitor to one local root.
 - Choose **Analyze** to ask about selected source excerpts without edits, shell commands, tests or learning credit. **Code** runs the coding harness and can export a local patch. Both modes require a cap and consent for paid model use.
-- Keep coding history for each canonical GitHub URL separate from local checkout history. EvoHarness never pushes changes.
+- Keep coding history for each canonical GitHub URL separate from local checkout history. Encore Harness never pushes changes.
 
 ## 0.4.0.dev7 · Local Git projects
 
@@ -132,20 +134,20 @@
 
 ## 0.4.0.dev1 · Local run monitor
 
-- Start the optional local monitor with `python -m evostream.web`. It uses the same task entry and budget as the command line.
+- Start the optional local monitor with `python -m encore_harness.web`. It uses the same task entry and budget as the command line.
 - Distinguish ordinary agent work from observation, interventions, comparisons, proposed improvements, approvals and withdrawals. Delivery requires a matching model request. New decisions appear after persistence.
 - Explore nine recorded Docker runs without a key. The model replies and costs in these integration tests were scripted. The eighth run deliberately simulates a regression.
 
 ## 0.4.0.dev0 · Experimental
 
-- Install one command, `evo-repo`. Submit a repository, a task and a total spending cap. Preview is the default. Live requests require explicit consent.
+- Install one command, `encore-harness`. Submit a repository, a task and a total spending cap. Preview is the default. Live requests require explicit consent.
 - Run one Mini primary with navigation, cache-aware context and approved experience. The scheduler can defer learning, review a draft, evaluate a policy or develop a reusable procedure. A comparison never replaces the primary patch.
 - Start a separate history per repository under `unified/streams`. Keep the three earlier research interfaces as Python modules for reproducibility. The release and its archived experiments remain separate.
 - The automatic workflow has offline integration checks. Previous benchmark numbers do not measure its effectiveness.
 
 ## 0.3.0 · 2026-12-23
 
-This release packages the existing EvoHarness workflow for local installation. The pinned mini-swe-agent version, model adapter, shipped policies, navigation formula and grading criteria remain unchanged.
+This release packages the existing Encore Harness workflow for local installation. The pinned mini-swe-agent version, model adapter, shipped policies, navigation formula and grading criteria remain unchanged.
 
 ### Upgrading from 0.3.0.dev9+local.1
 

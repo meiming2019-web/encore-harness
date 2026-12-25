@@ -10,12 +10,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from evoexp.core import digest, save
-from evoexp.sandbox import pack
-from evostream import craft, library, toolbox
-from evostream.control import identify
-from evostream.recall import Hooks, Recall
-from evostream.revision import revise
+from encore_harness import craft, library, toolbox
+from encore_harness.control import identify
+from encore_harness.engine.core import digest, save
+from encore_harness.engine.sandbox import pack
+from encore_harness.recall import Hooks, Recall
+from encore_harness.revision import revise
 
 
 def item():

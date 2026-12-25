@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from evostream import repository
+from encore_harness import repository
 
 
 class Repository(unittest.TestCase):
@@ -19,7 +19,14 @@ class Repository(unittest.TestCase):
 
     def git(self, *args):
         return subprocess.check_output(
-            ["git", "-c", "user.name=EvoHarness", "-c", "user.email=test@example.invalid", *args],
+            [
+                "git",
+                "-c",
+                "user.name=Encore Harness",
+                "-c",
+                "user.email=test@example.invalid",
+                *args,
+            ],
             cwd=self.repo,
             env={"PATH": os.defpath, "HOME": str(self.root), "GIT_CONFIG_NOSYSTEM": "1"},
             stderr=subprocess.PIPE,
