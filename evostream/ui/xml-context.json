@@ -1,0 +1,16 @@
+[
+  {"before_bytes":1990,"cached":256,"candidate_bytes":1990,"flat":702,"folded":0,"input":474,"overlap_bytes":0,"pinned":0,"prefix_bytes":0,"raw_bytes":1990,"references":0,"sent_bytes":1990,"source_tool":0,"target_tool":0},
+  {"before_bytes":2695,"cached":384,"candidate_bytes":2695,"flat":882,"folded":0,"input":642,"overlap_bytes":0,"pinned":1,"prefix_bytes":0,"raw_bytes":2695,"references":0,"sent_bytes":2695,"source_tool":0,"target_tool":0},
+  {"before_bytes":4691,"cached":640,"candidate_bytes":4691,"flat":1471,"folded":0,"input":1155,"overlap_bytes":0,"pinned":2,"prefix_bytes":0,"raw_bytes":4691,"references":0,"sent_bytes":4691,"source_tool":0,"target_tool":0},
+  {"before_bytes":6138,"cached":1152,"candidate_bytes":6015,"flat":1683,"folded":0,"input":1499,"overlap_bytes":0,"pinned":2,"prefix_bytes":2234,"raw_bytes":6138,"references":0,"sent_bytes":6138,"source_tool":0,"target_tool":0},
+  {"before_bytes":9582,"cached":1536,"candidate_bytes":8071,"flat":2413,"folded":0,"input":2233,"overlap_bytes":0,"pinned":2,"prefix_bytes":2234,"raw_bytes":9582,"references":0,"sent_bytes":9582,"source_tool":0,"target_tool":0},
+  {"before_bytes":12395,"cached":2176,"candidate_bytes":10137,"flat":2966,"folded":0,"input":2786,"overlap_bytes":290,"pinned":2,"prefix_bytes":2234,"raw_bytes":12395,"references":1,"sent_bytes":12099,"source_tool":4,"target_tool":5},
+  {"before_bytes":15436,"cached":512,"candidate_bytes":10304,"flat":2607,"folded":4,"input":2235,"overlap_bytes":292,"pinned":2,"prefix_bytes":2234,"raw_bytes":15436,"references":1,"sent_bytes":10006,"source_tool":5,"target_tool":6},
+  {"before_bytes":11693,"cached":2304,"candidate_bytes":9429,"flat":2968,"folded":4,"input":2588,"overlap_bytes":292,"pinned":2,"prefix_bytes":4663,"raw_bytes":16825,"references":1,"sent_bytes":11395,"source_tool":5,"target_tool":6},
+  {"before_bytes":13328,"cached":896,"candidate_bytes":8568,"flat":2241,"folded":6,"input":2053,"overlap_bytes":0,"pinned":2,"prefix_bytes":4663,"raw_bytes":18460,"references":0,"sent_bytes":8568,"source_tool":0,"target_tool":0},
+  {"before_bytes":11534,"cached":2048,"candidate_bytes":10915,"flat":3005,"folded":6,"input":2665,"overlap_bytes":0,"pinned":2,"prefix_bytes":5978,"raw_bytes":21426,"references":0,"sent_bytes":11534,"source_tool":0,"target_tool":0},
+  {"before_bytes":12652,"cached":2688,"candidate_bytes":11136,"flat":4095,"folded":6,"input":2923,"overlap_bytes":0,"pinned":2,"prefix_bytes":5978,"raw_bytes":22544,"references":0,"sent_bytes":12652,"source_tool":0,"target_tool":0},
+  {"before_bytes":13987,"cached":3072,"candidate_bytes":10037,"flat":3763,"folded":6,"input":3243,"overlap_bytes":0,"pinned":2,"prefix_bytes":5978,"raw_bytes":23879,"references":0,"sent_bytes":13987,"source_tool":0,"target_tool":0},
+  {"before_bytes":14556,"cached":3200,"candidate_bytes":10176,"flat":3635,"folded":6,"input":3415,"overlap_bytes":0,"pinned":2,"prefix_bytes":5978,"raw_bytes":24448,"references":0,"sent_bytes":14556,"source_tool":0,"target_tool":0},
+  {"before_bytes":14990,"cached":3328,"candidate_bytes":10610,"flat":3621,"folded":6,"input":3513,"overlap_bytes":0,"pinned":2,"prefix_bytes":5978,"raw_bytes":24882,"references":0,"sent_bytes":14990,"source_tool":0,"target_tool":0}
+]

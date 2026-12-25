@@ -1,0 +1,54 @@
+{
+  "base": "57bc91d66cf99202744a4dd270a97b39418b4bea",
+  "limit": 26,
+  "repo": "martinblech/xmltodict",
+  "runs": [
+    {
+      "acceptance": 57,
+      "accepted": true,
+      "arm": "prior",
+      "cached": 17024,
+      "calls": 15,
+      "first_line": null,
+      "input": 24747,
+      "output": 1264,
+      "regression": 55,
+      "selected_pass": 5,
+      "selected_units": 37574928,
+      "status": "Submitted",
+      "units": 2623896
+    },
+    {
+      "acceptance": null,
+      "accepted": false,
+      "arm": "static",
+      "cached": 81536,
+      "calls": 26,
+      "first_line": 209,
+      "input": 94067,
+      "output": 1839,
+      "regression": null,
+      "selected_pass": 2,
+      "selected_units": 44500288,
+      "status": "LimitsExceeded",
+      "units": 4303544
+    },
+    {
+      "acceptance": 57,
+      "accepted": true,
+      "arm": "learned",
+      "cached": 24192,
+      "calls": 14,
+      "first_line": 385,
+      "input": 31424,
+      "output": 1157,
+      "regression": 55,
+      "selected_pass": 3,
+      "selected_units": 39612624,
+      "status": "Submitted",
+      "units": 2468768
+    }
+  ],
+  "selected": 11,
+  "task": "702f757688db43de"
+}

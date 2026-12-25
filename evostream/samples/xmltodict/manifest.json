@@ -1,0 +1,7 @@
+{
+  "commit": "57bc91d66cf99202744a4dd270a97b39418b4bea",
+  "root": "xmltodict-57bc91d66cf99202744a4dd270a97b39418b4bea",
+  "digest": "bfa0dfcf7f2d304c1871d5d26e06ab20473b155668c92ab6da547eac26147d3a",
+  "source": "https://github.com/martinblech/xmltodict/tree/57bc91d66cf99202744a4dd270a97b39418b4bea",
+  "scope": "Filtered source, tests and project files before the fix. See LICENSE for the MIT terms."
+}

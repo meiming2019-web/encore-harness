@@ -1,0 +1,577 @@
+{
+  "adapter": "general=True",
+  "development": {
+    "repositories": [
+      {
+        "repo": "andialbrecht/sqlparse",
+        "tasks": 7,
+        "votes": 0
+      },
+      {
+        "repo": "mahmoud/boltons",
+        "tasks": 7,
+        "votes": 5
+      },
+      {
+        "repo": "mewwts/addict",
+        "tasks": 1,
+        "votes": 0
+      },
+      {
+        "repo": "tkem/cachetools",
+        "tasks": 7,
+        "votes": 3
+      }
+    ],
+    "selection_tasks": 8,
+    "sources": [
+      "mahmoud/boltons",
+      "tkem/cachetools"
+    ],
+    "tasks": 22,
+    "votes": 8
+  },
+  "gate": {
+    "changed": {
+      "localization": {
+        "module": {
+          "loss": 3,
+          "tie": 12,
+          "win": 6
+        },
+        "named": {
+          "tie": 5,
+          "win": 7
+        }
+      },
+      "replication": {
+        "module": {
+          "tie": 1,
+          "win": 2
+        },
+        "named": {}
+      }
+    },
+    "origin": "historical",
+    "projects": 33,
+    "protocol": "python-first-file-web-v1",
+    "rules": [
+      {
+        "evidence": 0.0,
+        "losses": 0,
+        "origin": "historical",
+        "reason": "need_sources",
+        "required": 140.0,
+        "rule": "test_peer",
+        "sources": [
+          "mahmoud/boltons"
+        ],
+        "stage": "audit",
+        "ties": 0,
+        "validation": [],
+        "version": null,
+        "wins": 0
+      },
+      {
+        "all_changes": [
+          7,
+          0,
+          5
+        ],
+        "evidence": 2.0,
+        "losses": 0,
+        "origin": "historical",
+        "reason": "need_validation",
+        "required": 140.0,
+        "rule": "named",
+        "sources": [
+          "tkem/cachetools",
+          "mahmoud/boltons"
+        ],
+        "stage": "audit",
+        "ties": 3,
+        "validation": [
+          {
+            "losses": 0,
+            "repo": "django/django",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "sphinx-doc/sphinx",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "mwaskom/seaborn",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "sympy/sympy",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "pydantic/pydantic",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "fastapi/fastapi",
+            "ties": 1,
+            "wins": 0
+          }
+        ],
+        "version": "a452a853a713",
+        "wins": 3
+      },
+      {
+        "all_changes": [
+          8,
+          3,
+          13
+        ],
+        "evidence": 3.2,
+        "losses": 0,
+        "origin": "historical",
+        "reason": "need_validation",
+        "required": 140.0,
+        "rule": "module",
+        "sources": [
+          "tkem/cachetools",
+          "mahmoud/boltons"
+        ],
+        "stage": "audit",
+        "ties": 4,
+        "validation": [
+          {
+            "losses": 0,
+            "repo": "django/django",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "sympy/sympy",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "mwaskom/seaborn",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "pydantic/pydantic",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "optuna/optuna",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "arrow-py/arrow",
+            "ties": 1,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "repo": "lepture/mistune",
+            "ties": 0,
+            "wins": 1
+          },
+          {
+            "losses": 0,
+            "repo": "pypa/packaging",
+            "ties": 0,
+            "wins": 1
+          }
+        ],
+        "version": "df44f574b0ae",
+        "wins": 4
+      }
+    ],
+    "schema": 1,
+    "seal": "b5ffcdf2d8dbacce091c92eaddbf9c132c467c74938cc7f446f5fe4d0c1bf2b8",
+    "tasks": 253
+  },
+  "historical": true,
+  "metric": "first_production_file_hit",
+  "mode": "web",
+  "overlap": {
+    "bases": 0,
+    "development_repositories": 0,
+    "distinct_evaluation_repositories": 33,
+    "prompts": 0,
+    "repositories": 17,
+    "selection_repositories": 0,
+    "tasks": 0,
+    "trees": 0
+  },
+  "protocol": "source-navigation-v1",
+  "reports": [
+    {
+      "baseline_hits": 80,
+      "changed": 34,
+      "learned_hits": 90,
+      "losses": 3,
+      "mode": "web",
+      "panel": "localization",
+      "repositories": 31,
+      "seal": "b0496d72ccd154aba0ca3f989928751a35c25ccf299226fbb6b53fbb685367f1",
+      "sources": [
+        "mahmoud/boltons",
+        "tkem/cachetools"
+      ],
+      "tasks": 180,
+      "ties": 164,
+      "unique_bases": 158,
+      "unique_prompts": 180,
+      "validation": [
+        {
+          "losses": 0,
+          "repo": "arrow-py/arrow",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "cpburnz/python-pathspec",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 2,
+          "repo": "django/django",
+          "ties": 60,
+          "wins": 5
+        },
+        {
+          "losses": 0,
+          "repo": "fastapi/fastapi",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "hynek/structlog",
+          "ties": 3,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "jd/tenacity",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "jmespath/jmespath.py",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "jquast/wcwidth",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "lepture/mistune",
+          "ties": 3,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "martinblech/xmltodict",
+          "ties": 3,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "more-itertools/more-itertools",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "msiemens/tinydb",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "mwaskom/seaborn",
+          "ties": 7,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "repo": "netflix/metaflow",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "networkx/networkx",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "optuna/optuna",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pallets/click",
+          "ties": 2,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "repo": "pallets/flask",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pallets/jinja",
+          "ties": 3,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pydantic/pydantic",
+          "ties": 3,
+          "wins": 2
+        },
+        {
+          "losses": 0,
+          "repo": "pydata/xarray",
+          "ties": 1,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "repo": "pypa/packaging",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pyparsing/pyparsing",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pytest-dev/pytest",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "python-attrs/attrs",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "python-markdown/markdown",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pytoolz/toolz",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pytransitions/transitions",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "repo": "sphinx-doc/sphinx",
+          "ties": 13,
+          "wins": 2
+        },
+        {
+          "losses": 0,
+          "repo": "sympy/sympy",
+          "ties": 26,
+          "wins": 1
+        },
+        {
+          "losses": 0,
+          "repo": "textualize/rich",
+          "ties": 3,
+          "wins": 0
+        }
+      ],
+      "version": "3fffb881a373",
+      "wins": 13
+    },
+    {
+      "baseline_hits": 27,
+      "changed": 7,
+      "learned_hits": 26,
+      "losses": 3,
+      "mode": "web",
+      "panel": "replication",
+      "repositories": 19,
+      "seal": "90b63bc23304b3c90ea467e50a2a32ac4fe42a29f989d24875f6fae98193cd57",
+      "sources": [
+        "mahmoud/boltons",
+        "tkem/cachetools"
+      ],
+      "tasks": 73,
+      "ties": 68,
+      "unique_bases": 73,
+      "unique_prompts": 73,
+      "validation": [
+        {
+          "losses": 0,
+          "repo": "arrow-py/arrow",
+          "ties": 6,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "cpburnz/python-pathspec",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "facelessuser/wcmatch",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "repo": "hynek/structlog",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "jd/tenacity",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "lepture/mistune",
+          "ties": 5,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "martinblech/xmltodict",
+          "ties": 5,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "more-itertools/more-itertools",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "msiemens/tinydb",
+          "ties": 7,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "networkx/networkx",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "repo": "pallets/click",
+          "ties": 6,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pallets/jinja",
+          "ties": 1,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pypa/packaging",
+          "ties": 6,
+          "wins": 2
+        },
+        {
+          "losses": 0,
+          "repo": "pyparsing/pyparsing",
+          "ties": 6,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "python-attrs/attrs",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "python-markdown/markdown",
+          "ties": 2,
+          "wins": 0
+        },
+        {
+          "losses": 1,
+          "repo": "python-poetry/tomlkit",
+          "ties": 3,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "pytransitions/transitions",
+          "ties": 4,
+          "wins": 0
+        },
+        {
+          "losses": 0,
+          "repo": "textualize/rich",
+          "ties": 2,
+          "wins": 0
+        }
+      ],
+      "version": "3fffb881a373",
+      "wins": 2
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    "mahmoud/boltons",
+    "tkem/cachetools"
+  ],
+  "unique_prompts": 253,
+  "version": "3fffb881a373"
+}

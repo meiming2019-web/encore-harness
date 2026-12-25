@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 542" width="1080" height="542" role="img" aria-labelledby="title desc">
+  <title id="title">Historical policy selection and evaluation</title>
+  <desc id="desc">The learner compares candidate policies on development tasks. At runtime, the agent works on a copy of the repository. In adaptive mode, only visible feedback and cost inform later decisions. Hidden tests grade the final patches separately.</desc>
+  <defs>
+    <marker id="end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4L1 7" stroke="#698099" stroke-width="1.5" fill="none"/></marker>
+    <style>
+      text{font-family:Arial,"Liberation Sans",sans-serif;fill:#19334a;font-size:17px}
+      .head{font-size:22px;font-weight:600}
+      .label{font-weight:600;font-size:17px}
+      .num{font-size:15px;font-weight:600;letter-spacing:1px;fill:#426887}
+      .note{font-size:15px;fill:#4f657a}
+      .center{text-anchor:middle}
+      .blue{fill:#e5eefc}
+      .teal{fill:#dcf2ec}
+      .grey{fill:#eaf0f4}
+      .arrow{stroke:#698099;stroke-width:2;fill:none;marker-end:url(#end)}
+    </style>
+    <g id="arrows"><path class="arrow" d="M248 0H283"/><path class="arrow" d="M508 0H543"/><path class="arrow" d="M768 0H803"/></g>
+  </defs>
+  <rect x="1" y="1" width="1078" height="540" rx="19" fill="#f9fbfe" stroke="#d6e1eb"/>
+  <text x="30" y="40" class="num">01</text><text x="67" y="41" class="head">Learn</text>
+  <text x="205" y="40" class="note">Use development traces to propose strategies. Select a policy on separate development tasks.</text>
+  <g class="center">
+    <rect x="30" y="60" width="210" height="84" rx="10" class="blue"/><text x="135" y="95" class="label">Record runs</text><text x="135" y="122" class="note">Commands and costs</text>
+    <rect x="290" y="60" width="210" height="84" rx="10" class="blue"/><text x="395" y="95" class="label">Propose policies</text><text x="395" y="122" class="note">Instructions and context</text>
+    <rect x="550" y="60" width="210" height="84" rx="10" class="blue"/><text x="655" y="95" class="label">Compare candidates</text><text x="655" y="122" class="note">Passes and cost</text>
+    <rect x="810" y="60" width="240" height="84" rx="10" class="blue"/><text x="930" y="95" class="label">Freeze policy C</text><text x="930" y="122" class="note">Keep hand-written policy B</text>
+  </g>
+  <use href="#arrows" y="102"/>
+  <path d="M30 169H1050" stroke="#d6e1eb"/>
+  <text x="30" y="204" class="num">02</text><text x="67" y="205" class="head">Run</text>
+  <text x="205" y="204" class="note">Use C by default. In adaptive mode, choose B or C from the results of earlier tasks.</text>
+  <g class="center">
+    <rect x="30" y="225" width="210" height="84" rx="10" class="teal"/><text x="135" y="260" class="label">Repo and request</text><text x="135" y="287" class="note">Git snapshot and task</text>
+    <rect x="290" y="225" width="210" height="84" rx="10" class="teal"/><text x="395" y="260" class="label">Choose a policy</text><text x="395" y="287" class="note">Before the first call</text>
+    <rect x="550" y="225" width="210" height="84" rx="10" class="teal"/><text x="655" y="260" class="label">Run Mini in Docker</text><text x="655" y="287" class="note">Adjust context as it runs</text>
+    <rect x="810" y="225" width="240" height="84" rx="10" class="teal"/><text x="930" y="260" class="label">Review the patch</text><text x="930" y="287" class="note">Original checkout intact</text>
+  </g>
+  <use href="#arrows" y="267"/>
+  <path class="arrow" d="M930 309V351H395V317"/>
+  <rect x="466" y="333" width="398" height="34" rx="7" fill="#f9fbfe"/>
+  <text x="665" y="356" class="center note">Adaptive mode saves feedback and cost</text>
+  <path d="M30 384H1050" stroke="#d6e1eb"/>
+  <text x="30" y="418" class="num">03</text><text x="67" y="419" class="head">Evaluate</text>
+  <text x="205" y="418" class="note">Grade only after all runs are sealed. Hidden test results go to the report.</text>
+  <g class="center">
+    <rect x="30" y="440" width="210" height="76" rx="10" class="grey"/><text x="135" y="471" class="label">Seal all attempts</text><text x="135" y="498" class="note">Keep failures in the count</text>
+    <rect x="290" y="440" width="210" height="76" rx="10" class="grey"/><text x="395" y="471" class="label">Use a fresh container</text><text x="395" y="498" class="note">Apply the source patch</text>
+    <rect x="550" y="440" width="210" height="76" rx="10" class="grey"/><text x="655" y="471" class="label">Run upstream tests</text><text x="655" y="498" class="note">Fixes and regressions</text>
+    <rect x="810" y="440" width="240" height="76" rx="10" class="grey"/><text x="930" y="471" class="label">Compare by task</text><text x="930" y="498" class="note">Gains, losses and cost</text>
+  </g>
+  <use href="#arrows" y="478"/>
+</svg>

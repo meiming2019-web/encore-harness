@@ -1,0 +1,10 @@
+include .gitignore README.md README.zh-CN.md CHANGELOG.md
+include Open?EvoHarness.command
+include docs/*.md docs/*.svg
+include evostream/samples/cachetools/LICENSE evostream/samples/cachetools/manifest.json evostream/samples/cachetools/snapshot.tgz
+include evostream/samples/xmltodict/LICENSE evostream/samples/xmltodict/manifest.json evostream/samples/xmltodict/snapshot.tgz
+include evostream/ui/*.html evostream/ui/*.js evostream/ui/*.css evostream/ui/*.json
+include examples/*.json
+include scripts/*.py scripts/Dockerfile scripts/Dockerfile.workspace scripts/development.json
+include tests/test_*.py tests/fixtures/*.json
+include desktop/*.py desktop/*.md desktop/*.zsh

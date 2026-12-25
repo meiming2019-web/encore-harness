@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evoharness-lab"
+version = "0.4.0"
+description = "An experimental single-entry coding harness with evidence-gated learning."
+readme = "docs/package.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mini-swe-agent==2.4.6",
+    "PyYAML>=6,<7",
+]
+keywords = ["coding-agent", "mini-swe-agent", "program-repair", "evaluation"]
+classifiers = [
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+evo-repo = "evostream.unified:main"
+
+[tool.setuptools]
+packages = ["evoexp", "evostream"]
+
+[tool.setuptools.package-data]
+evoexp = ["release.json"]
+evostream = [
+    "samples/cachetools/*",
+    "samples/xmltodict/*",
+    "ui/*.html",
+    "ui/*.js",
+    "ui/*.css",
+    "ui/*.json",
+    "guarded.json",
+    "loop_prior.json",
+    "recovery_auto.json",
+    "recovery_programs.json",
+    "stopping.json",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

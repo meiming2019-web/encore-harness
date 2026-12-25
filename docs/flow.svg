@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-labelledby="title description">
+  <title id="title">How one verified repair informs the next task</title>
+  <desc id="description">Rank source excerpts, run mini-swe-agent and export a patch. Verify it with tests. Informative edits add local votes for later tasks. Failed or inconclusive checks leave the ranking memory unchanged.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, "Liberation Sans", sans-serif; fill: #132f46 }
+      .eyebrow { font-size: 15px; font-weight: bold; letter-spacing: 1.4px; fill: #31567a }
+      .heading { font-size: 22px; font-weight: bold }
+      .body { font-size: 18px; fill: #374f63 }
+      .number { font-size: 15px; font-weight: bold; fill: white; text-anchor: middle }
+      .memory { fill: #11655a }
+      .fixed { font-size: 17px; font-family: "Courier New", monospace; fill: #305571 }
+      .box { stroke: #c2d4e4; stroke-width: 1.5; fill: white }
+      .arrow { fill: none; stroke: #546e87; stroke-width: 2.5; marker-end: url(#tip) }
+      .link { fill: none; stroke: #198276; stroke-width: 2.5; marker-end: url(#green) }
+    </style>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" stroke="#546e87" fill="none" stroke-width="1.5"/>
+    </marker>
+    <marker id="green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" stroke="#198276" fill="none" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1118" height="428" rx="18" fill="#f5f8fb" stroke="#cbd9e4"/>
+  <text x="32" y="39" class="eyebrow">CURRENT TASK</text>
+  <text x="1088" y="39" text-anchor="end" class="fixed">evo-repo --policy evolving --navigate</text>
+  <rect x="32" y="61" width="316" height="128" rx="12" class="box"/>
+  <rect x="402" y="61" width="316" height="128" rx="12" class="box"/>
+  <rect x="772" y="61" width="316" height="128" rx="12" class="box"/>
+  <path d="M355 125H392" class="arrow"/>
+  <path d="M725 125H762" class="arrow"/>
+  <g>
+    <circle cx="66" cy="96" r="15" fill="#315d87"/>
+    <text x="66" y="101" class="number">1</text>
+    <text x="94" y="103" class="heading">Rank the files</text>
+    <text x="53" y="137" class="body">Read the task and Git snapshot.</text>
+    <text x="53" y="163" class="body">Show the first matching excerpt.</text>
+  </g>
+  <g>
+    <circle cx="436" cy="96" r="15" fill="#315d87"/>
+    <text x="436" y="101" class="number">2</text>
+    <text x="464" y="103" class="heading">Run mini-swe-agent</text>
+    <text x="423" y="137" class="body">Read, edit and test in Docker.</text>
+    <text x="423" y="163" class="body">The harness manages context.</text>
+  </g>
+  <g>
+    <circle cx="806" cy="96" r="15" fill="#315d87"/>
+    <text x="806" y="101" class="number">3</text>
+    <text x="834" y="103" class="heading">Check the patch</text>
+    <text x="793" y="137" class="body">Reproduce the failure, then</text>
+    <text x="793" y="163" class="body">check the fix and regressions.</text>
+  </g>
+  <path d="M930 194V249" class="link"/>
+  <text x="949" y="228" class="body memory">Verified</text>
+  <rect x="402" y="258" width="686" height="109" rx="12" fill="#e1f3ee" stroke="#94cbbd" stroke-width="1.5"/>
+  <circle cx="436" cy="293" r="15" fill="#11655a"/>
+  <text x="436" y="298" class="number">4</text>
+  <text x="464" y="300" class="heading memory">Save useful evidence locally</text>
+  <text x="423" y="337" class="body">Record votes for or against clues that distinguished the edited file or lines.</text>
+  <path d="M394 313H190V199" class="link"/>
+  <text x="211" y="277" class="eyebrow memory">NEXT TASK</text>
+  <text x="211" y="300" class="body memory">Recompute ranks</text>
+  <text x="32" y="404" class="body">If checks fail or the edit gives no useful evidence, the ranking memory stays unchanged.</text>
+</svg>
