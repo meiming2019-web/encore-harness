@@ -1,11 +1,24 @@
 # EvoHarness
 
-**English** · [简体中文](README.zh-CN.md) · [User guide](docs/manual.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [Architecture](#architecture) · [Runbook](#runbook) · [Source map](#internals) · [User guide](docs/manual.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
 
 Give EvoHarness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
 
 **0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
 
+<a id="architecture"></a>
+## System architecture
+
+In **Code** mode, the **agent** (blue) runs commands. The **harness** (green) uses the results to adjust the next request. The dashed purple path shows cross-task learning when evidence and budget allow. **Analyze** only reads code and answers questions.
+
+[![EvoHarness prepares a repository snapshot. The agent sends actions and results to the harness, which adjusts the next request. The user reviews the main result. Proposed improvements can be tested on later tasks.](docs/architecture.svg)](docs/architecture.svg)
+
+- **Within a task**, if the agent keeps reading the same lines, the harness can point it to another relevant location in the next request. That hint applies to this run only.
+- **Across tasks**, if the agent often spends several turns on independent file reads, the harness can propose batching them into one command. It compares test results and costs on other similar tasks and can keep the original policy if the evidence is weak. Model weights stay fixed.
+
+[View full size](docs/architecture.svg) · [Find each module in the code](#internals) · [Skip to free replay](#replay)
+
+<a id="runbook"></a>
 ## Runbook · Start here
 
 | I want to… | Follow these steps | Model charges |
@@ -182,18 +195,20 @@ The [store repair replay](docs/manual.md#monitor) shows how two earlier repairs 
 
 </details>
 
-## What the harness decides in Code mode
+<a id="internals"></a>
+## From the diagram to the source
 
-![A single task runs once. The harness can stop, review a draft or check a submission. Local evidence informs future tasks. You review the main patch and costs.](docs/unified.svg)
+| Component | What it does | Source |
+| --- | --- | --- |
+| Workbench and controller | Pin the repository revision and share one spending cap across the main run, review and learning. | [Web entry](evostream/web.py) · [Controller](evostream/unified.py) |
+| Task setup | Select an applicable project policy and rank source excerpts for the first request. | [Policy selection](evostream/applicability.py) · [Navigation](evostream/navigation.py) |
+| Agent loop | mini-swe-agent asks DeepSeek Flash for commands, runs them in a disposable Docker workspace without network access and returns the output. | [Runner](evostream/runner.py) · [Mini integration](evoexp/agent.py) |
+| In-task feedback | Preserve reusable prompt prefixes where possible. Matching signals can trigger an approved memory, procedure or read-only tool result. A failing assertion written by the agent can become a temporary check after it reproduces on the original code. | [Context](evostream/context.py) · [Routing](evostream/routing.py) · [Task checks](evostream/task_checks.py) |
+| Result review | Keep the main patch and check it when possible. An unfinished draft may get a read-only review. Changes outside the independent Python checks need human review. A comparison cannot replace the main patch. | [Trace review](evostream/workspace.py) · [Draft review](evostream/recover_cli.py) |
+| Cross-task learning | Record observations or work on one kind of improvement per task. The task that produced a candidate cannot approve it. Checks and costs on other tasks guide trials, adoption and rollback. | [Authoring](evostream/craft.py) · [Experience evaluation](evostream/choice.py) · [Policy proposals](evostream/policy.py) · [Policy evaluation](evostream/control.py) |
+| Project and global memory | Verified edits can inform file ranking. Only rules validated on independent repositories can influence the first Python file selected across web projects. Project evidence takes priority. | [Project evidence](evostream/navigation_feedback.py) · [Cross-project rules](evostream/global_memory.py) |
 
-1. **Before work**, it reads the repository’s local history, selects an execution policy and ranks relevant source excerpts. In web Code mode, a new project can use one approved global rule to choose the first Python source file. Project-specific evidence takes priority.
-2. **During work**, one main agent reads, edits and tests code in a network-disabled container. The harness manages context, suggests alternatives after repeated reads and can offer a previously validated memory, procedure or read-only tool result when a matching signal appears.
-3. **After work**, an unfinished draft may receive a review. For a submitted patch the harness can check the change, record useful location clues and decide whether to propose or compare an improvement. It can also skip further spending. All model calls share the task’s cap.
-4. **On later tasks**, new candidates need separate evidence before routine use. The model weights stay fixed. The web monitor keeps its text workspace history separate from the Python-only CLI.
-
-[Read the decision rules and limits](docs/manual.md#learn) · [Open the controller](evostream/unified.py)
-
-[Code walkthrough](docs/core-reading.md) · [Project memory](docs/manual.md#memory) · [CLI guide](docs/manual.md#run)
+[Back to architecture](#architecture) · [Decision rules and limits](docs/manual.md#learn) · [Project memory](docs/manual.md#memory) · [Code walkthrough](docs/core-reading.md) · [CLI flow diagram](docs/unified.svg) · [CLI guide](docs/manual.md#run)
 
 <details>
 <summary>File selection examples, experimental results and source index</summary>

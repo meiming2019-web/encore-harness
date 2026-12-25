@@ -1,11 +1,24 @@
 # EvoHarness
 
-[English](README.md) · **简体中文** · [使用手册](docs/manual.zh-CN.md) · [评测结果](docs/results.zh-CN.md) · [版本说明](CHANGELOG.md)
+[English](README.md) · **简体中文** · [架构](#architecture) · [操作手册](#runbook) · [源码导读](#internals) · [详细指南](docs/manual.zh-CN.md) · [评测结果](docs/results.zh-CN.md) · [版本说明](CHANGELOG.md)
 
 选一个 Git 仓库，写一条需求。[mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 会在临时副本里读代码、修改和跑测试。你可以在浏览器里实时查看执行过程，了解 Harness 何时调整上下文、反馈测试结果或复用经验，最后审查生成的补丁。
 
 **0.4.0 · 实验版 · mini-swe-agent 2.4.6**　下文适用于 GitHub 源码版。拿到带 `runtime/` 目录的 Apple Silicon 离线包时，请用[离线包启动说明](desktop/README.md)。
 
+<a id="architecture"></a>
+## 系统架构
+
+下图展示工作台的 **编程** 模式。蓝色的 **Agent** 执行命令，绿色的 **Harness** 根据命令结果调整下一轮输入。紫色虚线表示跨任务学习，只有证据和预算允许时才会尝试。**分析** 模式只读代码并回答问题。
+
+[![EvoHarness 编程流程。工作台准备仓库副本，Agent 把命令和结果交给 Harness，Harness 给下一轮提供反馈。主结果交给用户审查，可复用的改进要在后续任务中验证。](docs/architecture.zh-CN.svg)](docs/architecture.zh-CN.svg)
+
+- **同一个任务里**，如果 Agent 反复读取同一段代码，Harness 可以在下一次请求中提示另一个相关位置。这条提示只影响当前任务。
+- **多个任务之间**，如果 Agent 经常分多轮读取互不依赖的文件，Harness 可以提出“把这些读取合并到一条命令里”的新策略，再用其他相似任务比较测试结果和费用。证据不足就保留原策略。模型参数始终不变。
+
+[放大架构图](docs/architecture.zh-CN.svg) · [按模块查看源码](#internals) · [直接开始免费回放](#replay)
+
+<a id="runbook"></a>
 ## 操作手册 · 从这里开始
 
 | 目的 | 从哪里开始 | 是否调用付费模型 |
@@ -182,18 +195,20 @@ REPO="/absolute/path/to/python-repo"
 
 </details>
 
-## 编程时，Harness 做哪些决定？
+<a id="internals"></a>
+## 图里的模块对应哪些代码？
 
-![只需提交一次任务。主执行结束后，系统可以停止、复核草稿或检查提交。保留的证据可以影响后续任务，你可以审查主任务补丁和费用。](docs/unified.svg)
+| 模块 | 实际做什么 | 源码 |
+| --- | --- | --- |
+| 工作台与调度 | 固定仓库版本。主执行、复核和学习共用一次任务的费用上限。 | [网页入口](evostream/web.py) · [任务调度](evostream/unified.py) |
+| 任务准备 | 查找适用的项目策略，给候选源码片段排序，决定先给模型看哪里。 | [策略选择](evostream/applicability.py) · [文件定位](evostream/navigation.py) |
+| Agent 执行循环 | mini-swe-agent 调用 DeepSeek Flash 生成命令，在断网的 Docker 副本里执行，返回命令输出。 | [运行控制](evostream/runner.py) · [Mini 接入](evoexp/agent.py) |
+| Harness 任务内反馈 | 尽量保留可复用的上下文前缀。遇到匹配信号时，可提供已获准的记忆、操作步骤或只读工具结果。Agent 写的失败断言在原始副本中复现后，可用来复查修改。 | [上下文](evostream/context.py) · [经验选择](evostream/routing.py) · [临时检查](evostream/task_checks.py) |
+| 结果复核 | 固定主任务补丁，按条件检查改动。未完成的草稿可以只读复核，超出独立 Python 验证范围的修改交给用户审查。后续对照不能替换主补丁。 | [轨迹复核](evostream/workspace.py) · [草稿复核](evostream/recover_cli.py) |
+| 跨任务学习 | 可只记录观察，也可提出或评估一类改进。提出候选的任务不能批准自己的候选。系统用其他任务的检查结果和费用决定试用、确认或撤回。 | [经验生成](evostream/craft.py) · [经验评估](evostream/choice.py) · [策略生成](evostream/policy.py) · [策略评估](evostream/control.py) |
+| 项目与全局记忆 | 经验证的修改可为文件定位提供证据。网页端只允许通过独立仓库验证的规则跨项目影响首个 Python 源文件的选择。项目经验优先。 | [项目证据](evostream/navigation_feedback.py) · [跨仓规则](evostream/global_memory.py) |
 
-1. **开始前**，读取这个仓库的本地历史，选择执行策略，给相关源码片段排序。网页版编程模式下，新仓库可以使用一条已获批准的全局规则选择先读哪个 Python 源文件。有适用的项目经验时优先使用项目经验。
-2. **执行中**，一个主 Agent 在断网容器里读代码、修改和测试。Harness 管理上下文，发现重复读取时可建议另一个位置。遇到匹配线索时，可提供通过验证的记忆、操作流程或只读工具的分析结果。
-3. **执行后**，未完成的草稿可以进入复核。对于已提交的补丁，Harness 可以检查改动、记录有用的定位线索，再决定是否提出或对比改进方案。它也可以不再花钱。所有模型请求共用这一次任务的费用上限。
-4. **后续任务**中，新候选要经过其他任务验证，才有机会常规使用。模型参数保持不变。网页版的多语言工作区与 Python 命令行版分别记录历史。
-
-[查看决策规则和限制](docs/manual.zh-CN.md#learn) · [查看调度代码](evostream/unified.py)
-
-[代码导读](docs/core-reading.zh-CN.md) · [项目记忆](docs/manual.zh-CN.md#memory) · [命令行手册](docs/manual.zh-CN.md#run)
+[返回架构图](#architecture) · [决策规则和限制](docs/manual.zh-CN.md#learn) · [项目记忆](docs/manual.zh-CN.md#memory) · [代码导读](docs/core-reading.zh-CN.md) · [命令行流程图](docs/unified.svg) · [命令行手册](docs/manual.zh-CN.md#run)
 
 <details>
 <summary>文件定位的实测案例、评测结果和源码索引</summary>

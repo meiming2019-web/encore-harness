@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="860" viewBox="0 0 1080 860" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">EvoHarness architecture and the two feedback paths in Code mode</title>
+<desc id="desc">A repository, a request and one budget enter the workbench. Mini runs commands in an isolated copy. The harness observes results and adjusts the next request. Once the main result is fixed, candidates can be tested on later tasks before reuse.</desc>
+<rect width="1080" height="860" rx="24" fill="#f7f9fc"/>
+<g font-family="Arial, Helvetica, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="28" y="24" width="966" height="80" rx="16" fill="#142d48" stroke="none" stroke-width="1.8"/>
+<g transform="translate(52 47)">
+<path d="M2 4H32V29H2Z M2 11H32 M7 7.5H8 M12 7.5H13 M8 16L12 20L8 24 M17 24H24" fill="none" stroke="#96dcff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="104" y="73" font-size="25" font-weight="700" fill="#ffffff" text-anchor="start">Code mode</text>
+<path d="M318 43v42" fill="none" stroke="#526b85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="72" font-size="21" font-weight="500" fill="#edf6ff" text-anchor="start">Git repository  +  request in plain language  +  spending cap</text>
+<path d="M511 104V128" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M511 137l-7 -12h14Z" fill="#526b85"/>
+<rect x="28" y="138" width="966" height="80" rx="16" fill="#ffffff" stroke="#cedae6" stroke-width="1.8"/>
+<g transform="translate(52 161)">
+<path d="M2 7H9 M17 7H32 M2 17H20 M28 17H32 M2 27H7 M15 27H32 M9 4H17V10H9Z M20 14H28V20H20Z M7 24H15V30H7Z" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="104" y="187" font-size="25" font-weight="700" fill="#142d48" text-anchor="start">Task setup</text>
+<path d="M318 157v42" fill="none" stroke="#dfe6ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="186" font-size="21" font-weight="500" fill="#2e4861" text-anchor="start">Pin the revision, select a policy and rank source excerpts.</text>
+<path d="M215 218V247" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 256l-7 -12h14Z" fill="#526b85"/>
+<rect x="28" y="257" width="374" height="232" rx="16" fill="#eaf3ff" stroke="#afccef" stroke-width="1.8"/>
+<g transform="translate(52 280)">
+<path d="M10 7L1 17L10 27 M24 7L33 17L24 27 M20 3L14 31" fill="none" stroke="#1557ad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="101" y="307" font-size="26" font-weight="700" fill="#1557ad" text-anchor="start">Agent loop</text>
+<path d="M52 330h326" fill="none" stroke="#afccef" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="58" cy="363" r="3.7" fill="#1557ad"/>
+<text x="74" y="370" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">mini-swe-agent</text>
+<circle cx="58" cy="407" r="3.7" fill="#1557ad"/>
+<text x="74" y="414" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">DeepSeek Flash picks actions</text>
+<circle cx="58" cy="451" r="3.7" fill="#1557ad"/>
+<text x="74" y="458" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">Read, edit, test in offline Docker</text>
+<rect x="620" y="257" width="374" height="232" rx="16" fill="#e5f7f1" stroke="#9ed7c7" stroke-width="1.8"/>
+<g transform="translate(644 280)">
+<path d="M1 18H8L13 5L20 29L25 14L28 18H33" fill="none" stroke="#006957" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="693" y="307" font-size="26" font-weight="700" fill="#006957" text-anchor="start">Adaptive harness</text>
+<path d="M644 330h326" fill="none" stroke="#9ed7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="650" cy="363" r="3.7" fill="#006957"/>
+<text x="666" y="370" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">Cache-aware context updates</text>
+<circle cx="650" cy="407" r="3.7" fill="#006957"/>
+<text x="666" y="414" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">Redirect repeated reads</text>
+<circle cx="650" cy="451" r="3.7" fill="#006957"/>
+<text x="666" y="458" font-size="20" font-weight="500" fill="#142d48" text-anchor="start">Recheck or reuse experience</text>
+<text x="511" y="307" font-size="20" font-weight="650" fill="#1557ad" text-anchor="middle">Actions &amp; results</text>
+<path d="M404 326H607" fill="none" stroke="#1557ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M618 326l-12 -7v14Z" fill="#1557ad"/>
+<text x="511" y="402" font-size="20" font-weight="650" fill="#006957" text-anchor="middle">Next-turn input</text>
+<path d="M618 421H415" fill="none" stroke="#006957" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 421l12 -7v14Z" fill="#006957"/>
+<path d="M215 489V517" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 526l-7 -12h14Z" fill="#526b85"/>
+<rect x="28" y="527" width="966" height="80" rx="16" fill="#ffffff" stroke="#cedae6" stroke-width="1.8"/>
+<g transform="translate(52 550)">
+<path d="M3 3H26V14 M3 3V31H16 M9 10H19 M9 16H13 M29 22A7 7 0 1 1 15 22A7 7 0 1 1 29 22 M27 27L33 33" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="104" y="576" font-size="25" font-weight="700" fill="#142d48" text-anchor="start">Check results</text>
+<path d="M318 546v42" fill="none" stroke="#dfe6ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="344" y="575" font-size="21" font-weight="500" fill="#2e4861" text-anchor="start">Keep the main patch and trace. Verify the patch when possible.</text>
+<path d="M215 607V638" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 647l-7 -12h14Z" fill="#526b85"/>
+<path d="M727 608V638" fill="none" stroke="#61429e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M727 647l-7 -12h14Z" fill="#61429e"/>
+<rect x="28" y="648" width="374" height="186" rx="16" fill="#ffffff" stroke="#cedae6" stroke-width="1.8"/>
+<g transform="translate(52 670)">
+<path d="M6 2H21L29 10V32H6Z M21 2V10H29 M12 16H20 M16 12V20 M12 25H20" fill="none" stroke="#526b85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="101" y="698" font-size="25" font-weight="700" fill="#142d48" text-anchor="start">User review</text>
+<text x="53" y="746" font-size="21" font-weight="500" fill="#2e4861" text-anchor="start">Patch and checks if available</text>
+<text x="53" y="785" font-size="21" font-weight="500" fill="#2e4861" text-anchor="start">Estimated cost and replay</text>
+<rect x="430" y="648" width="564" height="186" rx="16" fill="#f3efff" stroke="#cdbfeb" stroke-width="1.8"/>
+<g transform="translate(454 670)">
+<path d="M3 9V2 M3 9H10 M3 9A15 15 0 1 1 2 22 M17 8V18L23 22" fill="none" stroke="#61429e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="503" y="698" font-size="25" font-weight="700" fill="#61429e" text-anchor="start">Cross-task learning · optional</text>
+<text x="455" y="739" font-size="20" font-weight="500" fill="#2e4861" text-anchor="start">Propose a reusable procedure or a policy change.</text>
+<text x="455" y="774" font-size="20" font-weight="500" fill="#2e4861" text-anchor="start">Compare checks and costs on other similar tasks.</text>
+<text x="455" y="809" font-size="20" font-weight="500" fill="#2e4861" text-anchor="start">Decide whether to try, keep or revert a change.</text>
+<path d="M996 741H1040V178H1006" fill="none" stroke="#61429e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M996 178l12 -7v14Z" fill="#61429e"/>
+<g transform="translate(1040 460) rotate(-90)">
+<rect x="-157" y="-21" width="314" height="42" rx="4" fill="#f7f9fc" stroke="none" stroke-width="1.8"/>
+<text x="0" y="7" font-size="21" font-weight="650" fill="#61429e" text-anchor="middle">Reuse on matching tasks</text>
+</g>
+</g>
+</svg>
