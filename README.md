@@ -1,92 +1,186 @@
 # EvoHarness
 
-**Connect a public GitHub project or a local Git repository. Ask a question or request a code change.** EvoHarness can explain selected source code or run [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) on a disposable copy and export a patch for review. This is an experimental build.
+**English** · [简体中文](README.zh-CN.md) · [User guide](docs/manual.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
 
-[Chinese edition](README.zh-CN.md) · [User guide](docs/manual.md) · [Code walkthrough](docs/core-reading.md) · [Evaluation](docs/results.md) · [Release notes](CHANGELOG.md)
+Give EvoHarness a Git repository and one request. Watch [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) read files, make edits and run tests in a disposable copy. Review the proposed patch and see when the harness changed the context, sent feedback or decided whether to reuse an earlier observation.
 
-**0.4.0** · Python 3.11+ · POSIX · mini-swe-agent 2.4.6
+**0.4.0 · Experimental · mini-swe-agent 2.4.6** · This runbook covers the GitHub source distribution. If your Apple Silicon download contains a `runtime/` folder, use the [offline bundle guide](desktop/README.md).
 
-## Start from the source ZIP
+## Runbook · Start here
 
-Extract the complete folder. On macOS or Linux, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and open a terminal in the extracted folder. The launcher creates a local Python 3.12 environment and downloads dependencies on first use. It does not need an existing Mini installation. Use a writable directory. Native Windows is unsupported.
+| I want to… | Follow these steps | Model charges |
+| --- | --- | --- |
+| Watch a recorded repair | [Set up](#setup) → [Replay](#replay) | None. No key or Docker needed |
+| Check my machine | [Set up](#setup) → [Check](#check) | None. The command exits when done |
+| Run my first repair | [Set up](#setup) → [Check](#check) → [Set the key](#key) → [Try the example](#example) | Paid after consent and submission |
+| Ask about my project or change it | [Start the workbench](#key) → [Connect a repository](#project) → [Review](#review) | Both modes are paid |
+
+**Already set up?** Start Docker and run `sh "Open EvoHarness.command"` from the EvoHarness folder. If the workbench is already running with a key, choose **New task**. Run one task at a time.
+
+<a id="setup"></a>
+## 1. Set up the source folder once
+
+1. On GitHub, select **Code → Download ZIP** and extract the entire archive into a writable folder. If you cloned the repo, use the clone.
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) on macOS or Linux. Native Windows is unsupported.
+3. Open a terminal in the folder containing `Open EvoHarness.command`. These commands should print a version and the launcher filename.
+
+```sh
+uv --version
+ls "Open EvoHarness.command"
+```
+
+The first launch needs internet access to obtain Python 3.12 and install dependencies in `.venv`. The launcher starts both the UI and the backend. **Run the launch commands from the EvoHarness folder.** Choose the project you want to change later in the browser.
+
+<a id="replay"></a>
+## 2. Take a free tour
 
 ```sh
 sh "Open EvoHarness.command" --replay
 ```
 
-This opens a free local workbench without Docker or a key. Go to **Replays** for recorded runs. To work on a project, install Git and start a local Docker engine running Linux containers. Run the following commands from the same folder.
+The browser opens **New repository task**. If it does not open automatically, copy the full address starting with `http://127.0.0.1` from your terminal. The interface defaults to Simplified Chinese. Select **English** in the top bar. Replay mode ignores any configured key, so a missing-key notice is expected.
+
+1. At the bottom of the form, select **Replay an in-task check · Free**. You can also open **Replays → In-task check**.
+2. Select **Replay this run** and drag the slider. At step 19 the empty-cache symptom clears. At step 24 a project test still fails. After a second edit, step 28 shows 337 passing tests. [How the check works](docs/task-checks.md).
+3. The cost shown belongs to the original recording. To run a new task, press `Ctrl+C` in the terminal to stop the replay server, then continue below.
+
+<a id="check"></a>
+## 3. Check your machine before the first live task
+
+Install [Git](https://git-scm.com/downloads) and [Docker](https://docs.docker.com/get-started/get-docker/). Start your local Docker engine with Linux containers. The source launcher checks Docker whenever you supply a key, even if you plan to select **Analyze** later.
 
 ```sh
+git --version
+docker info
 sh "Open EvoHarness.command" --check
+```
+
+Look for `Sandbox ready` followed by `Ready: monitor, Mini, examples, Git and offline sandbox. No model calls.` The command returns to your shell. **It does not open a browser, validate your API key or check your balance.**
+
+The first check prepares a Linux ARM64 or AMD64 Python sandbox for your Docker engine. It needs access to PyPI and the public container registry. You can skip this check on subsequent launches. Repeat it after changing machines, Docker engines or images.
+
+<a id="key"></a>
+## 4. Set your DeepSeek API key and start the workbench
+
+The workbench uses DeepSeek Flash. Sign in to the [DeepSeek API Keys page](https://platform.deepseek.com/api_keys), create and copy a key, and check your account balance. You can also use an existing key.
+
+**Run the command first. Wait for the hidden terminal prompt before pasting the key.** This keeps it out of your shell history.
+
+```sh
 sh "Open EvoHarness.command"
 ```
 
-The optional check builds and tests a Python sandbox for the Docker engine's architecture (ARM64 or AMD64). First setup needs access to PyPI and the public Python base image. The second command opens the workbench and can do the same setup automatically. It reads `DEEPSEEK_API_KEY` or requests a hidden key in the terminal. Press Enter with no key for replay. The launcher does not read Mini's user .env or save the key. To include Node or project-specific dependencies, [select a compatible local image](docs/manual.md#live) via `EVO_IMAGE`.
+- At `DeepSeek key (hidden, Enter for free replay)`, paste the key and press Enter. The terminal displays no characters as you type. Pressing Enter with an empty prompt starts replay mode.
+- If `DEEPSEEK_API_KEY` is already set, the launcher uses it automatically. To switch keys, stop the server, run `unset DEEPSEEK_API_KEY` and launch again.
+- When you see `Open http://127.0.0.1:…/?new=1`, leave the terminal open. If the browser does not appear, copy the **full URL from the terminal**. The port can change on each launch.
 
-Choose **Code**, connect your own Git project and describe one change. Select **Show code and command output** to enable eligible patch downloads. Review the spending cap and disclosure before consenting. Paid requests can send code, commands, output and prior experience to DeepSeek. No task runs on launch. Use only authorized material.
+The launcher does not save your input or automatically load project or Mini `.env` files. Keep keys out of the browser, task descriptions, source files and Git. Keep the server on your local machine.
 
-Local history stays under `~/Library/Application Support/EvoHarness/runs` on macOS or `~/.local/share/evoharness/runs` on Linux. Do not share this data, your virtual environment or personal credentials. The source ZIP contains packaged demonstrations and public sample projects. The [offline Apple Silicon distribution](desktop/README.md) is a separate archive.
+<details>
+<summary>Optional · Reuse a key in this terminal session</summary>
 
-The monitor opens in Simplified Chinese. Choose **English** in the top bar to switch languages. Follow a live run or replay in **Run map**. Switch to **Steps** to inspect an event and its output. Completed tasks open on **Overview** with the result and a patch download when available.
+After step 3, Bash and Zsh users can set an environment variable via a hidden prompt. Turn off shell tracing first to keep the value out of debug logs.
 
-## Connect a repository
-
-Use the launcher above. On macOS, you can also double-click `Open EvoHarness.command`. For manual installation see the [user guide](docs/manual.md#run).
-
-**Run a fresh repair.** Select [XML repair · Advanced](docs/manual.md#xml-repair) under **Fill example** to load the pre-fix repository and request for free. Review the cap, authorize the paid call and click **Run example**. When the job finishes, **Overview** summarizes the memory used, context changes and verification from this run. The historical comparison remains free under **Evolution → Memory & context**.
-
-| View | What to look for |
-| --- | --- |
-| **Evolution** | Check what changed in the latest run, or follow a historical proposal from observation to verdict. |
-| **Memory** | [Inspect project memory](docs/manual.md#memory). See which file preferences await validation and which qualify for global use. |
-| **Evaluation** | Inspect the latest run's usage or compare historical patches, costs and outcomes by task. |
-
-In **Evolution** or **Evaluation**, select **Latest run** for your own task or **Historical experiments** for recorded evidence. Browsing these views starts no model calls. [Read the views and use the offline evaluator](docs/manual.md#evaluation).
-
-**Try an example.** Under **Fill example**, choose **Empty cache** or **Expired entries**. The form loads a bundled cachetools snapshot and an editable request for free. Review the task and cap, authorize the paid run and click **Run example**. Choose **Use my repository** to connect your own project.
-
-1. Enter the HTTPS root of a public GitHub repository, such as `https://github.com/lepture/mistune`, or choose a local Git project. **Connect** fetches a snapshot without calling the model. Check the branch and commit. For GitHub, **Refresh** fetches the current default branch again.
-2. Use the default **Code** mode for a change. Select **Analyze** explicitly for a read-only question. Describe the task, set a spending cap and review the [data and cost details](docs/manual.md#monitor) before authorizing a paid DeepSeek request.
-
-| Mode | What happens |
-| --- | --- |
-| **Analyze** | The model answers from selected source excerpts. It cannot edit files, run shell commands or tests, or earn learning credit. |
-| **Code** | The agent can edit source, tests and documentation in Docker. The image determines which checks can run. Open **Verification** when available for the evidence, follow-up costs and learning outcome. Review and test the patch locally. EvoHarness never pushes to GitHub. |
-
-If you asked for a change in Analyze, **Open in Code** copies the last request and cap for the same repository and commit. It leaves the original record intact and requires new consent before running.
-
-GitHub access is anonymous and limited to public repository roots on the default branch. The `.git` suffix is optional. Private repositories, issue links and other subpages are unsupported. To lock the monitor to one local checkout, start it with `python -m evostream.web --repo /absolute/path/to/python-repo`.
-
-## Check a fix during the same task
-
-In **Code**, the agent can write a small failing assertion. If it fails consistently on a clean copy, the harness registers it for this run, checks later edits and reports the result to the agent. Select **Show code and command output** on a local repository to see the program. **Analyze** never runs checks.
-
-Open **Replays → In-task check**. Step 19 clears the reported symptom. Step 24 still has a failing project test. Step 28 shows all 337 tests passing after a second edit. [See the mechanism, costs and limits](docs/task-checks.md). Self-checks cannot approve the patch or create a permanent skill.
-
-## Watch a run
-
-**Replay this run** plays the latest completed job for free. A new job replaces the replay in server memory.
-
-**Replays → Store repairs** shows [76 events from a real DeepSeek run](docs/manual.md#monitor). At step 54, evidence from two repairs changes the first source excerpt for the refund task from `pricing.py` to `refunds.py`. This shows a change in ranking on one task. Wider gains remain unproven. The other nine runs use scripted replies and fees.
-
-The guided demos have fixed tasks and require separate consent. **Single repair** has a CNY 0.20 cap. **Three linked repairs** shares decision history across tasks starting from one commit, with caps of CNY 0.06 per task and CNY 0.18 total.
-
-## Preview a local coding task from the CLI
-
-Use Git and [uv](https://docs.astral.sh/uv/) on a POSIX host. Replace the path and task with your own. The preview reads a filtered snapshot of Git `HEAD` and ignores uncommitted edits.
-
-```bash
-uv venv --python 3.12
-source .venv/bin/activate
-uv pip install -e .
-REPO="/absolute/path/to/python-repo"
-TASK="Return an empty list for empty input. Preserve nonempty behavior. Check tests/test_parser.py."
-evo-repo --repo "$REPO" --task "$TASK" --cap 0.50
+```sh
+set +x
+export DEEPSEEK_API_KEY="$(.venv/bin/python -I -c 'from getpass import getpass; print(getpass("DeepSeek API key: ").strip())')"
+sh "Open EvoHarness.command"
 ```
 
-Look for `"status": "preview"` and `"paid_requests": 0`. Preview needs no key or Docker. The [wheel](docs/package.md) installs one command, `evo-repo`. The source distribution also includes the demos, tests and Docker build files.
+Other programs launched from this terminal inherit the variable. After stopping the server, run `unset DEEPSEEK_API_KEY` to clear it.
 
-**Live runs cost money.** Adding `--live` sends the task, code excerpts, command output and potentially excerpts from prior tasks to DeepSeek. Review the [Docker setup, data handling and spending cap](docs/manual.md#live) first. The source launcher prepares a Linux ARM64 or AMD64 image. Keep run logs private and review the exported patch before applying it.
+</details>
+
+<a id="example"></a>
+## 5. Run one example from the browser
+
+**Opening the page, filling an example and connecting a repository make no model calls. A paid task starts when you authorize it and click the run button.**
+
+1. Choose **Fill example → Empty cache**. Look for `cachetools` and the prefilled request about `RRCache.popitem()`. The fix must raise `KeyError` for an empty cache without calling the custom selector.
+2. Review **Spending limit (CNY)**. The form starts at ¥0.20 and accepts ¥0.01–100. The main task and follow-up checks share this budget. The local meter estimates fees. Check your provider bill for actual charges.
+3. Keep **Show code and command output** enabled to inspect edits locally. Check the consent box last, then click **Run example** once. Editing the request, cap or output setting resets consent.
+4. When **Run map** opens, follow [step 7](#review) to review the result. A fresh run can take different steps, cost a different amount or reach a different outcome from the replay.
+
+For a more involved task, try [XML repair · Advanced](docs/manual.md#xml-repair). Keep the original request unchanged to enable its recorded prior evidence and independent acceptance checks.
+
+<a id="project"></a>
+## 6. Work on your own repository
+
+Choose **New task**. If the form still shows a sample, select **Use my repository**.
+
+| Source | How to connect | What the agent sees |
+| --- | --- | --- |
+| Public GitHub | Paste a repository root such as `https://github.com/lepture/mistune` and click **Connect** | A snapshot of the default branch. Use **Refresh** to fetch a newer commit. Private URLs, issue links and file links are unsupported |
+| Local Git | On macOS use **Choose local folder** or **Enter local path**. On Linux type the path directly. Click **Connect** when using a path | The repository root at the committed `HEAD`. Uncommitted changes are excluded |
+
+Check the repository name, branch and commit. A local project needs at least one commit. Both sources use [file filters and snapshot limits](docs/manual.md#monitor).
+
+| Mode | Example request for the Mistune repository above | Submit with |
+| --- | --- | --- |
+| **Analyze** | What is the default value of `hard_wrap` in `create_markdown`, and where is it passed? | **Get read-only answer**. No edits or tests |
+| **Code** | Add a regression test for the default `hard_wrap` behavior. Check that a normal newline does not produce a hard line break. Keep the implementation unchanged and run the relevant tests. | **Run Agent + Harness**. Edits and checks run in a disposable copy |
+
+**Before submitting**, confirm you may send the request, source excerpts, command output and potentially earlier experience to DeepSeek. For your own project, output is hidden by default. Enable **Show code and command output** before the run to preview and download eligible patches. This switch controls local display only. Review the spending limit, then authorize and submit once.
+
+<a id="review"></a>
+## 7. Inspect the run and verify the patch
+
+For **Analyze**, check the answer against the cited files and lines. Select **Open in Code** to reuse the request for a separate coding task with fresh consent. The steps below apply to **Code**.
+
+- **During the run**, follow the blue **Agent Loop** in **Run map** for file reads, edits and tests. The green **Adaptive Harness** shows rechecks, feedback and learning decisions. Choose **Steps** to inspect an event.
+- **After the run**, read **Overview** for the outcome, estimated cost and context changes. Select a **Key moments** entry to jump to the evidence. Check **Verification** for tests and review findings. **Patch available for review** means the agent exported a change. You still need to verify it.
+- **To see what was learned**, open **Evolution → Latest run** for interventions and **Memory** for recorded observations and pending decisions. Feedback during a task does not automatically become a reusable policy.
+- **Save the result** with **Download patch** when available. The button can be absent if output was disabled, the patch exceeds 512 KiB or a safety check fails. Look under **Verification → Local patch and decision files** for a `result.diff` path. Read-only answers do not produce patches.
+
+For your own project, open a second terminal **in the target repository**. Check that the commit matches the workbench. Replace the path below with the actual location of your patch.
+
+```sh
+git rev-parse --short=10 HEAD
+PATCH="$HOME/Downloads/result.diff"
+git apply --stat "$PATCH"
+git apply --check "$PATCH"
+```
+
+These commands leave your files untouched. A successful check means Git can apply the patch. Review the diff, apply it in a separate branch or copy and run the project's tests before merging. EvoHarness never applies the patch to your checkout or pushes it to GitHub.
+
+### Stop or start another run
+
+Closing the tab leaves the worker running. Reopen the same URL to reconnect. Once the task finishes, save the patch and select **Replay this run** if needed. Choose **New task** to continue or press `Ctrl+C` in the terminal to stop the server.
+
+Only the latest replay is held in server memory. It disappears on restart. Private history persists under `~/Library/Application Support/EvoHarness/runs` on macOS or `~/.local/share/evoharness/runs` on Linux. Keep those files out of Git.
+
+<a id="help"></a>
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Launcher file or `uv` missing | Return to the extracted EvoHarness folder and repeat [step 1](#setup). Reopen your terminal after installing uv |
+| `--check` fails | Confirm that `docker info` shows a server. Check access to the container registry. The running sandbox has no network. Supply a [custom image](docs/manual.md#live) for extra dependencies |
+| Missing key or disabled run button | Restart using [step 4](#key) without `--replay`. Check the repository connection, request and cap, then tick the consent box last |
+| GitHub cannot connect | Use the public repository root, check the network or connect a local Git checkout |
+| Connection lost just after submission | Reload the same page or select **View last run**. Confirm whether work started before risking a second charge |
+| Authentication, balance or spending-limit error | Check your key, provider balance and cost records. A new submission gets a new budget. See [billing and troubleshooting](docs/manual.md#help) |
+
+<details>
+<summary>Advanced · CLI preview, offline replay and tests</summary>
+
+After the first launch, run these commands in the EvoHarness source folder. Point `REPO` at a local Git checkout with committed Python source. Preview makes no model calls. Expect `"status": "preview"` and `"paid_requests": 0`.
+
+```sh
+REPO="/absolute/path/to/python-repo"
+.venv/bin/evo-repo --repo "$REPO" --task "Return an empty list for empty input." --cap 0.50
+```
+
+The CLI's `--live` flag incurs charges and needs [separate image and key setup](docs/manual.md#live). CLI and web history are separate. These replay and test commands are free.
+
+```sh
+.venv/bin/python -B -S -m scripts.replay_navigation
+.venv/bin/python -B -m unittest discover -s tests -q
+```
+
+The [store repair replay](docs/manual.md#monitor) shows how two earlier repairs influenced file selection on a third task. Nine additional recordings use scripted replies and simulated fees. [Read the evaluation guide](docs/manual.md#evaluation).
+
+</details>
 
 ## What the harness decides in Code mode
 
@@ -99,15 +193,14 @@ Look for `"status": "preview"` and `"paid_requests": 0`. Preview needs no key or
 
 [Read the decision rules and limits](docs/manual.md#learn) · [Open the controller](evostream/unified.py)
 
-## Replay the navigation component
+[Code walkthrough](docs/core-reading.md) · [Project memory](docs/manual.md#memory) · [CLI guide](docs/manual.md#run)
 
-From the unpacked source root, run this standard-library replay. It needs no API key, Docker or network access.
+<details>
+<summary>File selection examples, experimental results and source index</summary>
 
-```bash
-python3 -B -S -m scripts.replay_navigation
-```
+### File selection replay
 
-The replay starts with empty memory. It reads [22 recorded development outcomes](examples/navigation.json), rebuilds the weights from eight informative tasks and ranks two sets of candidate files. It never runs the recorded commands or changes your live history.
+The `scripts.replay_navigation` command above starts with empty memory. It reads [22 recorded development outcomes](examples/navigation.json), rebuilds the weights from eight informative tasks and ranks two sets of candidate files. It never runs the recorded commands or changes your live history.
 
 | Task | Static first choice | With memory | What the maintainer changed |
 | --- | --- | --- | --- |
@@ -116,7 +209,7 @@ The replay starts with empty memory. It reads [22 recorded development outcomes]
 
 The replay checks file selection. Proving a repair works requires tests.
 
-## What the experiments showed
+### What the experiments showed
 
 **No rule qualified for global use** in a [replay of 253 historical tasks from 33 repositories](docs/results.md#transfer). Combining earlier votes gained ten first-file hits on the original set and lost one on the follow-up. The replay measured file selection only and left live memory untouched.
 
@@ -132,7 +225,7 @@ The earlier navigation comparisons below used the frozen build `0.3.0.dev9+local
 
 All 30 tasks had appeared in earlier research. Each main arm ran once per task with learning disabled. The full comparison changed ranking, context and prompts together. It cannot isolate the effect of memory or establish reliable savings. [Review the controls, failures and five historical batches](docs/results.md).
 
-## Explore the source
+### Explore the source
 
 | Path | Purpose |
 | --- | --- |
@@ -144,4 +237,4 @@ All 30 tasks had appeared in earlier research. Each main arm ran once per task w
 | [scripts/](scripts/) and [examples/](examples/) | Seven offline demos, recorded examples and setup utilities |
 | [tests/](tests/) | Offline tests for execution, learning decisions and safeguards |
 
-Run the suite after installation with `python -B -m unittest discover -s tests -q`. The [code walkthrough](docs/core-reading.md) explains the earlier navigation experiment.
+</details>
