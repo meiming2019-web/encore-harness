@@ -39,23 +39,7 @@ Live runs can send your task, code excerpts, command output and prior experience
 <a id="architecture"></a>
 ## How Encore learns
 
-```mermaid
-flowchart LR
-    input["Repo · Task<br/>Budget"] --> agent["mini-swe-agent<br/>Edit and test"]
-    agent --> review["Patch for<br/>review"]
-    agent -->|Results| harness["Encore<br/>Check edits<br/>Trim context"]
-    harness -->|Feedback| agent
-    harness -.->|Propose| learn["Test on<br/>other tasks"]
-    learn -.->|If validated| harness
-    classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
-    classDef execution fill:#eaf3ff,stroke:#4380c9,color:#13487c
-    classDef control fill:#e5f7f1,stroke:#19856a,color:#075745
-    classDef learning fill:#f3efff,stroke:#8965c6,color:#51318e
-    class input,review step
-    class agent execution
-    class harness control
-    class learn learning
-```
+![Mini edits and tests a working copy. Encore checks results, adjusts context and evaluates proposed strategies on other tasks.](docs/overview.png)
 
 - **During a run**, Encore can turn the agent’s script into a temporary test. It confirms the bug on clean code, reruns the script after edits and includes the result in the next request.
 - **Between runs**, Encore learns which clues help it find the right file. In a [replay from Click](docs/core-reading.md), a reference to `test_types.py` moved `types.py` ahead of `core.py`.

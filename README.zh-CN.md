@@ -39,23 +39,7 @@ sh "Open Encore Harness.command"
 <a id="architecture"></a>
 ## Encore 怎么学习
 
-```mermaid
-flowchart LR
-    input["仓库和任务<br/>预算"] --> agent["mini-swe-agent<br/>改代码、跑测试"]
-    agent --> review["审查补丁"]
-    agent -->|执行结果| harness["Encore<br/>复查改动<br/>精简上下文"]
-    harness -->|反馈| agent
-    harness -.->|提出策略| learn["在其他任务<br/>上验证"]
-    learn -.->|通过才采用| harness
-    classDef step fill:#f6f8fa,stroke:#8899ae,color:#193652
-    classDef execution fill:#eaf3ff,stroke:#4380c9,color:#13487c
-    classDef control fill:#e5f7f1,stroke:#19856a,color:#075745
-    classDef learning fill:#f3efff,stroke:#8965c6,color:#51318e
-    class input,review step
-    class agent execution
-    class harness control
-    class learn learning
-```
+![Mini 在副本中修改和测试代码。Encore 复查改动、调整上下文，并在其他任务上验证候选策略。](docs/overview.zh-CN.png)
 
 - **当前任务里**，如果 Agent 写的脚本能在原始代码上复现错误，Encore 就可以在改动后重跑脚本，把检查结果带进下一次模型请求。
 - **下次查找文件时**，Encore 会参考过去验证过的线索。例如，[Click 的任务](docs/core-reading.zh-CN.md)提到了 `test_types.py`，Encore 因此把 `types.py` 排到了 `core.py` 前面。
