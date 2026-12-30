@@ -313,7 +313,31 @@ Inspection reads the current history without a model request. This CLI command u
 3. **After submission**, the navigation check must reproduce the original failure, pass twice after the change and preserve regression controls. Naming a failing test module with passing controls or a source file with one matching test module can help identify a check. If the baseline passes or the checks are inconclusive, the task earns no navigation vote.
 4. **For the next task**, a verified edit can contribute positive or negative votes for cues that distinguished useful locations. A single vote cannot reorder candidates. The same normalized task cannot vote twice in a scope or use its own vote. Model weights stay fixed.
 
-See `navigation_feedback` after a live run. A verified edit that cannot distinguish candidates is `uninformative`. Navigation feedback adds local checks without extra model requests.
+See `navigation_feedback` after a live run. A verified edit that cannot distinguish candidates is `uninformative`. Recording votes only runs local checks. A separate ranking comparison can make paid model requests within the same spending limit.
+
+### When local ranking evidence is used
+
+A task might name `tests/test_queries.py`. Verified fixes in matching modules can propose an earlier look at `queries.py`. The locator chooses a fresh excerpt from the current checkout.
+
+- **Check the primary.** The default worker must submit a patch. Original repository tests must reproduce the same failure with passing controls, then pass twice on clean copies of the patch. Worker-authored assertions cannot approve this intervention.
+- **Compare only when funded.** If the first excerpt would change, the controller can spend remaining job budget on one optional worker with the proposed ranking. The input tree, tests, execution policy and worker limits stay fixed. Only the primary patch is delivered. Missing delivery evidence earns no credit.
+- **Decide from prior pairs.** Evidence is local to the project, policy, mode, limits and type of change. Repeating a request or the same original failing cases cannot provide independent support. Only joint passes earn savings. A failed check on the candidate after a verified default repair suspends that profile. If the candidate received the suggestion but did not submit an eligible patch, reuse pauses without counting a test failure.
+- **Estimate payback.** Drop the best pair separately under billed, common and uncached pricing. Use the lowest remaining mean savings. It must be positive and projected reuses needed to recover comparison costs must fit the observed number of verified matching tasks. This is a demand estimate. Inconclusive or cache-sensitive results require more observed search spending before another paid trial.
+- **Check the checkout.** A verified vote can store hashes of the Python file path and qualified declarations shared by the original and repaired file. Later repairs retain earlier edit markers for declarations still present. If the proposed first file has lost all known declarations, or a previously edited declaration appears to have moved, the harness checks whether the new location is clear. It parses syntax without importing repository code.
+- **Reuse on another task.** Recheck the original failure first. A qualified ranking takes priority over an unproven proposal. Missing delivery, an unfinished run or an unverified deployment pauses that profile. Other active interventions can still preclude its use.
+
+Suppose `queries.py` now just re-exports names from `queries_impl.py`. Look for these outcomes in the summary.
+
+| Outcome | First request |
+| --- | --- |
+| `forwarded` | An already qualified suggestion follows one explicit relative import. The import must include a previously edited declaration. The destination must be a current source candidate, define all recognized imports and pass the layout checks. |
+| `layout_changed` | The old file looks stale and the move cannot be confirmed or used. The default ranking may start with the failing test. Switching back to an older checkout can restore the suggestion. |
+
+This is evidence about a file. A forwarded suggestion inherits the original ranking's cost estimate. It has no independent savings estimate for the new path. Missing historical markers, renames and behavior changes under unchanged names can escape detection. A matching name elsewhere may also be unrelated. A failed deployment affects future choices and never swaps out the current patch.
+
+Expand the workbench run summary or read `insights.navigation_utility` for prior comparisons, estimated payback and the next decision. Money fields use 100 million units per CNY. Preview does not run tests. Existing votes alone do not authorize deployment. The bundled store series and pinned XML exercise retain their original teaching protocols.
+
+The decision covers repository-local navigation with independently checkable failures. Global rules, skills, tools and context policies have separate evidence requirements.
 
 <a id="learn"></a>
 ## 6. How follow-up decisions work
@@ -323,6 +347,7 @@ The [controller](../encore_harness/unified.py) uses one main execution and its t
 | Decision | What the harness uses |
 | --- | --- |
 | Offer prior experience | A matching task or command result can trigger a [usage decision](../encore_harness/routing.py). Only approved actions can supply a memory, procedure, read-only tool result or a combination to the main agent. The harness skips a suggestion if its estimated cost is at least as high as the potential benefit of avoiding another request. |
+| Test a file suggestion | After a verified repair, [compare the rankings](#navigation) with the same tests if enough budget remains. Only the original patch is delivered. |
 | Review an unfinished change | The [shipped recovery rule](../encore_harness/recover_cli.py) can request a review of an existing draft or stop. The review cannot create new edits. |
 | Create a reusable procedure | The [author](../encore_harness/craft.py) needs evidence from at least two distinct tasks and enough observed waste to justify the estimated cost. It can still defer. The new experience starts as a candidate. |
 | Propose a policy change | The [policy proposer](../encore_harness/policy.py) compares estimated waste from repeated calls and lost cache hits with the forecast cost of a proposal. Changes are limited to allowed settings and workflow steps. |

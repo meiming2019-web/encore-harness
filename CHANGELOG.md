@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased
+
+- Respect the selected local Docker context when several engines are installed. Remote Docker endpoints are rejected.
+- Check whether a project's preferred starting file has earned its comparison cost. A paid comparison uses the current cap and cannot replace the user's patch.
+- Recheck file moves before reusing a suggestion. Pause reuse after a regression or a delivered comparison without an eligible patch.
+- Show earlier paired outcomes, fee differences and the next decision in the workbench. Use `--inspect` to read project history without calling a model.
+- Add an isolated [procedure transfer study](docs/results.md#procedure). The portable procedure remains experimental and is disabled in the workbench.
+
 ## 0.4.0 · Single-task workbench
 
 - Use `Open Encore Harness.command` for the workbench and `encore-harness` for the CLI. The Python package is `encore_harness` and the executor is `encore_harness.engine`.

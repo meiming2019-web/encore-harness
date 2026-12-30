@@ -136,6 +136,7 @@ class Navigator:
         self.task = task
         self.general = general
         self.global_rule = None
+        self.redirected_from = None
         key = fingerprint(task)
         self.eligible_votes = len(memory) - int(key in memory)
         self.rules = weights(memory, omit=key)
@@ -174,6 +175,8 @@ class Navigator:
             return ""
         for item in self.queue:
             p, n = item["path"], item["line"]
+            if p == self.redirected_from and item["reason"] != "traceback":
+                continue
             if any(p == old and abs(n - i) <= 6 for old, i in self.shown):
                 continue
             self.shown.append((p, n))

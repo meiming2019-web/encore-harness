@@ -28,6 +28,8 @@ from . import (
     loops,
     navigation,
     navigation_feedback,
+    navigation_layout,
+    navigation_utility,
     recover_cli,
     repository,
     run_insights,
@@ -113,7 +115,9 @@ def schedule(state, plan, trace, files, remaining):
     return "observe", dict(reason="no_test_target" if not targets else "no_cues", **quote)
 
 
-def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None):
+def run_job(
+    state, meta, files, meter, scope, out, *, verify=None, sharing=None, ranking_demo=False
+):
     """Fix the primary output once, then schedule at most one follow-up family."""
     prior = copy.deepcopy(control.checked(state))
     library = choice.validate(prior.setdefault("library", craft.empty()))
@@ -131,6 +135,17 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
     navigator = navigation.Navigator(
         files, meta["task"], memory, general=bool(meta.get("workspace"))
     )
+    selection = None
+    if memory and verify is None and not ranking_demo:
+        selection = navigation_utility.select(
+            prior,
+            navigator,
+            bucket,
+            WORKER_LIMITS,
+            targets=control.targets_for_task(meta["task"], files),
+            blocked=bool(actions or plan.fallback),
+            pending=bool(plan.test),
+        )
     transfer = None
     if sharing and not duplicate:
         book, project = sharing
@@ -171,6 +186,8 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
             for h in main["experience"]["hits"]
         ],
     )
+    if selection:
+        event["navigation_utility"] = selection.report
     if meta.get("workspace"):
         report = event["trace_review"] = workspace.review(main)
         activity.emit(
@@ -215,6 +232,12 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
             phase="verify",
         )
         event.update(branch="workspace", decision="manual_review")
+        if selection and selection.active:
+            selection.record(prior, event)
+            if not complete(main):
+                event.update(branch="recovery", learning_committed=True)
+                prior["chain"] = digest(event)
+                return prior, event, main
         if not complete(main):
             return state, event, main
         prior["seen"].append(key)
@@ -225,7 +248,7 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
 
     shadow_started = False
 
-    def shadow(policy, offers):
+    def shadow(policy, offers, *, test_ranking=False):
         nonlocal shadow_started
         if shadow_started or balance(meter)[1] or meter.payment_blocked.is_set():
             raise RuntimeError("Comparison unavailable")
@@ -238,10 +261,12 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
             impact="compare",
             worker="shadow",
         )
-        # Both sides see the same original tree, ranking weights and limits.
+        # Keep navigation fixed for every other comparison family.
         peer = navigation.Navigator(
             files, meta["task"], memory, general=bool(meta.get("workspace"))
         )
+        if selection and not selection.active and not test_ranking:
+            navigation_utility.withhold(peer)
         global_memory.apply(peer, transfer)
         other = work(
             "shadow",
@@ -251,9 +276,14 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
             **common,
         )
         event["shadow"] = dict(status=other["status"], trace=digest(other))
+        if other["status"] == "PaymentRequired" or balance(meter)[1]:
+            raise RuntimeError("Unsettled comparison")
+        if test_ranking:
+            # The ranking controller checks scope and accounts for unfinished peers.
+            return other
         if meta.get("workspace") and not workspace.independent_scope(other):
             raise ValueError("Comparison changed files outside the verified scope.")
-        if other["status"] in ("Budget", "PaymentRequired", loops.EXIT) or balance(meter)[1]:
+        if other["status"] in ("Budget", loops.EXIT):
             raise RuntimeError("Incomplete comparison")
         return other
 
@@ -274,6 +304,14 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
         event.update(branch="recovery", decision=recovery["action"], recovery=recovery)
         if balance(meter)[1] or meter.payment_blocked.is_set():
             return state, dict(event, decision="interrupted"), main
+        if selection and selection.active:
+            # A failed deployment cannot disappear from the evidence just
+            # because there is no patch. No positive vote or seen key is added.
+            selection.record(prior, event)
+            if main["status"] != loops.EXIT:
+                event.update(learning_committed=True)
+                prior["chain"] = digest(event)
+                return prior, event, main
         if main["status"] == loops.EXIT:
             # Allow the next comparable run to continue past the intervention.
             # No experience, policy or navigation credit for this incomplete task.
@@ -283,15 +321,29 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
             return prior, event, main
         return state, event, main
 
-    if remaining:
+    if selection and selection.active:
+        # Deploy the qualified ranking alone. A pending child can still
+        # be tested on tasks without a proven ranking intervention.
+        branch, reason = "observe", dict(reason="qualified_ranking")
+    elif remaining:
         branch, reason = schedule(prior, plan, main, files, remaining)
     else:
         branch, reason = "observe", dict(reason="no_headroom")
+    if selection and (selection.active or (branch != "experience" and paid > 0)):
+        selection.inspect(main, navigator)
+        if branch != "experience" and selection.should_compare(main, paid, remaining):
+            branch, reason = "navigation", dict(reason="check_ranking")
     event.update(branch=branch, schedule=reason, decision="observe")
     activity.checking(reason["reason"])
     updated = prior
+    pair = None
     try:
-        if branch == "experience":
+        if branch == "navigation":
+            peer = shadow(plan.main, actions, test_ranking=True)
+            pair = selection.compare(main, peer, paid, balance(meter)[0] - paid)
+            if not pair:
+                event["decision"] = "abstain"
+        elif branch == "experience":
 
             def compare_asset(label, offers):
                 if label == "main":
@@ -328,6 +380,15 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
 
     if balance(meter)[1] or meter.payment_blocked.is_set():
         return state, dict(event, decision="interrupted", learning_committed=False), main
+    if selection:
+        attempted = branch == "navigation"
+        selection.record(
+            updated,
+            event,
+            attempted=attempted,
+            extra=balance(meter)[0] - paid if attempted else 0,
+            pair=pair,
+        )
     if key not in updated["seen"]:
         loops.learn(updated, key, main)
         updated["seen"].append(key)
@@ -339,7 +400,16 @@ def run_job(state, meta, files, meter, scope, out, *, verify=None, sharing=None)
         "Only a verified edit can teach the harness where to look next time.",
         phase="verify",
     )
-    navigation_feedback.feedback(updated, event, main, navigator, bucket, None)
+    navigation_feedback.feedback(
+        updated,
+        event,
+        main,
+        navigator,
+        bucket,
+        None,
+        checked_signal=selection.signal if selection else None,
+    )
+    navigation_layout.remember(updated, event, files, main, bucket)
     global_memory.finish(transfer, event, main, navigator)
     event["learning_committed"] = True
     updated["chain"] = digest(event)
@@ -427,6 +497,7 @@ def main(
                             len(v) for v in state.get("navigation", {}).values()
                         ),
                         policy_trials=len(state.get("trials", [])),
+                        navigation_trials=navigation_utility.summaries(state),
                         episodes=len(library["episodes"]),
                         experience=adaptive.describe(library),
                         chain=state["chain"],
@@ -455,6 +526,22 @@ def main(
             raise RepositoryChanged("The repository changed before the run started.")
         if not opts.live:
             plan = applicability.plan(state, opts.task, files=files)
+            bucket = "repository/" + identity(plan.main)
+            memory = state.get("navigation", {}).get(bucket)
+            if memory and verify is None:
+                preview = navigation_utility.select(
+                    state,
+                    navigation.Navigator(
+                        files, opts.task, memory, general=expected_commit is not None
+                    ),
+                    bucket,
+                    WORKER_LIMITS,
+                    targets=control.targets_for_task(opts.task, files),
+                    blocked=bool(approved(library) or plan.fallback),
+                    pending=bool(plan.test),
+                    preview=True,
+                )
+                summary["navigation_preview"] = preview.report
             print(
                 json.dumps(
                     dict(
@@ -495,6 +582,10 @@ def main(
             # Mini prints a startup banner on its first import. Reserve stdout for JSON.
             with redirect_stdout(sys.stderr):
                 checks = {"verify": verify} if verify is not None else {}
+                if bundled and expected_commit is None:
+                    # The isolated three-part teaching exercise demonstrates
+                    # localization votes only. Never buy a trial for this demo.
+                    checks["ranking_demo"] = True
                 if sharing is not None:
                     checks["sharing"] = sharing
                 updated, event, trace = run_job(

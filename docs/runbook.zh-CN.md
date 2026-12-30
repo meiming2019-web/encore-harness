@@ -43,6 +43,8 @@ sh "Open Encore Harness.command" --replay
 
 安装 [Git](https://git-scm.com/downloads) 和 [Docker](https://docs.docker.com/get-started/get-docker/)，启动本地 Docker，使用 Linux 容器。源码启动器只要带密钥就会检查 Docker，包括你打算在网页里选择只读分析的情况。
 
+启动器优先使用显式设置的本地 `DOCKER_HOST`，否则读取当前 Docker 上下文。安装了多个引擎时，可用 `docker context ls` 查看当前选择。只支持本地 Unix 套接字。
+
 ```sh
 git --version
 docker info
@@ -114,7 +116,7 @@ sh "Open Encore Harness.command"
 | **只读分析** | 在上面的 Mistune 项目里，`create_markdown` 的 `hard_wrap` 默认值是什么？它被传到哪里？ | **获取只读分析结果**。只回答，不改代码或跑测试 |
 | **编程** | 在 Mistune 中为 `hard_wrap` 的默认行为补一条回归测试。验证普通换行不会被转成硬换行，保留现有实现，并运行相关测试。 | **开始编程任务**。在隔离副本中修改并尝试验证 |
 
-**提交前** 确认有权将需求、源码片段、命令输出和可能相关的历史经验发送给 DeepSeek。自己的仓库默认隐藏输出。要在网页查看或下载补丁，先勾选 **显示代码和命令输出**。该开关只控制本地展示。核对费用上限，最后勾选授权并点击上表中对应的按钮。
+**提交前** 确认有权将需求、源码片段、命令输出和可能相关的历史经验发送给 DeepSeek。自己的仓库默认隐藏输出。要在网页查看或下载补丁，先勾选 **显示代码和命令输出**。该开关只控制本地展示。编程模式下，修复后如有预算余额，系统可能用它做[可选对照](manual.zh-CN.md#navigation)，只交付主任务的补丁。核对费用上限，最后勾选授权并点击上表中对应的按钮。
 
 <a id="review"></a>
 ## 7. 看懂结果，验收补丁

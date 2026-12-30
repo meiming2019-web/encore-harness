@@ -1,6 +1,53 @@
 # Evaluation results
 
-[Overview](../README.md) · [How navigation learns](core-reading.md) · [Simplified Chinese](results.zh-CN.md)
+[Overview](../README.md) · [How navigation learns](core-reading.md) · [Simplified Chinese](results.zh-CN.md) · [Learning study](#procedure) · [SWE-bench Pro V2](#pro-v2) · [Earlier navigation](#transfer)
+
+<a id="procedure"></a>
+## Same worker, different search procedure
+
+**The procedure reduced estimated fees in both rounds when a failing test was named. Fees rose on historical maintenance tasks.** This local Python study has its own tasks, baseline and grading rules, separate from SWE-bench Pro V2. The candidate remains disabled in the workbench.
+
+### How the procedure was learned
+
+Of 34 development runs from boltons, cachetools, sqlparse, addict and TinyDB, 22 had verified repairs. The [proposer](../encore_harness/transfer.py) saw anonymous project groups, operation sequences, verification outcomes, request counts and fees. It selected and ordered predefined operations. Each selected operation appeared in verified repairs from at least two development repositories.
+
+The model selected five steps. Suggest reproducing the issue, read the relevant test, search for definitions, inspect a source excerpt and suggest verifying the fix. Local code handles the three inspection steps. The first request can include evidence from the target checkout only. Model weights stayed fixed. We froze the procedure and project votes before evaluation.
+
+For example, a second render of the same Markdown in Mistune returned an unexpected result. The harness followed a call from `test_markdown_func` to `mistune.markdown` and supplied the cache branch. The baseline made nine and eight requests in the two runs. The procedure needed six each time. All four patches were identical and passed.
+
+### 20 faults with a named failing test
+
+We introduced seven single-site faults in each of more-itertools, xmltodict, schema, Mistune and Click. Three warmups per repository produced 15 repairs that passed twice, including 10 informative [local ranking votes](../encore_harness/navigation.py). We held out the other four faults per repository. Every arm ran twice with DeepSeek Flash and a 26-request limit. The second round reversed arm order. A pass required explicit submission, edits confined to existing production code and a full test status map matching the clean version.
+
+| Arm | Round 1 | Round 2 | Passes | Worker requests | Estimated execution fee | With setup vs. baseline |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| No history | 17/20 | 20/20 | 37/40 | 351 | ¥0.39859 | Baseline |
+| Project ranking | 19/20 | 18/20 | 37/40 | 341 | ¥0.39282 | 34.28% higher |
+| Portable procedure | 20/20 | 20/20 | 40/40 | 314 | ¥0.31959 | **19.52% lower** |
+| Both | 19/20 | 19/20 | 38/40 | 320 | ¥0.31556 | 15.19% higher |
+
+We applied the frozen votes directly to isolate the ranking proposal. The workbench has an additional [adoption check](manual.md#navigation). With existing history, ranking alone reduced execution fees by just 1.45%. Adding it to the procedure saved another 1.26% in execution fees but lost two passes.
+
+The procedure alone cut execution fees by 30.83% in round one and 7.21% in round two. Among 37 pairs where both versions passed, it cost 17.09% less. Dropping any one repository left savings of 12.78% to 24.06% after proposal cost. A paired bootstrap over tasks with 10,000 resamples gave a descriptive 95% interval of 5.88% to 32.17% for net savings. Tasks from one repository can be correlated. Only seven tasks cost less in both rounds with both versions passing. Pricing every input as uncached gave 15.93% lower fees overall after setup, but 14.94% higher execution fees in round two alone.
+
+### 12 historical GitHub fixes
+
+We supplied the parent revision, commit title and an existing test filename from funcy, tomli, parse and dateutil. Grading checked the original file and a separate version with the maintainer's later regression tests hidden from the worker. These checks cover only the named file. No project warmup was available.
+
+| Arm | Round 1 | Round 2 | Passes | Worker requests | Estimated fee with setup |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| No history | 9/12 | 8/12 | 17/24 | 364 | ¥0.44313 |
+| Portable procedure | 10/12 | 7/12 | 17/24 | 379 | ¥0.47295 |
+
+The procedure gained three passes and lost three while costing 6.73% more. On seven tasks that received new evidence, passes moved from 11/14 to 10/14. On five tasks without a match, both arms received identical first requests and passes still moved from 6/10 to 7/10. We cannot attribute those differences to learning. Adoption required retaining every baseline pass while reducing fees. The candidate missed both conditions here.
+
+### Accounting and verification
+
+The two panels contain 32 evaluation tasks and 208 attempts, plus 15 warmups. Regrading gave identical verdicts for all 208 attempts. Interrupted runs reused the responses already received. Excluding entire tasks touched by an interruption in any arm left 15 faults with 28/30 vs. 30/30 passes and 16.54% lower fees after setup. On the six remaining historical fixes, both arms passed 11/12 and fees rose 17.21%.
+
+Estimates use observed input, cache hits and output tokens, including failed attempts. Each deployment scenario charges ¥0.001196 once if it uses the procedure and ¥0.14238508 for the 15 warmups if it uses project ranking. Net savings on the fault panel for the procedure alone equal `1 − (0.31958880 + 0.001196) / 0.39859092`. Prior development runs, compute and labor are excluded. Calculations use unrounded estimates. Actual provider charges may differ.
+
+[Offline tests](../tests/test_transfer.py) cover source isolation, invalid operations, ambiguous matches and one-time delivery. Private traces, billing records and evaluation snapshots are excluded. The unit tests cannot reproduce the aggregate scores.
 
 <a id="pro-v2"></a>
 ## SWE-bench Pro V2

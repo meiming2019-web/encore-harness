@@ -547,6 +547,8 @@ class Monitor:
                     )
                 elif job.snapshot:
                     unified.main(args, expected_commit=job.snapshot["commit"])
+                elif case:
+                    unified.main(args, bundled=True)
                 else:
                     unified.main(args)
             except SystemExit as exc:

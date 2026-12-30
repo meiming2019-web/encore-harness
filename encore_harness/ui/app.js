@@ -1216,6 +1216,42 @@ function seriesSummary(result){
   return '<h2>'+esc(result.verification)+'</h2><p>'+esc(detail+(stable?"Execution settings stayed at "+proofs[0].version+". ":""))+
     "The default order is calculated on the same code. A second agent was not run to measure savings.</p>";
 }
+// The selection used past comparisons. Only the trial and next choice are new.
+function navigationUtility(u) {
+  const decisions={withhold:"Memory withheld", use:"Memory selected", suspend:"Memory suspended"};
+  if(!u || !Object.hasOwn(decisions,u.decision))return "";
+  const scope={file:"First file", line:"Line in the same file", none:"First excerpt"};
+  const reasons={
+    layout_changed:"The previous implementation moved or was replaced",
+    forwarded:"Followed a local import to the moved implementation",
+    collecting:"More paired checks needed", regression:"A previous fix failed only with memory",
+    cost:"No reliable cost advantage", cache:"Savings depend on cache hits",
+    verified_savings:"Lower cost in verified comparisons", unverified:"Unverified experience",
+    no_check:"No independent check", duplicate:"Task already seen",
+    unchanged:"Same starting excerpt", unavailable:"Evidence unavailable", other_trial:"Another intervention takes priority"
+  };
+  const trials={paired:"Paired check completed", inconclusive:"Paired check inconclusive",
+    skipped:"Paired check skipped", none:"No paired check"};
+  const line=parts=>parts.filter(Boolean).map(esc).join(" · ");
+  const reason=u.reason==="cost" && u.break_even ? "Waiting for more matching tasks to recover learning costs" : reasons[u.reason];
+  const summary=line([scope[u.change],decisions[u.decision],reason]);
+  const prior=[], fees=[];
+  if([u.pairs,u.both_passed,u.regressions].every(n=>Number.isSafeInteger(n) && n>=0)){
+    prior.push("Prior comparisons "+u.pairs,"Both passed "+u.both_passed,"Failed only with memory "+u.regressions);
+  }
+  const money=units=>"¥"+(Math.abs(units)/1e8).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:8});
+  if(u.both_passed>0 && Number.isSafeInteger(u.saving_units)){
+    const cost=u.saving_units<0?"Memory cost more by ":"Memory cost less by ";
+    fees.push("Earlier tasks where both passed",
+      u.saving_units===0 ? "No difference in cost" : cost+money(u.saving_units));
+  }
+  if(Number.isSafeInteger(u.learning_units) && u.learning_units>=0)fees.push("Prior learning cost "+money(u.learning_units));
+  if(Number.isSafeInteger(u.break_even) && u.break_even>0)fees.push("Estimated reuses to recover learning costs "+u.break_even);
+  const update=[trials[u.trial]];
+  if(Object.hasOwn(decisions,u.next_decision))update.push("Next matching task",decisions[u.next_decision]);
+  return '<div class="receipt-line"><details class="tool" id="navigation-utility"><summary>'+summary+'</summary>'+
+    [prior,fees,update].map(line).filter(Boolean).map(text=>'<p>'+text+'</p>').join("")+'</details></div>';
+}
 // Use only the completed job being displayed. Replays and archived comparisons
 // have their own views and cannot supply missing measurements for a live run.
 function drawRecap() {
@@ -1297,7 +1333,8 @@ function drawRecap() {
   area.innerHTML=head+'<div class="review-head">'+memoryLink+
     '<button type="button" id="recap-more" class="text-btn">Inspect learning'+ico("right")+'</button></div></div>'+
     '<div class="recap-grid">'+cell("Cross-task memory",heading,reason)+
-    cell("Context decisions",size,projection)+checkCard+cell("Learning outcome",learned,note(explanation))+'</div>'+detailBar;
+    cell("Context decisions",size,projection)+checkCard+cell("Learning outcome",learned,note(explanation))+'</div>'+
+    navigationUtility(info.navigation_utility)+detailBar;
   area.hidden=false;
 }
 function showLive() {

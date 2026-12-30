@@ -24,6 +24,8 @@ from . import (
     global_memory,
     memory_replay,
     navigation,
+    navigation_layout,
+    navigation_utility,
     run_insights,
     series,
     unified,
@@ -171,6 +173,7 @@ def _summary(path, event, started, memory, before, after):
     committed = event.get("learning_committed") is True
     used = learning.get("used")
     return dict(
+        **run_insights.public_utility(event.get("navigation_utility")),
         id=path.name[:12],
         task=event["task"][:12],
         case=CASES.get(event["task"]),
@@ -187,7 +190,8 @@ def _summary(path, event, started, memory, before, after):
             },
         ),
         branch=_enum(
-            event["branch"], {"observe", "policy", "experience", "recovery", "workspace", "stop"}
+            event["branch"],
+            {"observe", "policy", "experience", "recovery", "workspace", "stop", "navigation"},
         ),
         schedule=_enum(
             event.get("schedule", {}).get("reason"),
@@ -199,6 +203,8 @@ def _summary(path, event, started, memory, before, after):
                 "funded_history",
                 "review_existing_policy",
                 "check_policy",
+                "check_ranking",
+                "qualified_ranking",
             },
         ),
         decision=_enum(event["decision"], DECISIONS),
@@ -279,10 +285,29 @@ def _validate(before, after, event, library_key):
     if versions != [identity(t["child"]) for t in after.get("trials", [])]:
         raise ValueError("Unexpected policy changes")
 
+    utility = before.get("navigation_utility", {})
+    if receipt := event.get("navigation_observation"):
+        scope = receipt["key"]
+        history = utility.get(scope, {})
+        if key in history:
+            raise ValueError("Duplicate ranking comparison")
+        entries = {**history, key: receipt["entry"]}
+        if not navigation_utility.valid_history(entries, set(after["seen"])):
+            raise ValueError("Invalid ranking evidence")
+        utility = {**utility, scope: entries}
+    if utility != after.get("navigation_utility", {}):
+        raise ValueError("Unexpected ranking comparison")
     old = before.get("navigation", {})
     new = after.get("navigation", {})
     nav = event.get("navigation")
     bucket = "repository/" + event["version"]
+    layout = before.get("navigation_layout", {})
+    if edits := event.get("layout_update"):
+        if not nav or nav["outcome"] != "recorded" or not navigation_layout.valid_update(edits):
+            raise ValueError("Unverified layout change")
+        layout = {**layout, bucket: {**layout.get(bucket, {}), **edits}}
+    if layout != after.get("navigation_layout", {}):
+        raise ValueError("Unexpected layout change")
     if nav and (nav["bucket"] != bucket or nav["memory"] != digest(new.get(bucket, {}))):
         raise ValueError("Invalid navigation snapshot")
     if nav and nav["outcome"] == "recorded":
@@ -365,7 +390,12 @@ def _stream(scan, path):
             raise ValueError("Snapshot does not match the active stream")
     scan.observations.extend(observations)
     return dict(
-        id=path.name[:12], source=source, repo=repo, preloaded=len(votes), counts=counts, runs=runs
+        id=path.name[:12],
+        source=source,
+        repo=repo,
+        preloaded=len(votes),
+        counts=counts,
+        runs=runs,
     )
 
 

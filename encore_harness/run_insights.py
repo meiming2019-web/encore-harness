@@ -144,6 +144,51 @@ def _memory(row):
     return dict(**counts, **positions, first_changed=changed, same_file=row["same_file"])
 
 
+def public_utility(row):
+    """Publish only the decision and aggregate counters. Old reports stay unchanged."""
+    counts = _numbers(row, ("pairs", "both_passed", "regressions", "learning_units"))
+    if not counts or counts["both_passed"] + counts["regressions"] > counts["pairs"]:
+        return {}
+    decisions = ("withhold", "use", "suspend")
+    reasons = (
+        "collecting",
+        "regression",
+        "cost",
+        "cache",
+        "verified_savings",
+        "unverified",
+        "no_check",
+        "duplicate",
+        "unchanged",
+        "unavailable",
+        "other_trial",
+        "layout_changed",
+        "forwarded",
+    )
+    enums = dict(
+        decision=decisions,
+        reason=reasons,
+        change=("file", "line", "none"),
+        trial=("none", "paired", "skipped", "inconclusive"),
+        next_decision=(*decisions, None),
+    )
+    horizon = row.get("break_even")
+    if (
+        any(row.get(k) not in allowed for k, allowed in enums.items())
+        or type(row.get("saving_units")) is not int
+        or (horizon is not None and (type(horizon) is not int or horizon <= 0))
+    ):
+        return {}
+    return dict(
+        navigation_utility=dict(
+            **counts,
+            **{k: row.get(k) for k in enums},
+            saving_units=row["saving_units"],
+            break_even=horizon,
+        )
+    )
+
+
 def _context(row):
     counts = _numbers(row, CONTEXT)
     if not counts or not all(counts[k] for k in ("calls", "raw_bytes", "sent_bytes")):
@@ -206,6 +251,7 @@ def report(before, after, event, trace, usage):
         else 0
     )
     return dict(
+        **public_utility(event.get("navigation_utility")),
         before=_counts(before),
         after=_counts(after if committed else before),
         usage=usage.totals(),
@@ -242,6 +288,7 @@ def public(row):
         usage = None
     return dict(
         **counts,
+        **public_utility(row.get("navigation_utility")),
         before=before,
         after=after,
         usage=usage,

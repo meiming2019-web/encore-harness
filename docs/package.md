@@ -16,6 +16,10 @@ The preview reads a filtered snapshot of Git `HEAD`. It requires no key or conta
 
 The source distribution includes the Docker build scripts, bilingual user guide, tests and seven offline replays. The source launcher supports Linux ARM64 or AMD64 sandboxes. Read the guide before enabling `--live`. Live execution sends the request, code excerpts, command output and potentially excerpts from earlier tasks to DeepSeek and incurs charges. The default limit is CNY 0.50 per invocation. Protect local logs and review every patch. The historical navigation measurements do not establish the performance of this controller.
 
+## Project memory
+
+Verified fixes can suggest a different first file for a later task. When the spending cap allows, a separate worker can test the suggestion after the main repair passes. You receive the original patch. The workbench reports past comparisons and the estimated cost of learning. Unverified suggestions, regressions or unclear changes to the project layout can prevent reuse. The separate cross-repository procedure experiment is disabled in the workbench.
+
 ## Review results offline
 
 Run `python -m encore_harness.evaluation` to print the bundled historical comparisons. They cover 52 Python changes from 14 repositories. Neither generated procedure reduced fees per accepted patch. To evaluate a separate local file of independently graded attempts, run `python -m encore_harness.evaluation --csv paired.csv --setup-cny 0.00206`. Replace the example fee with the actual candidate generation cost in CNY. The command does not call a model or change the active policy.

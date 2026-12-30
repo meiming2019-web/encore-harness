@@ -13,18 +13,40 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def local_docker_host():
+    """Prefer an explicit local endpoint, then Docker's selected context."""
+    host = os.environ.get("DOCKER_HOST")
+    if not host:
+        # A stopped desktop engine may leave a socket alongside the active one.
+        # Context inspection reads local Docker metadata and needs no provider keys.
+        keys = ("HOME", "PATH", "DOCKER_CONFIG", "DOCKER_CONTEXT")
+        context = subprocess.run(
+            ["docker", "context", "inspect", "--format", "{{.Endpoints.docker.Host}}"],
+            env={k: os.environ[k] for k in keys if k in os.environ},
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if context.returncode == 0:
+            host = context.stdout.strip()
+        elif not os.environ.get("DOCKER_CONTEXT"):
+            # Older clients may not support context inspection.
+            for socket in (
+                Path("/var/run/docker.sock"),
+                Path.home() / ".docker/run/docker.sock",
+                Path.home() / ".colima/default/docker.sock",
+            ):
+                if socket.is_socket():
+                    return "unix://" + str(socket)
+    if not host or not host.startswith("unix:///"):
+        sys.exit(
+            "Select a local Docker context or set DOCKER_HOST to a unix:/// socket. Try --replay."
+        )
+    return host
+
+
 def sandbox():
-    if not os.environ.get("DOCKER_HOST"):
-        for socket in (
-            Path("/var/run/docker.sock"),
-            Path.home() / ".docker/run/docker.sock",
-            Path.home() / ".colima/default/docker.sock",
-        ):
-            if socket.is_socket():
-                os.environ["DOCKER_HOST"] = "unix://" + str(socket)
-                break
-    if not os.environ.get("DOCKER_HOST", "").startswith("unix:///"):
-        sys.exit("Start local Docker or specify a local unix:/// Docker socket. Try --replay.")
+    os.environ["DOCKER_HOST"] = local_docker_host()
     env = {key: os.environ[key] for key in ("HOME", "PATH", "DOCKER_HOST")}
 
     def docker(*command, check=True, timeout=30):

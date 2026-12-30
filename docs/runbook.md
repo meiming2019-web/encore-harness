@@ -43,6 +43,8 @@ The browser opens **New repository task**. If it does not open automatically, co
 
 Install [Git](https://git-scm.com/downloads) and [Docker](https://docs.docker.com/get-started/get-docker/). Start your local Docker engine with Linux containers. The source launcher checks Docker whenever you supply a key, even if you plan to select **Analyze** later.
 
+The launcher uses an explicit local `DOCKER_HOST` or the selected Docker context. If you have multiple engines, use `docker context ls` to check which one is active. Only local Unix sockets are supported.
+
 ```sh
 git --version
 docker info
@@ -114,7 +116,7 @@ Check the repository name, branch and commit. A local project needs at least one
 | **Analyze** | What is the default value of `hard_wrap` in `create_markdown`, and where is it passed? | **Get read-only answer**. No edits or tests |
 | **Code** | Add a regression test for the default `hard_wrap` behavior. Check that a normal newline does not produce a hard line break. Keep the implementation unchanged and run the relevant tests. | **Run Agent + Harness**. Edits and checks run in a disposable copy |
 
-**Before submitting**, confirm you may send the request, source excerpts, command output and potentially earlier experience to DeepSeek. For your own project, output is hidden by default. Enable **Show code and command output** before the run to preview and download eligible patches. This switch controls local display only. Review the spending limit, then authorize and submit once.
+**Before submitting**, confirm you may send the request, source excerpts, command output and potentially earlier experience to DeepSeek. For your own project, output is hidden by default. Enable **Show code and command output** before the run to preview and download eligible patches. This switch controls local display only. In Code mode, [optional comparisons](manual.md#navigation) can use the remaining budget after a repair. Only the main patch is delivered. Review the spending limit, then authorize and submit once.
 
 <a id="review"></a>
 ## 7. Inspect the run and verify the patch

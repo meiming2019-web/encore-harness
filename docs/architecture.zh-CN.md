@@ -41,7 +41,10 @@ flowchart TB
 | Harness 任务内反馈 | 尽量保留可复用的上下文前缀。遇到匹配信号时，可提供已获准的记忆、操作步骤或只读工具结果。Agent 写的失败断言在原始副本中复现后，可用来复查修改。 | [上下文](../encore_harness/context.py) · [经验选择](../encore_harness/routing.py) · [临时检查](../encore_harness/task_checks.py) |
 | 结果复核 | 固定主任务补丁，按条件检查改动。未完成的草稿可以只读复核，超出独立 Python 验证范围的修改交给用户审查。后续对照不能替换主补丁。 | [轨迹复核](../encore_harness/workspace.py) · [草稿复核](../encore_harness/recover_cli.py) |
 | 跨任务学习 | 可只记录观察，也可提出或评估一类改进。提出候选的任务不能批准自己的候选。系统用其他任务的检查结果和费用决定试用、确认或撤回。 | [经验生成](../encore_harness/craft.py) · [经验评估](../encore_harness/choice.py) · [策略生成](../encore_harness/policy.py) · [策略评估](../encore_harness/control.py) |
+| 本仓库的定位经验 | 对照两种顺序的修复结果，核算学习费和预计回本次数。复用前检查首选 Python 文件里的实现是否已迁移或被替换。 | [资格判断](../encore_harness/navigation_utility.py) · [结构检查](../encore_harness/navigation_layout.py) · [如何验收](manual.zh-CN.md#navigation) |
 | 项目与全局记忆 | 经验证的修改可为文件定位提供证据。网页端只允许通过独立仓库验证的规则跨项目影响首个 Python 源文件的选择。项目经验优先。 | [项目证据](../encore_harness/navigation_feedback.py) · [跨仓规则](../encore_harness/global_memory.py) |
+
+[跨仓库流程实验](results.zh-CN.md#procedure)使用单独的[只读解释器](../encore_harness/transfer.py)。实验选出的流程默认不进入工作台的执行路径。
 
 [返回架构图](../README.zh-CN.md#architecture) · [决策规则和限制](manual.zh-CN.md#learn) · [项目记忆](manual.zh-CN.md#memory) · [代码导读](core-reading.zh-CN.md) · [命令行流程图](unified.svg) · [命令行手册](manual.zh-CN.md#run)
 

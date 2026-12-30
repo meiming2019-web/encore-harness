@@ -36,11 +36,13 @@ def verified(navigator, trace, repro_file):
         return "unavailable"
 
 
-def feedback(updated, event, trace, navigator, bucket, repro_file):
+def feedback(updated, event, trace, navigator, bucket, repro_file, *, checked_signal=None):
     """Persist only votes. An interrupted attempt earns neither a vote nor a seen key."""
     memory = updated.get("navigation", {}).get(bucket, {})
     key = fingerprint(navigator.task)
-    signal = "duplicate" if key in memory else verified(navigator, trace, repro_file)
+    signal = (
+        "duplicate" if key in memory else checked_signal or verified(navigator, trace, repro_file)
+    )
     result = navigation.learn(
         memory, navigator.task, navigator.files, navigator.rows, trace, signal
     )

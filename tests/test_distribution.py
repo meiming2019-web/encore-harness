@@ -8,6 +8,9 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from scripts import workbench
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +26,37 @@ class DistributionTests(unittest.TestCase):
             guide = (ROOT / name).read_text(encoding="utf8")
             self.assertIn('sh "Open Encore Harness.command" --replay', guide)
             self.assertIn(".venv/bin/encore-harness ", guide)
+
+    def test_launcher_prefers_selected_local_context_and_filters_environment(self):
+        host = "unix:///tmp/engine.sock"
+        env = {
+            "DOCKER_CONTEXT": "selected",
+            "DEEPSEEK_API_KEY": "unused",
+            "OPENAI_API_KEY": "unused",
+        }
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch.object(subprocess, "run") as inspect,
+            patch.object(Path, "is_socket", return_value=True),
+        ):
+            inspect.return_value = subprocess.CompletedProcess([], 0, stdout=host + "\n")
+            self.assertEqual(workbench.local_docker_host(), host)
+            self.assertEqual(inspect.call_args.kwargs["env"], {"DOCKER_CONTEXT": "selected"})
+            inspect.return_value = subprocess.CompletedProcess([], 0, stdout="ssh://remote")
+            with self.assertRaises(SystemExit):
+                workbench.local_docker_host()
+            inspect.return_value = subprocess.CompletedProcess([], 1)
+            with self.assertRaises(SystemExit):
+                workbench.local_docker_host()
+
+    def test_explicit_socket_skips_context_lookup_and_rejects_remote_hosts(self):
+        with patch.dict(os.environ, clear=True), patch.object(subprocess, "run") as inspect:
+            os.environ["DOCKER_HOST"] = "unix:///tmp/local.sock"
+            self.assertEqual(workbench.local_docker_host(), os.environ["DOCKER_HOST"])
+            os.environ["DOCKER_HOST"] = "tcp://remote"
+            with self.assertRaises(SystemExit):
+                workbench.local_docker_host()
+            inspect.assert_not_called()
 
     def test_run_directory_override_takes_priority(self):
         with tempfile.TemporaryDirectory() as folder:

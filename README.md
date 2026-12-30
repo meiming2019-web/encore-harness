@@ -1,8 +1,8 @@
 # Encore Harness
 
-[简体中文](README.zh-CN.md) · [Quickstart](#replay) · [Architecture](#architecture) · [Benchmark](#benchmark)
+[简体中文](README.zh-CN.md) · [Quickstart](#replay) · [Architecture](#architecture) · [Learning study](#learning) · [SWE-bench Pro V2](#benchmark)
 
-Encore Harness adds feedback and memory to [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent). Give it a Git repository, a task and a spending limit. Watch it work in an isolated copy and review the patch in your browser.
+Give Encore a Git repository, a task and a spending limit. [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) edits and tests an isolated copy. Encore uses the results to guide the next step and checks which lessons are worth reusing. Watch the run, replay a decision and review the patch in your browser.
 
 ![Step 22 of the cachetools replay. Encore tells the agent its check passed and asks it to check for regressions.](docs/replay.png)
 
@@ -32,7 +32,7 @@ sh "Open Encore Harness.command"
 2. Choose **Fill example → Empty cache**, or connect a public GitHub repo or local Git checkout and describe the change in **Code** mode.
 3. Set a spending limit. Enable **Show code and command output** to preview and download eligible patches. Confirm the charge and start the run.
 
-Live runs can send your task, code excerpts, command output and prior experience to DeepSeek. Your checkout stays untouched.
+The main run and optional comparisons share one spending limit. Live runs can send your task, code excerpts, command output and prior experience to DeepSeek. Your checkout stays untouched.
 
 [Setup and troubleshooting](docs/runbook.md) · [CLI guide](docs/manual.md#run) · `.venv/bin/encore-harness --help`
 
@@ -42,15 +42,31 @@ Live runs can send your task, code excerpts, command output and prior experience
 ![Mini edits and tests a working copy. Encore checks results, adjusts context and evaluates proposed strategies on other tasks.](docs/overview.png)
 
 - **During a run**, Encore can turn the agent’s script into a temporary test. It confirms the bug on clean code, reruns the script after edits and includes the result in the next request.
-- **Between runs**, Encore learns which clues help it find the right file. In a [replay from Click](docs/core-reading.md), a reference to `test_types.py` moved `types.py` ahead of `core.py`.
+- **Between runs**, Encore checks whether earlier file suggestions helped, whether the savings could cover the cost of learning and whether the code has moved. It keeps the default order when evidence is weak.
 - **Before adopting a new strategy**, such as reading several files in one command, Encore compares test results and costs on other tasks.
 
-[Architecture and source files](docs/architecture.md) · [How Encore decides what to reuse](docs/manual.md#learn)
+[Architecture and source files](docs/architecture.md) · [When project memory applies](docs/manual.md#navigation)
+
+<a id="learning"></a>
+## Can a learned procedure save money?
+
+From 34 runs across five repositories, a model selected a procedure for finding code. Read the relevant test, locate the function it calls and show the agent a snippet from the current checkout. On a Mistune repair, both runs produced the same patch with six model requests, down from nine and eight.
+
+We tested the procedure on nine other repositories. Each task ran twice with the same Encore worker, with and without the procedure.
+
+| Python tasks | No history | With procedure | Estimated model fees |
+| --- | ---: | ---: | ---: |
+| 20 injected faults with a named failing test | 37/40 | **40/40** | **19.52% lower** |
+| 12 historical GitHub fixes | 17/24 | 17/24 | 6.73% higher |
+
+Fees include failed attempts and one proposal request. On the historical fixes, three previously passing attempts regressed. This experimental procedure stays off in the workbench.
+
+[Both rounds, project memory comparisons and fee calculation](docs/results.md#procedure)
 
 <a id="benchmark"></a>
 ## SWE-bench Pro V2
 
-Four local studies covered **128 distinct tasks**. In the final comparison, mini-swe-agent 2.4.6 and Encore each ran **123 tasks twice** with DeepSeek Flash and identical limits. We froze Encore’s workflow and memory for the evaluation.
+This comparison measures the full Encore system against upstream Mini. Four local studies covered **128 distinct tasks**. In the final comparison, mini-swe-agent 2.4.6 and Encore each ran **123 tasks twice** with DeepSeek Flash and identical limits. We froze Encore’s workflow and memory for the evaluation.
 
 | Tasks | Mini pass rate | Encore pass rate | Model fees |
 | --- | ---: | ---: | ---: |
@@ -60,7 +76,7 @@ Four local studies covered **128 distinct tasks**. In the final comparison, mini
 
 We graded every patch against all required tests, even when a run hit its budget limit. Fees include failed runs.
 
-These results measure the whole system. In a [40-task comparison](docs/swe-bench-pro-v2.md#ablations), learned settings cost 7.0% less than handwritten defaults without memory but passed fewer tasks (26 vs. 30).
+In a [40-task comparison](docs/swe-bench-pro-v2.md#ablations), learned settings cost 7.0% less than handwritten defaults without memory but passed fewer tasks (26 vs. 30).
 
 <details>
 <summary>Earlier comparisons and model fees</summary>

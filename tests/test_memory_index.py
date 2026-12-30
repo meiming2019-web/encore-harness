@@ -116,7 +116,10 @@ class History(unittest.TestCase):
         self.assertEqual([r["time"] for r in stream["runs"]], [101, 102, 103, 104])
         self.assertEqual([r["eligible_votes"] for r in stream["runs"]], [0, 1, 2, 2])
         self.assertFalse(second["first_changed"])
-        self.assertTrue(third["first_changed"])
+        # An ordinary checkout has the votes but no paired cost evidence.
+        self.assertFalse(third["first_changed"])
+        self.assertEqual(third["navigation_utility"]["decision"], "withhold")
+        self.assertEqual(third["navigation_utility"]["reason"], "collecting")
         self.assertEqual(first["after"]["learned"], 1)
         self.assertEqual(third["before"]["learned"], 2)
         self.assertEqual(third["feedback"], "recorded")

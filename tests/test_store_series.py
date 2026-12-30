@@ -191,7 +191,8 @@ class StoreSeries(unittest.TestCase):
         for stop in ({"decision": "interrupted"}, {"reserved_cny": 0.005}, {"status": "error"}):
             replies = [dict(paid_cny=0.01), dict(paid_cny=0.02, **stop)]
 
-            def run(args, replies=replies):
+            def run(args, replies=replies, *, bundled):
+                self.assertTrue(bundled)
                 print(json.dumps(replies.pop(0)))
 
             with self.subTest(stop=stop), patch.object(unified, "main", side_effect=run) as cli:
