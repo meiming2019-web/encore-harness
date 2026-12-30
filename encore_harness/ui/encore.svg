@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Encore Harness</title>
+  <rect width="64" height="64" rx="16" fill="#10273a"/>
+  <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#67ecc3" stroke-opacity=".2"/>
+  <path fill="#67ecc3" d="M30 12h10v8H30a12 12 0 0 0 0 24h23l-8 8H30a20 20 0 0 1 0-40Z"/>
+  <path fill="#fff" d="M31 28h9a4 4 0 0 0 0-8h-9l8-8h1a12 12 0 0 1 0 24H23Z"/>
+</svg>

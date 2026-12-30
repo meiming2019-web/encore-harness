@@ -3,7 +3,7 @@ include Open?Encore?Harness.command
 include docs/*.md docs/*.svg docs/replay.png docs/replay.zh-CN.png docs/overview.png docs/overview.zh-CN.png
 include encore_harness/samples/cachetools/LICENSE encore_harness/samples/cachetools/manifest.json encore_harness/samples/cachetools/snapshot.tgz
 include encore_harness/samples/xmltodict/LICENSE encore_harness/samples/xmltodict/manifest.json encore_harness/samples/xmltodict/snapshot.tgz
-include encore_harness/ui/*.html encore_harness/ui/*.js encore_harness/ui/*.css encore_harness/ui/*.json
+include encore_harness/ui/*.svg encore_harness/ui/*.html encore_harness/ui/*.js encore_harness/ui/*.css encore_harness/ui/*.json
 include examples/*.json
 include scripts/*.py scripts/Dockerfile scripts/Dockerfile.workspace scripts/development.json
 include tests/test_*.py tests/fixtures/*.json

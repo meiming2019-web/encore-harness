@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Simplified Chinese](manual.zh-CN.md) · [Code walkthrough](core-reading.md) · [Evaluation](results.md)
 
-Connect a public GitHub project or a local Git checkout in the [monitor](#monitor). Choose **Analyze** for a read-only answer or **Code** to request an edit. The experimental `0.4.0` build also installs the `encore-harness` command for local coding tasks.
+Connect a public GitHub project or a local Git checkout in the [monitor](#monitor). Choose **Analyze** for a read-only answer or **Code** to request an edit. The experimental `0.5.0` build also installs the `encore-harness` command for local coding tasks.
 
 [Replay](#demo) · [Install and preview](#run) · [Live execution](#live) · [Review](#review) · [Navigation](#navigation) · [Automatic decisions](#learn) · [Troubleshooting](#help)
 

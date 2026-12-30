@@ -38,6 +38,7 @@ from . import (
 
 ASSETS = {
     "/": ("index.html", "text/html"),
+    "/encore.svg": ("encore.svg", "image/svg+xml"),
     "/app.js": ("app.js", "text/javascript"),
     "/styles.css": ("styles.css", "text/css"),
     "/insights.js": ("insights.js", "text/javascript"),

@@ -1,6 +1,6 @@
 # Encore Harness
 
-Experimental build `0.4.0` supports read-only analysis and coding tasks on public GitHub projects and local Git repositories. In Code mode, Encore Harness runs [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) on a disposable snapshot. It manages context, checks prior experience and can export a local patch for review.
+Experimental build `0.5.0` supports read-only analysis and coding tasks on public GitHub projects and local Git repositories. In Code mode, Encore Harness runs [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) on a disposable snapshot. It manages context, checks prior experience and can export a local patch for review.
 
 ## Preview a task
 

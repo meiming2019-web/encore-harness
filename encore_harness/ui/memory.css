@@ -143,7 +143,7 @@
   .nav {gap:0 5px}
 }
 @media (max-width:355px) {
-  .nav:has(#newtask:not([hidden])) .brand svg {display:none}
+  .nav:has(#newtask:not([hidden])) .brand img {display:none}
 }
 @media (max-width:370px) {
   .nav .navtabs .nav-item {font-size:10.5px}

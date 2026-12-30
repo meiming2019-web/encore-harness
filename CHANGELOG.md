@@ -1,7 +1,8 @@
 # Release notes
 
-## Unreleased
+## 0.5.0 · Project memory checks
 
+- Share one Encore icon across the workbench, browser tab and bilingual README. Start with the free cachetools replay and follow the benchmark links for scoring details.
 - Respect the selected local Docker context when several engines are installed. Remote Docker endpoints are rejected.
 - Check whether a project's preferred starting file has earned its comparison cost. A paid comparison uses the current cap and cannot replace the user's patch.
 - Recheck file moves before reusing a suggestion. Pause reuse after a regression or a delivered comparison without an eligible patch.

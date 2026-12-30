@@ -143,7 +143,7 @@
   .nav { gap:0 8px }
   .nav .navtabs { justify-content:space-between; gap:4px }
   .nav .brand { font-size:16px; gap:5px }
-  .nav .brand svg { width:24px; height:24px }
+  .nav .brand img { width:24px; height:24px }
   .nav .nav-item { font-size:12px }
   .nav #newtask .icon {display:none}
   .nav #newtask {padding-inline:7px;font-size:12px}
@@ -165,7 +165,7 @@
   .nav .brand { font-size:14px }
   .nav .languages button {font-size:11px; padding-inline:3px; min-width:30px}
   .nav #newtask {font-size:11px}
-  .nav .brand svg {width:19px;height:19px}
+  .nav .brand img {width:19px;height:19px}
   .nav .spacer {display:none}
   .nav .languages {margin-left:auto}
   .nav .nav-item {font-size:11px}

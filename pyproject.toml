@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "encore-harness"
-version = "0.4.0"
+version = "0.5.0"
 description = "A budget-aware coding agent harness that learns from execution traces."
 readme = "docs/package.md"
 license = "MIT"
@@ -33,6 +33,7 @@ encore_harness = [
     "samples/cachetools/*",
     "samples/xmltodict/*",
     "ui/*.html",
+    "ui/*.svg",
     "ui/*.js",
     "ui/*.css",
     "ui/*.json",

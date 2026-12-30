@@ -2,7 +2,7 @@
 
 [项目首页](../README.zh-CN.md) · [English](manual.md) · [核心代码导读](core-reading.zh-CN.md) · [评测结果](results.zh-CN.md)
 
-在[本地监控页](#monitor)连接公开的 GitHub 项目或本地 Git 仓库。选 **只读分析** 提问，选 **编程** 请求改动。实验版 `0.4.0` 还提供 `encore-harness` 命令，用于本地仓库的编程任务。
+在[本地监控页](#monitor)连接公开的 GitHub 项目或本地 Git 仓库。选 **只读分析** 提问，选 **编程** 请求改动。实验版 `0.5.0` 还提供 `encore-harness` 命令，用于本地仓库的编程任务。
 
 [离线回放](#demo) · [安装与预览](#run) · [付费执行](#live) · [审查补丁](#review) · [定位学习](#navigation) · [自动决策](#learn) · [排错](#help)
 

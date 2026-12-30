@@ -435,7 +435,7 @@ textarea { resize:vertical;min-height:92px }
 }
 @media (max-width:600px) {
   .brand { font-size:17px;gap:7px }
-  .brand svg { width:28px;height:28px }
+  .brand img { width:28px;height:28px }
   .nav { gap:11px }
   .nav-item { font-size:13px;gap:5px }
   .nav-item .icon { width:17px;height:17px }
